@@ -469,7 +469,10 @@ export async function handleApiRequest(
           newStatus: order.status,
           changedAt: order.updatedAt,
           changedBy: user.id,
+          changedByName: user.fullName,
+          changedByEmail: user.email,
           shipment: order.shipment,
+          notes: order.history?.[order.history.length - 1]?.notes,
         }, order.customerId);
         sendSuccess(res, order.shipment, 201, traceId);
       } catch (err: any) {
@@ -518,8 +521,10 @@ export async function handleApiRequest(
           newStatus: updatedOrder.status,
           changedAt: updatedOrder.updatedAt || new Date().toISOString(),
           changedBy: user.id,
+          changedByName: user.fullName,
+          changedByEmail: user.email,
           shipment: updatedOrder.shipment,
-          notes: body.notes,
+          notes: updatedOrder.history?.[updatedOrder.history.length - 1]?.notes ?? body.notes,
         }, updatedOrder.customerId);
         sendSuccess(res, updatedOrder, 200, traceId);
       } catch (err: any) {
@@ -596,6 +601,7 @@ export async function handleApiRequest(
         newStatus: 'RETURNING',
         changedBy: user.id,
         changedByName: user.fullName,
+        changedByEmail: user.email,
         changedAt: order.updatedAt,
         notes: 'Chuyển trạng thái hoàn trả về người bán sau 3 lần giao thất bại',
       });
@@ -607,6 +613,9 @@ export async function handleApiRequest(
         newStatus: 'RETURNING',
         changedAt: order.updatedAt,
         changedBy: user.id,
+        changedByName: user.fullName,
+        changedByEmail: user.email,
+        notes: order.history[order.history.length - 1]?.notes,
       }, order.customerId);
 
       sendSuccess(res, order, 200, traceId);
@@ -646,6 +655,7 @@ export async function handleApiRequest(
         newStatus: 'RETURNED_TO_SELLER',
         changedBy: user.id,
         changedByName: user.fullName,
+        changedByEmail: user.email,
         changedAt: order.updatedAt,
         notes: 'Kho người bán đã nhận lại hàng hoàn.',
       });
@@ -657,6 +667,9 @@ export async function handleApiRequest(
         newStatus: 'RETURNED_TO_SELLER',
         changedAt: order.updatedAt,
         changedBy: user.id,
+        changedByName: user.fullName,
+        changedByEmail: user.email,
+        notes: order.history[order.history.length - 1]?.notes,
       }, order.customerId);
 
       sendSuccess(res, order, 200, traceId);
