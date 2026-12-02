@@ -13,7 +13,13 @@ import type {
   SubmitReturnPayload,
   UserProfile,
 } from '@/types/api';
-import type { OrderStatusCode, ReturnStatusCode } from '@/constants/status-map';
+import {
+  getOrderStatusMeta,
+  getReturnReasonLabel,
+  type OrderStatusCode,
+  type ReturnStatusCode,
+} from '@/constants/status-map';
+import { getIssueTypeLabel } from '@/constants/issues';
 import { APP_CONFIG } from '@/constants/config';
 import {
   FailurePoint,
@@ -334,7 +340,7 @@ export class AppStorage {
       changedByName: actor.fullName,
       changedByEmail: actor.email,
       changedAt: timestamp,
-      notes: notes || `Cập nhật trạng thái sang ${nextStatus}`,
+      notes: notes || `Cập nhật trạng thái sang ${getOrderStatusMeta(nextStatus).labelVi}`,
     });
 
     return order;
@@ -452,6 +458,8 @@ export class AppStorage {
     order.status = nextStatus;
     order.updatedAt = timestamp;
     order.history = order.history || [];
+    const issueLabel = getIssueTypeLabel(payload.issueType);
+    const issueDetail = payload.notes?.trim();
     order.history.push({
       id: `hist_${order.id}_${order.history.length + 1}`,
       oldStatus: previousStatus,
@@ -460,7 +468,9 @@ export class AppStorage {
       changedByName: actor.fullName,
       changedByEmail: actor.email,
       changedAt: timestamp,
-      notes: `Báo cáo sự cố ${payload.issueType}: ${payload.notes || ''}`.trim(),
+      notes: issueDetail
+        ? `Báo cáo sự cố ${issueLabel}: ${issueDetail}`
+        : `Báo cáo sự cố ${issueLabel}`,
     });
 
     this.issues.push(newIssue);
@@ -609,8 +619,9 @@ export class AppStorage {
             newStatus: nextStatus,
             changedBy: reviewer.id,
             changedByName: reviewer.fullName,
+            changedByEmail: reviewer.email,
             changedAt: timestamp,
-            notes: `Duyệt hoàn hàng lý do ${request.reason}, chuyển trạng thái sang ${nextStatus}`,
+            notes: `Duyệt hoàn hàng lý do ${getReturnReasonLabel(request.reason)}, chuyển trạng thái sang ${getOrderStatusMeta(nextStatus).labelVi}`,
           });
         }
       }
