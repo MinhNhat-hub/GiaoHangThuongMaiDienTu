@@ -22,9 +22,9 @@ Báo cáo này tổng hợp kết quả thực thi các bài kiểm thử đơn 
 
 | Tổng số tệp kiểm thử | Tổng số Test Cases | Số lượng Đạt (Passed) | Số lượng Lỗi (Failed) | Tỷ lệ Đạt (%) | Thời gian thực thi |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **12 tệp** | **70 tests** | **70** | **0** | **100%** | **~13.5 giây** |
+| **17 tệp** | **112 tests** | **112** | **0** | **100%** | **~14.5 giây** |
 
-*(Gồm 42 test cases frontend do TV3 phụ trách và 28 test cases backend / server do TV4 trực tiếp xây dựng và kiểm thử)*.
+*(Gồm 65 test cases frontend/shared trong 11 tệp do TV3 phụ trách và 47 test cases backend/server trong 6 tệp do TV4 phụ trách)*.
 
 ---
 
@@ -74,7 +74,7 @@ Báo cáo này tổng hợp kết quả thực thi các bài kiểm thử đơn 
 | 19 | `test_rejects_return_request_when_delivered_order_exceeds_window` | Từ chối yêu cầu đổi trả đối với đơn hàng đã giao quá thời hạn 15 ngày | **PASS** |
 | 20 | `test_blocks_customer_from_submitting_return_for_another_customers_order` | Ngăn chặn khách hàng gửi yêu cầu trả hàng cho đơn của khách hàng khác | **PASS** |
 | 21 | `test_prevents_duplicate_active_return_requests_for_same_order` | Chặn tạo nhiều hơn 1 yêu cầu đổi trả đang xử lý trên cùng một đơn hàng | **PASS** |
-| 22 | `test_approving_return_request_transitions_order_status_to_returning` | Admin duyệt yêu cầu đổi trả: chuyển trạng thái đơn hàng sang RETURNING | **PASS** |
+| 22 | `test_approving_return_request_transitions_order_status_to_returning` | Admin duyệt yêu cầu đổi trả: chuyển trạng thái đơn hàng sang `DAMAGED` / `LOST` (BR-05) | **PASS** |
 | 23 | `test_rejecting_return_request_records_reason_and_preserves_order_status` | Admin từ chối đổi trả: lưu lý do từ chối và giữ nguyên trạng thái DELIVERED của đơn | **PASS** |
 | 24 | `test_executes_return_request_submission_and_admin_review` | Kiểm thử tích hợp quy trình gửi và duyệt yêu cầu hoàn trả qua HTTP API | **PASS** |
 
@@ -87,6 +87,18 @@ Báo cáo này tổng hợp kết quả thực thi các bài kiểm thử đơn 
 | 26 | `test_executes_issue_reporting_and_admin_resolution` | Kiểm thử tích hợp shipper báo cáo sự cố và Admin xử lý sự cố qua API | **PASS** |
 | 27 | `test_enforces_three_attempt_threshold_before_processing_return_to_seller` | Chặn Admin chuyển trạng thái hoàn trả nếu chưa đủ 3 lần giao thất bại (409 Conflict) | **PASS** |
 | 28 | `test_retrieves_product_catalog_with_preloaded_items` | Lấy danh mục sản phẩm mẫu phục vụ khách hàng chọn mặt hàng | **PASS** |
+
+### 3.6. Phân quyền, Bảo mật và Lọc SSE (Bổ sung Giai đoạn 2)
+*Tệp kiểm thử: `tests/unit/server-security-and-gaps.test.ts`*
+
+| STT | Tên ca kiểm thử | Hành vi nghiệp vụ được kiểm tra | Kết quả |
+| :--- | :--- | :--- | :---: |
+| 29 | `test_hashes_and_verifies_passwords_using_adaptive_scrypt` | Băm và kiểm tra mật khẩu bằng `scrypt`, từ chối mật khẩu sai hoặc chuỗi hash lỗi | **PASS** |
+| 30 | `test_issues_unpredictable_tokens_and_invalidates_token_after_logout` | Sinh token ngẫu nhiên không đoán được và trả 401 sau khi đăng xuất | **PASS** |
+| 31 | `test_validates_registration_fields_and_rejects_case_insensitive_duplicate_email` | Kiểm tra trường bắt buộc, định dạng email/SĐT/mật khẩu, từ chối trùng email không phân biệt hoa thường (409) | **PASS** |
+| 32 | `test_enforces_role_and_ownership_boundaries_across_orders_shipments_returns_and_issues` | Chặn 403 khi truy cập/thao tác đơn không thuộc quyền và 409 khi chuyển trạng thái sai điều kiện | **PASS** |
+| 33 | `test_rejects_invalid_shipment_actions_duplicate_shipments_and_invalid_return_transitions` | Chặn action lạ (409), tạo vận đơn trùng, lý do hoàn hàng ngoài danh mục và bước duyệt hoàn sai | **PASS** |
+| 34 | `test_filters_sse_events_by_admin_role_and_target_user_and_confirms_admin_lost_order` | Admin xác nhận thất lạc và lọc SSE `adminOnly` / `targetUserId` đúng đối tượng | **PASS** |
 
 ---
 

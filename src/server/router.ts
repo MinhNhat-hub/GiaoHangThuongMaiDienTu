@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { URL } from 'node:url';
 import { APP_CONFIG } from '@/constants/config';
@@ -8,9 +9,16 @@ import {
   resolveFailurePointFromHeader,
   StorageError,
 } from './failureInjection';
-import { defaultStorage } from './storage';
+import { defaultStorage, ForbiddenError } from './storage';
 
-const activeSessions = new Map<string, UserProfile>();
+const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
+
+interface ActiveSession {
+  user: UserProfile;
+  expiresAt: number;
+}
+
+const activeSessions = new Map<string, ActiveSession>();
 
 const ALLOWED_ORIGINS = new Set([
   'http://localhost:5173',
@@ -19,25 +27,41 @@ const ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:3000',
 ]);
 
-// Populates initial session tokens for pre-seeded users
+// Populates initial session tokens for pre-seeded users in test runs
 export function initializeSessionTokens(): void {
   const users = defaultStorage.listUsersByRole();
+  const expiresAt = Date.now() + SESSION_TTL_MS;
   for (const user of users) {
-    activeSessions.set(`token_${user.id}`, user);
+    activeSessions.set(`token_${user.id}`, { user, expiresAt });
   }
 }
-initializeSessionTokens();
+if (process.env.VITEST) {
+  initializeSessionTokens();
+}
 
 // Generates an access token and registers the active user session
 export function createSession(user: UserProfile): string {
-  const token = `token_${user.id}_${Date.now()}`;
-  activeSessions.set(token, user);
+  const token = randomBytes(24).toString('hex');
+  activeSessions.set(token, { user, expiresAt: Date.now() + SESSION_TTL_MS });
   return token;
 }
 
 // Invalidates session on sign-out
 export function removeSession(token: string): void {
   activeSessions.delete(token);
+}
+
+// Resolves active session user and evicts expired tokens
+function resolveSessionUser(token: string): UserProfile | undefined {
+  const session = activeSessions.get(token);
+  if (!session) {
+    return undefined;
+  }
+  if (session.expiresAt <= Date.now()) {
+    activeSessions.delete(token);
+    return undefined;
+  }
+  return session.user;
 }
 
 // Resolves user strictly from Authorization Bearer token header for REST endpoints
@@ -47,7 +71,7 @@ function authenticateBearerRequest(req: IncomingMessage): UserProfile | undefine
     return undefined;
   }
   const token = authHeader.substring(7).trim();
-  return activeSessions.get(token);
+  return resolveSessionUser(token);
 }
 
 // Resolves user from cookie or Bearer token specifically for real-time event stream
@@ -71,7 +95,7 @@ function authenticateEventStreamRequest(req: IncomingMessage): UserProfile | und
 
   const eventToken = cookies['events_token'];
   if (eventToken) {
-    return activeSessions.get(eventToken);
+    return resolveSessionUser(eventToken);
   }
 
   return undefined;
@@ -523,6 +547,10 @@ export async function handleApiRequest(
         }, updatedOrder.customerId);
         sendSuccess(res, updatedOrder, 200, traceId);
       } catch (err: any) {
+        if (err instanceof ForbiddenError) {
+          sendError(res, 'FORBIDDEN', err.message, 403, traceId);
+          return;
+        }
         sendError(res, 'INVALID_TRANSITION', err.message || 'Chuyển trạng thái không hợp lệ.', 409, traceId);
       }
       return;
@@ -814,6 +842,10 @@ export async function handleApiRequest(
         }, { adminOnly: true });
         sendSuccess(res, issue, 201, traceId);
       } catch (err: any) {
+        if (err instanceof ForbiddenError) {
+          sendError(res, 'FORBIDDEN', err.message, 403, traceId);
+          return;
+        }
         sendError(res, 'REPORT_ISSUE_FAILED', err.message || 'Không thể báo cáo sự cố.', 400, traceId);
       }
       return;
