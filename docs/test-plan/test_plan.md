@@ -4,7 +4,7 @@ Soạn bởi TV2
 
 Nhóm 10 – SE113 Kiểm chứng phần mềm
 
-28/11/2026
+05/12/2026
 
 ## Lịch sử sửa đổi
 
@@ -12,7 +12,7 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 |---|---|---|---|
 | TV2 | 06/11/2026 | Bản đầu tiên | 1.0 |
 | TV1 | 13/11/2026 | Đồng bộ với SRS 1.0 (93 ID, bỏ TBD); đổi mẫu sang Lab1, Lab2; phân công test theo module; thêm module ACC, BCT | 1.1 |
-| TV2 | 28/11/2026 | Ghi server và công cụ đang dùng; chốt lưu dữ liệu trong bộ nhớ; đóng mốc Test design, ước lượng công Test execution | 1.1 |
+| TV2 | 05/12/2026 | Ghi server, mockup và công cụ đang dùng; chốt lưu dữ liệu trong bộ nhớ; đóng mốc Test design, ước lượng công Test execution | 1.1 |
 
 ## 1 Giới thiệu
 
@@ -85,10 +85,9 @@ Tóm tắt dự án, các vai trò người dùng và 4 tính năng của phiên
 
 | Rủi ro | Ảnh hưởng | Cách giảm |
 |---|---|---|
-| Server đã có nhưng giao diện chưa nối xong với server và kịch bản Playwright chưa lên `main` | System test chưa chạy được trên hệ thống đã ghép; lỗi ở chỗ nối chỉ lộ khi chạy | Chạy system test khi phần nối giao diện và kịch bản Playwright lên `main`; trong lúc chờ, người test module chạy thử trên API của server |
+| Giao diện đã gọi server qua `src/api/client.ts` nhưng kịch bản Playwright chưa lên `main`, nên chưa chạy system test trên hệ thống đã ghép | Lỗi ở chỗ nối giữa giao diện và server chỉ lộ khi chạy | Chạy system test khi kịch bản Playwright lên `main`; trong lúc chờ, người test module chạy thử trên API của server |
 | Unit test case mẫu Lab2 chưa lên `main` | Unit Test Report (`docs/testing/unit-test-report.md`) có kết quả chạy Vitest nhưng chưa đối chiếu được với unit test case | Đưa `docs/testing/unit-test-cases.xlsx` lên `main` trước khi nộp Unit Test Report |
 | SRS có thể đổi ID sau 06/11/2026 (task A43, A71 sửa SRS theo code thực tế) | Dòng ở §2 bị lệch ID so với SRS | Trước mỗi lần xuất, kiểm lại rằng mọi ID của SRS đều có một dòng ở §2 hoặc lý do ở §2.3; khi SRS đổi thì cập nhật §2 và nâng phiên bản Test Plan |
-| Mockup chưa lên `main` | Chưa chạy được test giao diện chi tiết (UI-1) | Ghi tiêu chí "khớp mockup" ở §3.1.3; chạy test giao diện sau khi mockup lên `main` |
 | Server giữ dữ liệu trong bộ nhớ, không có database server | Các ca đọc lại dữ liệu đã lưu (Track.Update.History, DI-1, DI-2, SEC-10) chỉ đọc được qua API hoặc qua đối tượng lưu trữ trong test server; dữ liệu mất khi server khởi động lại | Nhóm chốt giữ cách lưu này (28/11/2026). Mỗi lượt test bắt đầu từ dữ liệu seed; các ca đọc lại dữ liệu chạy trong cùng một lần chạy server với thao tác tạo ra dữ liệu đó (§3.1.4) |
 | Bốn người cùng viết test case và chạy test, chia theo module | Cách ghi test case, ID và dữ liệu có thể lệch giữa các module | Dùng chung mẫu Lab1, ID `TC-<MODULE>-<NNN>` và bảng biên chung; TV2 là trưởng test rà soát; ưu tiên test tự động bằng Playwright và chạy lại qua GitHub Actions |
 | Chưa có hạn cuối kỳ | Không đặt được ngày kết thúc cho test execution, evaluation | Ghi "Chưa xác định" ở §5; cập nhật Test Plan khi có hạn |
@@ -350,11 +349,11 @@ Giá trị biên của BR-06 (giới hạn 3 lần): đơn giao không thành c�
 
 **Mục tiêu:** Bảo đảm giao diện đúng với mockup đã duyệt và dùng được cho từng vai trò: điều hướng giữa các màn hình, nhập liệu, hiển thị trạng thái, thông báo lỗi.
 
-**Kỹ thuật:** Đối chiếu từng màn hình ở UI-1 với mockup của TV3: Đăng nhập (A8), Đăng ký (A9), Bảng điều khiển Admin (A10), Trang chủ Customer (A11), Tạo đơn hàng (A12), Chi tiết đơn hàng (A13), Yêu cầu hoàn hàng (A14), Theo dõi vận chuyển (A15), Màn hình giao hàng của Shipper (A16). Với mỗi màn hình, người test module đó (§4.1) mở màn hình bằng đúng vai trò, so bố cục, nhãn, trường nhập và nút với mockup, rồi thử điều hướng sang màn hình kế. Việc so mockup làm bằng tay (§3.3); test Playwright chỉ kiểm sự có mặt và hoạt động của các phần tử chính.
+**Kỹ thuật:** Đối chiếu từng màn hình ở UI-1 với mockup của TV3 (`docs/design/mockups/`): Đăng nhập (A8), Đăng ký (A9), Bảng điều khiển Admin (A10), Trang chủ Customer (A11), Tạo đơn hàng (A12), Chi tiết đơn hàng (A13), Yêu cầu hoàn hàng (A14), Theo dõi vận chuyển (A15), Màn hình giao hàng của Shipper (A16). Với mỗi màn hình, người test module đó (§4.1) mở màn hình bằng đúng vai trò, so bố cục, nhãn, trường nhập và nút với mockup, rồi thử điều hướng sang màn hình kế. Việc so mockup làm bằng tay (§3.3); test Playwright chỉ kiểm sự có mặt và hoạt động của các phần tử chính.
 
 **Tiêu chí hoàn thành:** Mọi màn hình ở UI-1 khớp mockup tương ứng. Chỗ lệch được ghi Issue mức Thấp hoặc Trung bình (§1.4) và chỉ chấp nhận được khi Issue còn mở có mức Thấp.
 
-**Lưu ý đặc biệt:** Mockup làm ở giai đoạn 2 (A8 đến A16), nên test giao diện chi tiết viết sau khi TV3 có mockup. 9 mockup chưa lên `main` (28/11/2026). Ngôn ngữ giao diện là tiếng Việt (CO-2) và trình duyệt là Chrome cho máy tính (OE-2).
+**Lưu ý đặc biệt:** Mockup làm ở giai đoạn 2 (A8 đến A16). 9 mockup ở `docs/design/mockups/`, kèm bảng ánh xạ màn hình với TC ở `docs/design/mockups/README.md`. Ngôn ngữ giao diện là tiếng Việt (CO-2) và trình duyệt là Chrome cho máy tính (OE-2).
 
 #### 3.1.4 Data and Database Integrity Testing
 
