@@ -42,7 +42,7 @@ Ký hiệu ở cột Khoảng trống: "Đủ" nghĩa là đã có TC hệ thố
 | Order.Done.History | Bản ghi lịch sử đầu tiên | `St:188-199` | TC-ORD-040..044 | S-seed:116 | Đủ |
 | Order.Done.Success | Báo thành công kèm mã | `CreateOrderPage.tsx:116-134` | TC-ORD-042, 045 | F-ord:156 | Đủ |
 | Order.Done.Failure | Rollback | `St:218-234`, `server/failureInjection.ts` | TC-ORD-043..045 | S-seed:74, S-seed:95, S-api:119 | Đủ |
-| Order.Done.Reason | Báo lỗi kèm lý do | `R:379-385`, `CreateOrderPage.tsx:116` | TC-ORD-046..047 | S-api:119 (mã 500) | Thiếu unit frontend: màn hình hiện lý do khi API trả 500 |
+| Order.Done.Reason | Báo lỗi kèm lý do | `R:379-385`, `CreateOrderPage.tsx:116` | TC-ORD-046..047 | S-api:119 (mã 500), F-ord:350 | Đủ |
 | 1.0.E1 | Thiếu trường hoặc sai định dạng | như Required, Format | TC-ORD-048..053 | F-ord:115 | Như Order.Create.Format |
 | 1.0.E2 | Lưu đơn thất bại | `St:218-234` | TC-ORD-054..055 | S-seed:74, 95 | Đủ |
 
@@ -171,7 +171,7 @@ Ký hiệu ở cột Khoảng trống: "Đủ" nghĩa là đã có TC hệ thố
 | SSE `order.created` cho Admin, `shipment.assigned` cho Shipper | `R:371, 457`, `ShipperDeliveryPage.tsx:82` | Real-time cho Admin khi có đơn mới và cho Shipper khi được giao đơn, ngoài RT-1, RT-2. Chưa có TC |
 | CORS theo danh sách origin | `R:15-20, 158-173` | Chưa có test |
 | Ghi chú tự do khi cập nhật trạng thái | `R:510-522`, `St:337` | Có giới hạn 500 ký tự ở UI, server không kiểm độ dài `notes` này (DI-2) |
-| Mã nghiệp vụ `ORD-`, `TRK-`, `RET-`, `ISS-` và nút sao chép | `St:176, 256, 559, 421`, `components/common/CopyButton.tsx` | Chưa có unit |
+| Mã nghiệp vụ `ORD-`, `TRK-`, `RET-`, `ISS-` và nút sao chép | `St:176, 256, 559, 421`, `components/common/CopyButton.tsx` | Đã có unit cho `CopyButton` (`copy-button.test.tsx`); mã nghiệp vụ chưa có unit riêng |
 | Dải báo mất mạng | `components/common/OfflineBanner.tsx`, `event-client.ts:95, 198` | Gần ROB-1 nhưng SRS không yêu cầu banner |
 | Bộ nhớ đệm mã đơn cho thông báo | `utils/order.ts:78-102` | Chưa có unit |
 
