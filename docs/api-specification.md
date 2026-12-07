@@ -355,8 +355,8 @@ The system supports event-driven real-time updates without polling, delivered vi
 
 | Event Name | Channel | Payload | Description |
 |---|---|---|---|
-| `order.created` | `admin:dashboard` | `{ orderId, customerName, totalItems, createdAt }` | Notifies Admin of a new incoming customer order. |
-| `order.status_changed` | `customers:{customerId}`, `orders:{orderId}`, `admin:dashboard` | `{ orderId, oldStatus, newStatus, changedAt, changedBy }` | Broadcasts order status changes so client UI updates instantly. |
-| `shipment.assigned` | `shippers:{shipperId}` | `{ shipmentId, orderId, trackingNumber, address }` | Alerts the assigned shipper that an order is ready for pickup. |
-| `issue.reported` | `admin:dashboard` | `{ issueId, orderId, issueType, reportedBy, notes }` | Alerts Admin when a delivery issue or damaged/lost incident occurs. |
-| `return.status_changed` | `customers:{customerId}`, `orders:{orderId}`, `admin:dashboard` | `{ requestId, orderId, newStatus, rejectionReason }` | Informs customer and admin of return approval/rejection. |
+| `order.created` | `admin:dashboard` | `{ orderId, orderCode?, customerName, totalItems, createdAt }` | Notifies Admin of a new incoming customer order. |
+| `order.status_changed` | `customers:{customerId}`, `orders:{orderId}`, `admin:dashboard` | `{ orderId, orderCode?, oldStatus, newStatus, changedAt, changedBy, changedByName?, changedByEmail?, shipment?, notes? }` | Broadcasts order status changes so client UI updates instantly with actor details. |
+| `shipment.assigned` | `shippers:{shipperId}` | `{ shipmentId, orderId, orderCode?, trackingNumber, shipperId?, address }` | Alerts the assigned shipper that an order is ready for pickup. |
+| `issue.reported` | `admin:dashboard` | `{ issueId, orderId, orderCode?, issueType, reportedBy, notes? }` | Alerts Admin when a delivery issue or damaged/lost incident occurs. |
+| `return.status_changed` | `customers:{customerId}`, `orders:{orderId}`, `admin:dashboard` | `{ requestId, orderId, orderCode?, newStatus, rejectionReason? }` | Informs customer and admin of return approval/rejection. |
