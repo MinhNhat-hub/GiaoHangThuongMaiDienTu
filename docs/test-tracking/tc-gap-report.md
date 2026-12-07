@@ -190,11 +190,11 @@ Không cần viết thêm TC hệ thống. Mọi ID mà Test Plan §2.1, §2.2 y
 
 Test Plan §3.1.1 ghi rõ Function Testing ở system test không thay unit test của TV3, TV4. Phần dưới đây xếp theo mức ảnh hưởng, lỗi phân quyền đứng đầu vì là mức Nghiêm trọng (Test Plan §3.1.5).
 
-1. Phân quyền phía server (TV4): SEC-2, SEC-4, SEC-6, SEC-7, SEC-8, và SEC-5 với vai trò Shipper. Route trả 401 khi chưa đăng nhập, 403 khi sai vai trò hoặc sai chủ. SEC-9: token đã đăng xuất phải bị trả 401.
-2. Ngoại lệ và bước chuyển bị chặn phía server (TV4): 2.0.E1, 6.0.E1, Return.Review.Valid, 5.0.E3, Issue.Resolve.Result ở nhánh đủ 3 lần, Issue.Resolve.Lost, LostStore, LostStatus theo đường Admin, route `confirm-returned`.
-3. Đăng ký và đăng nhập phía server (TV4): Required, Email, Unique (409, kể cả khác chữ hoa), Password, Phone, đăng nhập với email khác chữ hoa. SEC-10: `hashPassword`, `verifyPassword`.
-4. Lọc sự kiện real-time trong `server/events.ts` (TV4): `adminOnly` và `targetUserId`.
-5. Cập nhật `unit-test-report.md` (TV4): số tệp, số test, sửa dòng 22 cho khớp BR-05.
+1. ~~Phân quyền phía server (TV4): SEC-2, SEC-4, SEC-6, SEC-7, SEC-8, và SEC-5 với vai trò Shipper. Route trả 401 khi chưa đăng nhập, 403 khi sai vai trò hoặc sai chủ. SEC-9: token đã đăng xuất phải bị trả 401.~~ *(Đã bổ sung ở `tests/unit/server-security-and-gaps.test.ts`)*
+2. ~~Ngoại lệ và bước chuyển bị chặn phía server (TV4): 2.0.E1, 6.0.E1, Return.Review.Valid, 5.0.E3, Issue.Resolve.Result ở nhánh đủ 3 lần, Issue.Resolve.Lost, LostStore, LostStatus theo đường Admin, route `confirm-returned`.~~ *(Đã bổ sung ở `tests/unit/server-security-and-gaps.test.ts`)*
+3. ~~Đăng ký và đăng nhập phía server (TV4): Required, Email, Unique (409, kể cả khác chữ hoa), Password, Phone, đăng nhập với email khác chữ hoa. SEC-10: `hashPassword`, `verifyPassword`.~~ *(Đã bổ sung ở `tests/unit/server-security-and-gaps.test.ts`)*
+4. ~~Lọc sự kiện real-time trong `server/events.ts` (TV4): `adminOnly` và `targetUserId`.~~ *(Đã bổ sung ở `tests/unit/server-security-and-gaps.test.ts`)*
+5. ~~Cập nhật `unit-test-report.md` (TV4): số tệp, số test, sửa dòng 22 cho khớp BR-05.~~ *(Đã cập nhật trong `docs/testing/unit-test-report.md`)*
 
 ### 5.3 Code lệch SRS: không mở thêm TC
 
