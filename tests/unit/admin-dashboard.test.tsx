@@ -235,8 +235,8 @@ describe('admin dashboard workflows', () => {
     const items = await within(list).findAllByTestId(TEST_IDS.ADMIN.ISSUE_ITEM);
     expect(items).toHaveLength(3);
 
-    await user.click(within(items[0]).getByTestId(TEST_IDS.ADMIN.ISSUE_RETURN_BUTTON));
-    expect(screen.getByTestId(TEST_IDS.COMMON.ERROR_BANNER)).toBeVisible();
+    expect(within(items[0]).queryByTestId(TEST_IDS.ADMIN.ISSUE_RETURN_BUTTON)).toBeNull();
+    expect(within(items[1]).getByTestId(TEST_IDS.ADMIN.ISSUE_RETURN_BUTTON)).toBeVisible();
     expect(returnSpy).not.toHaveBeenCalled();
 
     await user.type(within(items[1]).getByTestId(TEST_IDS.ADMIN.ISSUE_RESULT_INPUT), 'Khach huy');
