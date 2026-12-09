@@ -422,11 +422,13 @@ export async function handleApiRequest(
       }
 
       const status = parsedUrl.searchParams.get('status') as any;
+      const all = parsedUrl.searchParams.get('all') === 'true'
+        && !parsedUrl.searchParams.has('page') && !parsedUrl.searchParams.has('limit');
       const page = parseInt(parsedUrl.searchParams.get('page') || '1', 10);
       const limit = parseInt(parsedUrl.searchParams.get('limit') || '20', 10);
 
       const customerId = user.role === 'Customer' ? user.id : undefined;
-      const { items } = defaultStorage.listOrders({ customerId, status, page, limit });
+      const { items } = defaultStorage.listOrders({ customerId, status, all, page, limit });
       sendSuccess(res, items, 200, traceId);
       return;
     }
@@ -877,10 +879,12 @@ export async function handleApiRequest(
 
       const resolvedParam = parsedUrl.searchParams.get('resolved');
       const resolved = resolvedParam !== null ? resolvedParam === 'true' : undefined;
+      const all = parsedUrl.searchParams.get('all') === 'true'
+        && !parsedUrl.searchParams.has('page') && !parsedUrl.searchParams.has('limit');
       const page = parseInt(parsedUrl.searchParams.get('page') || '1', 10);
       const limit = parseInt(parsedUrl.searchParams.get('limit') || '10', 10);
 
-      const { items } = defaultStorage.listIssues({ resolved, page, limit });
+      const { items } = defaultStorage.listIssues({ resolved, all, page, limit });
       sendSuccess(res, items, 200, traceId);
       return;
     }
