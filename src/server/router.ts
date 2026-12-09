@@ -2,14 +2,14 @@ import { randomBytes } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { URL } from 'node:url';
 import { APP_CONFIG } from '@/constants/config';
-import type { UserProfile } from '@/types/api';
+import type { Order, UserProfile } from '@/types/api';
 import { hashPassword, verifyPassword } from './auth';
 import { sseManager } from './events';
 import {
   resolveFailurePointFromHeader,
   StorageError,
 } from './failureInjection';
-import { defaultStorage, ForbiddenError } from './storage';
+import { defaultStorage, ForbiddenError, ShipmentTransitionError } from './storage';
 
 const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
 
@@ -172,6 +172,17 @@ function sendError(
     'X-Trace-Id': traceId,
   });
   res.end(JSON.stringify(payload));
+}
+
+// Maps return transition failures without changing the existing validation error codes.
+function sendReturnShipmentError(res: ServerResponse, error: unknown, traceId: string): void {
+  if (error instanceof ShipmentTransitionError) {
+    sendError(res, error.code, error.message, error.status, traceId);
+  } else if (error instanceof StorageError) {
+    sendError(res, error.code, error.message, 500, traceId);
+  } else {
+    throw error;
+  }
 }
 
 // Main request dispatcher handling all API routes
@@ -602,48 +613,29 @@ export async function handleApiRequest(
       }
 
       const identifier = returnShipmentMatch[1];
-      const order = defaultStorage.findOrderById(identifier) || defaultStorage.trackShipment(identifier);
-      if (!order) {
-        sendError(res, 'ORDER_NOT_FOUND', 'Đơn hàng không tồn tại.', 404, traceId);
-        return;
-      }
-
-      if (order.status !== 'FAILED_DELIVERY' || (order.shipment?.failedAttempts || 0) < APP_CONFIG.DELIVERY_RULES.MAX_FAILED_DELIVERY_ATTEMPTS) {
-        sendError(
-          res,
-          'RETURN_THRESHOLD_NOT_REACHED',
-          'Đơn hàng chưa đạt ngưỡng 3 lần giao thất bại để hoàn trả.',
-          409,
-          traceId
+      let order: Order;
+      try {
+        order = defaultStorage.returnShipment(
+          identifier,
+          user,
+          resolveFailurePointFromHeader(req.headers['x-simulate-failure'] as string)
         );
+      } catch (error) {
+        sendReturnShipmentError(res, error, traceId);
         return;
       }
-
-      const oldStatus = order.status;
-      order.status = 'RETURNING';
-      order.updatedAt = new Date().toISOString();
-      order.history = order.history || [];
-      order.history.push({
-        id: `hist_${order.id}_${order.history.length + 1}`,
-        oldStatus,
-        newStatus: 'RETURNING',
-        changedBy: user.id,
-        changedByName: user.fullName,
-        changedByEmail: user.email,
-        changedAt: order.updatedAt,
-        notes: 'Chuyển trạng thái hoàn trả về người bán sau 3 lần giao thất bại',
-      });
+      const history = order.history?.[order.history.length - 1];
 
       sseManager.broadcast('order.status_changed', {
         orderId: order.id,
         orderCode: order.code,
-        oldStatus,
+        oldStatus: history?.oldStatus,
         newStatus: 'RETURNING',
         changedAt: order.updatedAt,
         changedBy: user.id,
         changedByName: user.fullName,
         changedByEmail: user.email,
-        notes: order.history[order.history.length - 1]?.notes,
+        notes: history?.notes,
       }, order.customerId);
 
       sendSuccess(res, order, 200, traceId);
@@ -663,41 +655,29 @@ export async function handleApiRequest(
       }
 
       const identifier = confirmReturnedMatch[1];
-      const order = defaultStorage.findOrderById(identifier) || defaultStorage.trackShipment(identifier);
-      if (!order) {
-        sendError(res, 'ORDER_NOT_FOUND', 'Đơn hàng không tồn tại.', 404, traceId);
+      let order: Order;
+      try {
+        order = defaultStorage.confirmReturnedShipment(
+          identifier,
+          user,
+          resolveFailurePointFromHeader(req.headers['x-simulate-failure'] as string)
+        );
+      } catch (error) {
+        sendReturnShipmentError(res, error, traceId);
         return;
       }
-      if (order.status !== 'RETURNING') {
-        sendError(res, 'INVALID_TRANSITION', 'Chỉ có thể xác nhận khi đơn đang chuyển hoàn về kho.', 409, traceId);
-        return;
-      }
-
-      const oldStatus = order.status;
-      order.status = 'RETURNED_TO_SELLER';
-      order.updatedAt = new Date().toISOString();
-      order.history = order.history || [];
-      order.history.push({
-        id: `hist_${order.id}_${order.history.length + 1}`,
-        oldStatus,
-        newStatus: 'RETURNED_TO_SELLER',
-        changedBy: user.id,
-        changedByName: user.fullName,
-        changedByEmail: user.email,
-        changedAt: order.updatedAt,
-        notes: 'Kho người bán đã nhận lại hàng hoàn.',
-      });
+      const history = order.history?.[order.history.length - 1];
 
       sseManager.broadcast('order.status_changed', {
         orderId: order.id,
         orderCode: order.code,
-        oldStatus,
+        oldStatus: history?.oldStatus,
         newStatus: 'RETURNED_TO_SELLER',
         changedAt: order.updatedAt,
         changedBy: user.id,
         changedByName: user.fullName,
         changedByEmail: user.email,
-        notes: order.history[order.history.length - 1]?.notes,
+        notes: history?.notes,
       }, order.customerId);
 
       sendSuccess(res, order, 200, traceId);

@@ -34,6 +34,17 @@ import {
 // Signals an authorization violation for ownership or role checks.
 export class ForbiddenError extends Error {}
 
+export class ShipmentTransitionError extends Error {
+  constructor(
+    readonly code: 'ORDER_NOT_FOUND' | 'RETURN_THRESHOLD_NOT_REACHED' | 'INVALID_TRANSITION',
+    message: string,
+    readonly status: 404 | 409
+  ) {
+    super(message);
+    this.name = 'ShipmentTransitionError';
+  }
+}
+
 export class AppStorage {
   private users: UserAccount[] = [];
   private products: Product[] = [];
@@ -348,6 +359,70 @@ export class AppStorage {
       notes: notes || `Cập nhật trạng thái sang ${getOrderStatusMeta(nextStatus).labelVi}`,
     });
 
+    return order;
+  }
+
+  // Starts the return to the seller after the failed delivery threshold is reached.
+  returnShipment(identifier: string, actor: UserProfile, failurePoint: FailurePoint = 'NONE'): Order {
+    return this.transitionReturnShipment(identifier, 'RETURNING', actor, failurePoint);
+  }
+
+  // Records that the seller received a returning shipment.
+  confirmReturnedShipment(identifier: string, actor: UserProfile, failurePoint: FailurePoint = 'NONE'): Order {
+    return this.transitionReturnShipment(identifier, 'RETURNED_TO_SELLER', actor, failurePoint);
+  }
+
+  // Validates and stores a return transition with its status history.
+  private transitionReturnShipment(
+    identifier: string,
+    nextStatus: 'RETURNING' | 'RETURNED_TO_SELLER',
+    actor: UserProfile,
+    failurePoint: FailurePoint
+  ): Order {
+    if (actor.role !== 'Admin') {
+      throw new ForbiddenError('Chỉ Quản trị viên mới có quyền cập nhật hoàn hàng.');
+    }
+    const order = this.orders.find((item) => item.id === identifier || item.shipment?.id === identifier)
+      || this.trackShipment(identifier);
+    if (!order) {
+      throw new ShipmentTransitionError('ORDER_NOT_FOUND', 'Đơn hàng không tồn tại.', 404);
+    }
+    if (nextStatus === 'RETURNING') {
+      if (order.status !== 'FAILED_DELIVERY' || (order.shipment?.failedAttempts || 0) < APP_CONFIG.DELIVERY_RULES.MAX_FAILED_DELIVERY_ATTEMPTS) {
+        throw new ShipmentTransitionError(
+          'RETURN_THRESHOLD_NOT_REACHED',
+          'Đơn hàng chưa đạt ngưỡng 3 lần giao thất bại để hoàn trả.',
+          409
+        );
+      }
+    } else if (order.status !== 'RETURNING') {
+      throw new ShipmentTransitionError(
+        'INVALID_TRANSITION',
+        'Chỉ có thể xác nhận khi đơn đang chuyển hoàn về kho.',
+        409
+      );
+    }
+    if (shouldFailAt('DELIVERY_STORE', failurePoint)) {
+      throw new StorageError('Không thể lưu trạng thái hoàn hàng. Đơn hàng không thay đổi.', 'DELIVERY_STORE');
+    }
+
+    const timestamp = new Date().toISOString();
+    const history = order.history || [];
+    const entry: StatusHistoryEntry = {
+      id: `hist_${order.id}_${history.length + 1}`,
+      oldStatus: order.status,
+      newStatus: nextStatus,
+      changedBy: actor.id,
+      changedByName: actor.fullName,
+      changedByEmail: actor.email,
+      changedAt: timestamp,
+      notes: nextStatus === 'RETURNING'
+        ? 'Chuyển trạng thái hoàn trả về người bán sau 3 lần giao thất bại'
+        : 'Kho người bán đã nhận lại hàng hoàn.',
+    };
+    order.history = [...history, entry];
+    order.status = nextStatus;
+    order.updatedAt = timestamp;
     return order;
   }
 
