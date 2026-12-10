@@ -509,7 +509,7 @@ export const CreateOrderPage: React.FC = () => {
             {createdOrder && (
               <Link
                 to={APP_PATHS.orderDetails(getOrderCode(createdOrder))}
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-mint-tertiary text-white hover:bg-mint-tertiary-hover transition-colors"
+                className="inline-flex items-center px-4 py-2 text-xs font-semibold rounded border border-mint-tertiary bg-mint-tertiary text-white hover:bg-mint-tertiary-hover transition-colors"
               >
                 Xem chi tiết đơn hàng
               </Link>
