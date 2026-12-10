@@ -210,6 +210,8 @@ This document defines the RESTful API endpoints and real-time event interfaces s
   ```
 - **Response**: `200 OK` with updated order status (`RETURNING`).
 - **Errors**: `409 Conflict` with `error.code` = `RETURN_THRESHOLD_NOT_REACHED` when the order is not in `DELIVERY_FAILED` or its failed delivery attempts are below the BR-06 threshold (UC-07 7.0.E1). The order status does not change.
+- **Identifier**: Accepts the shipment ID used by the frontend; existing order ID, order code, and tracking number aliases remain supported.
+- **Storage failure simulation**: `X-Simulate-Failure: delivery-store` returns `500` with `error.code` = `STORAGE_ERROR` before changing the order or its history. No status event is sent for the failed operation.
 
 ### 4.6 Confirm Return Received (Admin / Warehouse)
 - **POST** `/shipments/:id/confirm-returned`
@@ -222,6 +224,8 @@ This document defines the RESTful API endpoints and real-time event interfaces s
   }
   ```
 - **Response**: `200 OK` with updated order status (`RETURNED_TO_SELLER`).
+- **Errors**: `409 Conflict` with `error.code` = `INVALID_TRANSITION` when the order is not `RETURNING`; `404` with `ORDER_NOT_FOUND` when the identifier does not match an order or shipment.
+- **Identifier and storage failure simulation**: Uses the same identifier aliases and `X-Simulate-Failure: delivery-store` behavior as Section 4.5. State and history remain unchanged on a simulated failure.
 
 ---
 
