@@ -34,6 +34,7 @@ import {
 // Signals an authorization violation for ownership or role checks.
 export class ForbiddenError extends Error {}
 
+// Signals a rejected return transition with its HTTP status.
 export class ShipmentTransitionError extends Error {
   constructor(
     readonly code: 'ORDER_NOT_FOUND' | 'RETURN_THRESHOLD_NOT_REACHED' | 'INVALID_TRANSITION',

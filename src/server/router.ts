@@ -176,7 +176,9 @@ function sendError(
 
 // Maps return transition failures without changing the existing validation error codes.
 function sendReturnShipmentError(res: ServerResponse, error: unknown, traceId: string): void {
-  if (error instanceof ShipmentTransitionError) {
+  if (error instanceof ForbiddenError) {
+    sendError(res, 'FORBIDDEN', error.message, 403, traceId);
+  } else if (error instanceof ShipmentTransitionError) {
     sendError(res, error.code, error.message, error.status, traceId);
   } else if (error instanceof StorageError) {
     sendError(res, error.code, error.message, 500, traceId);
