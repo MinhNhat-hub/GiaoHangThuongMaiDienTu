@@ -22,9 +22,9 @@ Báo cáo này tổng hợp kết quả thực thi các bài kiểm thử đơn 
 
 | Tổng số tệp kiểm thử | Tổng số Test Cases | Số lượng Đạt (Passed) | Số lượng Lỗi (Failed) | Tỷ lệ Đạt (%) | Thời gian thực thi |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **17 tệp** | **112 tests** | **112** | **0** | **100%** | **~14.5 giây** |
+| **21 tệp** | **126 tests** | **126** | **0** | **100%** | **~42 giây** |
 
-*(Gồm 65 test cases frontend/shared trong 11 tệp do TV3 phụ trách và 47 test cases backend/server trong 6 tệp do TV4 phụ trách)*.
+*(Số liệu đo trên `main` tại `fa2ac89` bằng `npx vitest run`: gồm 12 tệp frontend/shared do TV3 phụ trách và 9 tệp backend/server do TV4 phụ trách — bổ sung thêm 4 tệp mới `copy-button.test.tsx`, `server-autostart.test.ts`, `server-history-notes.test.ts`, `server-realtime-payload.test.ts` so với mốc 112 tests trước đó. Ngoài ra các PR đang mở `#58`, `#60`, `#63` bổ sung thêm 11 unit test phía server).*
 
 ---
 

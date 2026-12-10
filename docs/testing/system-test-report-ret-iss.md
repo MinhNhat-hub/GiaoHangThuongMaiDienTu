@@ -3,8 +3,8 @@
 - **Môn học:** Nhập môn Công nghệ Phần mềm (SE113)
 - **Đề tài:** Hệ thống Quản lý Dịch vụ Giao hàng Thương mại Điện tử
 - **Người thực hiện:** TV4 (`@prime-2k12`)
-- **Commit kiểm thử:** `efcf042` (nhánh `main`)
-- **Ngày cập nhật:** 02/12/2026
+- **Commit kiểm thử:** `efcf042` (30 TC API thủ công) và `fa2ac89` (chạy thử Playwright trên `main`)
+- **Ngày cập nhật:** 10/12/2026
 
 ## 1. Phạm vi và cách tách biệt Unit Test với System Test
 
@@ -48,7 +48,8 @@ Môi trường chạy: khởi động server thật từ nhánh `main` (`efcf042
 - `TC-ISS-058`: Admin gọi `PATCH /api/v1/issues/:id/resolve` với `resolutionNotes` rỗng → HTTP `400`, sự cố vẫn chưa xử lý.
 - `TC-ISS-062`: Admin gọi `PATCH /api/v1/issues/iss_2/resolve` khi `ord_8` (3 lần thất bại) chưa chuyển `RETURNING` → HTTP `409`, `iss_2` giữ chưa xử lý.
 
-## 4. Phần còn lại (chờ PR kế tiếp)
+## 4. Kết quả chạy thử Playwright trên `main` (`fa2ac89`, 10/12/2026) và phần còn lại
 
-- Chạy 78 TC tự động RET (`tests/e2e/return.spec.ts`) và 55 TC tự động ISS (`tests/e2e/issue.spec.ts`) sau khi PR `#47` merge vào `main` (bao gồm các lượt kiểm chỗ nối A60 và A62).
-- Chạy tay 7 TC biên 15 ngày (`TC-RET-003`–`TC-RET-006`, `TC-RET-077`–`TC-RET-079`) khi kiểm tra mốc đồng hồ máy chủ.
+- **`tests/e2e/return.spec.ts` (77 ca không gắn `@isolated`)**: 10 ca đầu (`[1..10/77]`) qua liên tiếp; tới ca `[11/77]` (`return.spec.ts:200`, tạo 2 đơn liên tiếp) bị chặn do `main` chưa có PR `#62` (nút `order-create-btn` trên màn báo tạo đơn thành công) và chưa có PR `#58`/`#59` (`?all=true`, khiến danh sách đơn bị cắt ở 20 đơn sau 10 ca đầu).
+- **`tests/e2e/issue.spec.ts` (55 ca)**: chạy thử 30 ca đầu ghi nhận **18 Pass / 12 Fail**, nguyên nhân tập trung ở 3 nhóm trên `main`: (1) `POST /shipments/:id/return` và `confirm-returned` trả 404 khi nhận `shipmentId` (đã sửa ở PR `#60`), (2) thiếu SSE/danh sách đầy đủ (đã sửa ở PR `#57`, `#58`, `#59`), và (3) API danh sách Shipper đang lọc bỏ đơn `DAMAGED`/`LOST`/`DELIVERED` (chờ TV1 chốt SRS `Track.Update.List`).
+- **Nguyên tắc ghi workbook**: chưa đánh `Pass` vào `system-test-cases.xlsx` cho 133 ca Playwright và 7 ca biên 15 ngày (`TC-RET-003`–`TC-RET-006`, `TC-RET-077`–`TC-RET-079`); sẽ chạy lại trọn bộ và điền cột `Result` ngay sau khi cụm PR `#57`–`#62` được merge lên `main`.
