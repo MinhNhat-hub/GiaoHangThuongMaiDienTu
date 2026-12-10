@@ -91,6 +91,7 @@ const STREAM_EVENT_TYPES = [
 class RealtimeEventClient {
   private eventSource: EventSource | null = null;
   private streamToken: string | null = null;
+  private sessionCheckToken: string | null = null;
   private listeners = new Map<RealtimeEventType, Set<EventListenerFn<RealtimeEventType>>>();
   private statusListeners = new Set<StatusListenerFn>();
   private browserListenersAttached = false;
@@ -200,6 +201,9 @@ class RealtimeEventClient {
     };
 
     source.onerror = () => {
+      if (this.eventSource !== source || apiClient.getToken() !== token) {
+        return;
+      }
       const browserOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
       this.wasDisconnected = true;
       this.setStatus({
@@ -207,6 +211,14 @@ class RealtimeEventClient {
         isOffline: browserOffline,
         isReconnecting: !browserOffline,
       });
+      if (!browserOffline && this.sessionCheckToken !== token) {
+        this.sessionCheckToken = token;
+        void apiClient.checkSession().catch(() => undefined).finally(() => {
+          if (this.sessionCheckToken === token) {
+            this.sessionCheckToken = null;
+          }
+        });
+      }
     };
 
     for (const eventName of STREAM_EVENT_TYPES) {
