@@ -150,7 +150,7 @@ export const RegisterPage: React.FC = () => {
                       if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: undefined }));
                     }}
                     placeholder={getMessage(MESSAGES.REGISTER_PAGE.FULLNAME_PLACEHOLDER)}
-                    className={`w-full h-11 pl-10 pr-10 text-sm rounded-xl border bg-card text-mint-primary placeholder:text-mint-secondary/45 outline-none transition-all ${
+                    className={`w-full h-11 pl-10 pr-10 text-sm rounded-xl border bg-card text-mint-primary placeholder:text-mint-secondary/45 outline-none transition-colors ${
                       errors.fullName
                         ? 'border-red-400 focus:border-red-500 ring-2 ring-red-400/20'
                         : 'border-mint-secondary/30 focus:border-mint-tertiary focus:ring-2 focus:ring-mint-tertiary/20'
@@ -201,7 +201,7 @@ export const RegisterPage: React.FC = () => {
                       if (errors.phoneNumber) setErrors((prev) => ({ ...prev, phoneNumber: undefined }));
                     }}
                     placeholder={getMessage(MESSAGES.REGISTER_PAGE.PHONE_PLACEHOLDER)}
-                    className={`w-full h-11 pl-10 pr-10 text-sm rounded-xl border bg-card text-mint-primary placeholder:text-mint-secondary/45 outline-none transition-all ${
+                    className={`w-full h-11 pl-10 pr-10 text-sm rounded-xl border bg-card text-mint-primary placeholder:text-mint-secondary/45 outline-none transition-colors ${
                       errors.phoneNumber
                         ? 'border-red-400 focus:border-red-500 ring-2 ring-red-400/20'
                         : 'border-mint-secondary/30 focus:border-mint-tertiary focus:ring-2 focus:ring-mint-tertiary/20'
@@ -252,7 +252,7 @@ export const RegisterPage: React.FC = () => {
                       if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                     }}
                     placeholder={getMessage(MESSAGES.REGISTER_PAGE.EMAIL_PLACEHOLDER)}
-                    className={`w-full h-11 pl-10 pr-10 text-sm rounded-xl border bg-card text-mint-primary placeholder:text-mint-secondary/45 outline-none transition-all ${
+                    className={`w-full h-11 pl-10 pr-10 text-sm rounded-xl border bg-card text-mint-primary placeholder:text-mint-secondary/45 outline-none transition-colors ${
                       errors.email
                         ? 'border-red-400 focus:border-red-500 ring-2 ring-red-400/20'
                         : 'border-mint-secondary/30 focus:border-mint-tertiary focus:ring-2 focus:ring-mint-tertiary/20'
@@ -303,7 +303,7 @@ export const RegisterPage: React.FC = () => {
                       if (errors.password) setErrors((prev) => ({ ...prev, password: undefined }));
                     }}
                     placeholder={getMessage(MESSAGES.REGISTER_PAGE.PASSWORD_PLACEHOLDER)}
-                    className={`w-full h-11 pl-10 pr-16 text-sm rounded-xl border bg-card text-mint-primary placeholder:text-mint-secondary/45 outline-none transition-all ${
+                    className={`w-full h-11 pl-10 pr-16 text-sm rounded-xl border bg-card text-mint-primary placeholder:text-mint-secondary/45 outline-none transition-colors ${
                       errors.password
                         ? 'border-red-400 focus:border-red-500 ring-2 ring-red-400/20'
                         : 'border-mint-secondary/30 focus:border-mint-tertiary focus:ring-2 focus:ring-mint-tertiary/20'
@@ -347,7 +347,7 @@ export const RegisterPage: React.FC = () => {
                 type="submit"
                 data-testid={TEST_IDS.AUTH.REGISTER_SUBMIT_BUTTON}
                 disabled={isLoading}
-                className="w-full h-11 min-h-[44px] mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-mint-tertiary text-white font-semibold text-sm hover:bg-mint-tertiary-hover active:bg-mint-tertiary-active active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm cursor-pointer"
+                className="w-full h-11 min-h-[44px] mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-mint-tertiary text-white font-semibold text-sm hover:bg-mint-tertiary-hover active:bg-mint-tertiary-active active:scale-[0.98] transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm cursor-pointer"
               >
                 {isLoading ? (
                   <>

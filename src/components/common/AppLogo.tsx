@@ -21,21 +21,21 @@ export const AppLogo: React.FC<AppLogoProps> = ({
   return (
     <div className={`inline-flex items-center gap-3 ${className}`}>
       <img
-        src="/images/app-logo.png"
+        src="/images/logo.svg"
         onError={(e) => {
-          (e.currentTarget as HTMLImageElement).src = '/images/app-logo.jpg';
+          (e.currentTarget as HTMLImageElement).src = '/images/app-logo.png';
         }}
         alt="Logo GHC - Giao Hàng TMĐT"
-        className={`${dimensions.imgHeight} w-auto object-contain flex-shrink-0 drop-shadow-2xs`}
+        className={`${dimensions.imgHeight} w-auto object-contain flex-shrink-0 block`}
       />
 
       {showText && (
         <div className="flex flex-col">
-          <div className={`font-extrabold text-[#0D3B2E] tracking-tight leading-tight ${dimensions.fontSize}`}>
+          <div className={`font-bold text-mint-primary tracking-tight leading-tight ${dimensions.fontSize}`}>
             Giao Hàng TMĐT
           </div>
-          <div className={`text-[#6B8679] font-medium leading-none mt-0.5 ${dimensions.subSize}`}>
-            Dịch vụ Giao hàng & Vận chuyển Thông minh
+          <div className={`text-mint-secondary font-normal leading-none mt-0.5 ${dimensions.subSize}`}>
+            Quản lý Giao hàng & Vận chuyển
           </div>
         </div>
       )}
