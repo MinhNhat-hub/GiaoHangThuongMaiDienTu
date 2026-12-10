@@ -147,6 +147,19 @@ export const CreateOrderPage: React.FC = () => {
     return products.find((p) => p.id === productId)?.name ?? productId;
   };
 
+  const handleStartNewOrder = () => {
+    setLines([{ key: nextLineKey, productId: products[0]?.id ?? '', quantity: '1' }]);
+    setNextLineKey((prev) => prev + 1);
+    setRecipientName('');
+    setRecipientPhone('');
+    setDeliveryAddress('');
+    setLineErrors({});
+    setRecipientErrors({});
+    setApiError(null);
+    setCreatedOrder(null);
+    setStep('product');
+  };
+
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="bg-card rounded-2xl border border-mint-secondary/20 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
@@ -501,9 +514,18 @@ export const CreateOrderPage: React.FC = () => {
                 Xem chi tiết đơn hàng
               </Link>
             )}
+            <button
+              type="button"
+              data-testid={TEST_IDS.ORDER.CREATE_BUTTON}
+              onClick={handleStartNewOrder}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded border border-mint-tertiary text-mint-tertiary bg-white hover:bg-neutral-50 transition-colors cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Tạo đơn hàng mới</span>
+            </button>
             <Link
               to={APP_PATHS.orderList}
-              className="px-4 py-2 text-xs font-semibold rounded-lg border border-mint-secondary/30 text-mint-primary hover:bg-mint-neutral transition-colors"
+              className="px-4 py-2 text-xs font-semibold rounded border border-neutral-300 text-neutral-800 bg-white hover:bg-neutral-50 transition-colors"
             >
               Danh sách đơn hàng
             </Link>
