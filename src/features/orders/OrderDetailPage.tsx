@@ -6,6 +6,7 @@ import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { CopyButton } from '@/components/common/CopyButton';
 import { ErrorBanner } from '@/components/common/ErrorBanner';
 import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
+import { DeliveryProgressStepper } from '@/components/common/DeliveryProgressStepper';
 import { OrderStatusTimeline } from '@/components/common/OrderStatusTimeline';
 import { ProductThumbnail } from '@/components/common/ProductThumbnail';
 import { StatusBadge } from '@/components/common/StatusBadge';
@@ -172,21 +173,6 @@ export const OrderDetailPage: React.FC = () => {
   };
 
   const orderCode = order ? getOrderCode(order) : id ?? '';
-  const deliverySteps = [
-    { key: 'PENDING_CONFIRMATION', label: 'Chờ xác nhận' },
-    { key: 'WAITING_PICKUP', label: 'Chờ lấy hàng' },
-    { key: 'DELIVERING', label: 'Đang giao' },
-    { key: 'DELIVERED', label: 'Đã giao' },
-  ] as const;
-  const activeStepIndex = order
-    ? order.status === 'PENDING_CONFIRMATION'
-      ? 0
-      : order.status === 'WAITING_PICKUP'
-        ? 1
-        : order.status === 'DELIVERING' || order.status === 'FAILED_DELIVERY'
-          ? 2
-          : 3
-    : 0;
 
   return (
     <div className="space-y-4">
@@ -289,46 +275,7 @@ export const OrderDetailPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="py-2 border-b border-neutral-200" aria-label="Tiến trình giao hàng">
-            <div className="grid grid-cols-4">
-              {deliverySteps.map((step, index) => {
-                const isDone = index < activeStepIndex || (index === 3 && order.status === 'DELIVERED');
-                const isCurrent = index === activeStepIndex && !isDone;
-                return (
-                  <div key={step.key} className="relative flex flex-col items-center text-center">
-                    {index > 0 && (
-                      <span
-                        aria-hidden="true"
-                        className={`absolute top-3 left-0 w-1/2 h-0.5 ${
-                          index <= activeStepIndex ? 'bg-mint-tertiary' : 'bg-neutral-200'
-                        }`}
-                      />
-                    )}
-                    {index < deliverySteps.length - 1 && (
-                      <span
-                        aria-hidden="true"
-                        className={`absolute top-3 right-0 w-1/2 h-0.5 ${
-                          index < activeStepIndex ? 'bg-mint-tertiary' : 'bg-neutral-200'
-                        }`}
-                      />
-                    )}
-                    <span
-                      className={`relative z-10 w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-semibold border-2 ${
-                        isDone
-                          ? 'bg-mint-tertiary border-mint-tertiary text-white'
-                          : isCurrent
-                            ? 'bg-white border-[#0B57D0] text-[#0B57D0]'
-                            : 'bg-white border-neutral-300 text-neutral-400'
-                      }`}
-                    >
-                      {index + 1}
-                    </span>
-                    <span className="mt-1.5 text-[11.5px] font-medium text-neutral-800">{step.label}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          <DeliveryProgressStepper status={order.status} />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
             <div className="bg-neutral-50 rounded p-3.5 border border-neutral-200 space-y-1">

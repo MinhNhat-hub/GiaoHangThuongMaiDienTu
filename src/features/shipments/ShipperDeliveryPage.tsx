@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Clock, Package, Truck, X } from 'lucide-react';
 import { ApiClientError, apiClient } from '@/api/client';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
+import { DeliveryProgressStepper } from '@/components/common/DeliveryProgressStepper';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorBanner } from '@/components/common/ErrorBanner';
 import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
@@ -517,64 +518,7 @@ export const ShipperDeliveryPage: React.FC = () => {
               <LoadingSkeleton rows={3} />
             ) : (
               <div className="space-y-4">
-                <div className="py-2 border-b border-neutral-200" aria-label="Tiến trình giao hàng">
-                  <div className="grid grid-cols-4">
-                    {[
-                      { key: 'PENDING_CONFIRMATION', label: 'Chờ xác nhận' },
-                      { key: 'WAITING_PICKUP', label: 'Chờ lấy hàng' },
-                      { key: 'DELIVERING', label: 'Đang giao' },
-                      { key: 'DELIVERED', label: 'Đã giao' },
-                    ].map((step, index) => {
-                      const activeStepIndex =
-                        historyOrder.status === 'PENDING_CONFIRMATION'
-                          ? 0
-                          : historyOrder.status === 'WAITING_PICKUP'
-                            ? 1
-                            : historyOrder.status === 'DELIVERING' ||
-                                historyOrder.status === 'FAILED_DELIVERY'
-                              ? 2
-                              : 3;
-                      const isDone =
-                        index < activeStepIndex ||
-                        (index === 3 && historyOrder.status === 'DELIVERED');
-                      const isCurrent = index === activeStepIndex && !isDone;
-                      return (
-                        <div key={step.key} className="relative flex flex-col items-center text-center">
-                          {index > 0 && (
-                            <span
-                              aria-hidden="true"
-                              className={`absolute top-3 left-0 w-1/2 h-0.5 ${
-                                index <= activeStepIndex ? 'bg-mint-tertiary' : 'bg-neutral-200'
-                              }`}
-                            />
-                          )}
-                          {index < 3 && (
-                            <span
-                              aria-hidden="true"
-                              className={`absolute top-3 right-0 w-1/2 h-0.5 ${
-                                index < activeStepIndex ? 'bg-mint-tertiary' : 'bg-neutral-200'
-                              }`}
-                            />
-                          )}
-                          <span
-                            className={`relative z-10 w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-semibold border-2 ${
-                              isDone
-                                ? 'bg-mint-tertiary border-mint-tertiary text-white'
-                                : isCurrent
-                                  ? 'bg-white border-[#0B57D0] text-[#0B57D0]'
-                                  : 'bg-white border-neutral-300 text-neutral-400'
-                            }`}
-                          >
-                            {index + 1}
-                          </span>
-                          <span className="mt-1.5 text-[11px] font-medium text-neutral-800">
-                            {step.label}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
+                <DeliveryProgressStepper status={historyOrder.status} />
                 <OrderStatusTimeline entries={historyOrder.history} />
               </div>
             )}

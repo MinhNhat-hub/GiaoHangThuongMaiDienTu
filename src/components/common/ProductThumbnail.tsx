@@ -6,10 +6,6 @@ const PRODUCT_IMAGE_BY_KEY: Record<string, string> = {
   'as-2': '/images/products/as-2-tshirt.jpg',
   prod_2: '/images/products/as-3-jeans.jpg',
   'as-3': '/images/products/as-3-jeans.jpg',
-  prod_3: '/images/products/as-4-jacket.jpg',
-  'as-4': '/images/products/as-4-jacket.jpg',
-  prod_4: '/images/products/as-5-sneakers.jpg',
-  'as-5': '/images/products/as-5-sneakers.jpg',
 };
 
 interface ProductThumbnailProps {
@@ -19,7 +15,7 @@ interface ProductThumbnailProps {
   size?: 'sm' | 'md';
 }
 
-// Resolves a product studio photo from known SKU or product ID with icon fallback.
+// Resolves a product studio photo from bundled product assets with icon fallback.
 function resolveProductImage(productId?: string, sku?: string, name?: string): string | null {
   const byId = productId ? PRODUCT_IMAGE_BY_KEY[productId.toLowerCase()] : undefined;
   if (byId) return byId;
@@ -28,8 +24,6 @@ function resolveProductImage(productId?: string, sku?: string, name?: string): s
   const normalizedName = (name || '').toLowerCase();
   if (normalizedName.includes('áo thun')) return '/images/products/as-2-tshirt.jpg';
   if (normalizedName.includes('quần jean')) return '/images/products/as-3-jeans.jpg';
-  if (normalizedName.includes('áo khoác')) return '/images/products/as-4-jacket.jpg';
-  if (normalizedName.includes('giày')) return '/images/products/as-5-sneakers.jpg';
   return null;
 }
 
@@ -39,19 +33,21 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
   name,
   size = 'md',
 }) => {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const src = resolveProductImage(productId, sku, name);
   const dimClass = size === 'sm' ? 'w-9 h-9' : 'w-11 h-11';
+  const showImage = Boolean(src) && failedSrc !== src;
 
   return (
     <div
       className={`${dimClass} rounded border border-neutral-200 bg-neutral-100 flex-shrink-0 flex items-center justify-center overflow-hidden`}
     >
-      {src && !failed ? (
+      {showImage && src ? (
         <img
+          key={src}
           src={src}
           alt={name}
-          onError={() => setFailed(true)}
+          onError={() => setFailedSrc(src)}
           className="w-full h-full object-cover block"
         />
       ) : (

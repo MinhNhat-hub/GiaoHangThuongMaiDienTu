@@ -16,7 +16,7 @@ export const LoginPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<LoginFormErrors>({});
-  const [serverError, setServerError] = useState<{ message: string; code?: string; traceId?: string } | null>(null);
+  const [serverError, setServerError] = useState<{ message: string; code?: string } | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -52,13 +52,11 @@ export const LoginPage: React.FC = () => {
         setServerError({
           message: err.message || MESSAGES.AUTH.LOGIN_FAILED.vi,
           code: err.code,
-          traceId: err.traceId,
         });
       } else {
         setServerError({
           message: MESSAGES.AUTH.LOGIN_FAILED.vi,
           code: 'UNEXPECTED_ERROR',
-          traceId: 'client_' + Date.now().toString(36),
         });
       }
     } finally {
@@ -148,6 +146,7 @@ export const LoginPage: React.FC = () => {
                     onChange={(e) => {
                       setEmail(e.target.value);
                       if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                      if (serverError) setServerError(null);
                     }}
                     placeholder={getMessage(MESSAGES.AUTH_PAGE.IDENTIFIER_PLACEHOLDER)}
                     className={`w-full h-11 pl-10 pr-10 text-sm rounded-xl border bg-card text-mint-primary placeholder:text-mint-secondary/45 outline-none transition-colors ${
@@ -199,6 +198,7 @@ export const LoginPage: React.FC = () => {
                     onChange={(e) => {
                       setPassword(e.target.value);
                       if (errors.password) setErrors((prev) => ({ ...prev, password: undefined }));
+                      if (serverError) setServerError(null);
                     }}
                     placeholder={getMessage(MESSAGES.AUTH_PAGE.PASSWORD_PLACEHOLDER)}
                     className={`w-full h-11 pl-10 pr-20 text-sm rounded-xl border bg-card text-mint-primary placeholder:text-mint-secondary/45 outline-none transition-colors ${
