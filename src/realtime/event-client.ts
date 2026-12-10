@@ -88,10 +88,13 @@ const STREAM_EVENT_TYPES = [
   'return.status_changed',
 ] as const;
 
+const SESSION_CHECK_COOLDOWN_MS = 3000;
+
 class RealtimeEventClient {
   private eventSource: EventSource | null = null;
   private streamToken: string | null = null;
   private sessionCheckToken: string | null = null;
+  private lastSessionCheckAt = 0;
   private listeners = new Map<RealtimeEventType, Set<EventListenerFn<RealtimeEventType>>>();
   private statusListeners = new Set<StatusListenerFn>();
   private browserListenersAttached = false;
@@ -211,8 +214,14 @@ class RealtimeEventClient {
         isOffline: browserOffline,
         isReconnecting: !browserOffline,
       });
-      if (!browserOffline && this.sessionCheckToken !== token) {
+      const now = Date.now();
+      if (
+        !browserOffline &&
+        this.sessionCheckToken !== token &&
+        now - this.lastSessionCheckAt >= SESSION_CHECK_COOLDOWN_MS
+      ) {
         this.sessionCheckToken = token;
+        this.lastSessionCheckAt = now;
         void apiClient.checkSession().catch(() => undefined).finally(() => {
           if (this.sessionCheckToken === token) {
             this.sessionCheckToken = null;
@@ -310,6 +319,8 @@ class RealtimeEventClient {
       this.eventSource = null;
     }
     this.streamToken = null;
+    this.sessionCheckToken = null;
+    this.lastSessionCheckAt = 0;
     this.wasDisconnected = false;
     this.setStatus({
       connected: false,

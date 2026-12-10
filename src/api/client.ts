@@ -242,7 +242,7 @@ export const apiClient = {
       method: 'POST',
       credentials: 'include',
     }).catch(() => undefined);
-    if (this.getToken() === token) {
+    if (token && this.getToken() === token) {
       this.clearToken();
     }
   },
