@@ -242,6 +242,14 @@ export class AppStorage {
       );
     }
 
+    if (shouldFailAt('ORDER_SUCCESS', failurePoint)) {
+      this.orders = orderBackup;
+      throw new StorageError(
+        'Không thể hoàn tất thông báo tạo đơn thành công. Giao dịch đã được hoàn tác.',
+        'ORDER_SUCCESS'
+      );
+    }
+
     return newOrder;
   }
 
