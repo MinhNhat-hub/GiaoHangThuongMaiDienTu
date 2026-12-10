@@ -3,6 +3,7 @@ export type FailurePoint =
   | 'NONE'
   | 'ORDER_STORE'
   | 'ORDER_HISTORY'
+  | 'ORDER_SUCCESS'
   | 'DELIVERY_STORE';
 
 export class StorageError extends Error {
@@ -44,7 +45,12 @@ export function shouldFailAt(targetPoint: FailurePoint, requestPoint?: FailurePo
 export function resolveFailurePointFromHeader(headerValue?: string | null): FailurePoint {
   if (!headerValue) return 'NONE';
   const normalized = headerValue.trim().toUpperCase().replace(/-/g, '_');
-  if (normalized === 'ORDER_STORE' || normalized === 'ORDER_HISTORY' || normalized === 'DELIVERY_STORE') {
+  if (
+    normalized === 'ORDER_STORE' ||
+    normalized === 'ORDER_HISTORY' ||
+    normalized === 'ORDER_SUCCESS' ||
+    normalized === 'DELIVERY_STORE'
+  ) {
     return normalized as FailurePoint;
   }
   return 'NONE';
