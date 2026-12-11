@@ -48,7 +48,7 @@ export const ProtectedLayout: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-canvas text-mint-primary flex flex-col">
+    <div className="min-h-screen bg-canvas text-mint-primary flex flex-col overflow-x-hidden">
       <AppHeader />
       <OfflineBanner
         isOffline={connectionStatus.isOffline}
@@ -56,7 +56,7 @@ export const ProtectedLayout: React.FC = () => {
         onReconnect={realtimeClient.reconnect}
       />
       <RealtimeNotificationBar token={token} user={user} />
-      <main className="flex-1 w-full max-w-7xl mx-auto p-6">
+      <main className="flex-1 w-full max-w-[1200px] mx-auto px-[clamp(16px,2.5vw,32px)] py-5 min-w-0">
         <Outlet />
       </main>
     </div>

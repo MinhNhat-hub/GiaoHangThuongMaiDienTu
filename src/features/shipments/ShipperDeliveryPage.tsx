@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Clock, Package, Truck, X } from 'lucide-react';
 import { ApiClientError, apiClient } from '@/api/client';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
+import { DeliveryProgressStepper } from '@/components/common/DeliveryProgressStepper';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorBanner } from '@/components/common/ErrorBanner';
 import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
@@ -277,24 +278,27 @@ export const ShipperDeliveryPage: React.FC = () => {
               <article
                 key={order.id}
                 data-testid={TEST_IDS.SHIPPER.SHIPMENT_CARD}
-                className="bg-card rounded-2xl border border-mint-secondary/20 p-5 shadow-sm space-y-4"
+                className="bg-white rounded border border-neutral-200 p-4 space-y-3.5"
               >
-                <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-neutral-100">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="inline-flex items-center gap-1.5 font-bold font-mono text-sm text-mint-primary">
+                      <span className="inline-flex items-center gap-1.5 font-semibold font-mono text-sm text-mint-primary">
                         <Package className="w-4 h-4 text-mint-tertiary" />
                         {orderCode}
                       </span>
-                      <StatusBadge status={order.status} showDot />
+                      <StatusBadge status={order.status} />
                       {failedAttempts > 0 && (
-                        <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-50 text-amber-800 border border-amber-200">
-                          Số lần giao thất bại: {failedAttempts}
-                        </span>
+                        <>
+                          <span className="text-neutral-300">|</span>
+                          <span className="text-xs font-medium font-mono text-[#C25E00]">
+                            Số lần giao thất bại: {failedAttempts}
+                          </span>
+                        </>
                       )}
                     </div>
                     {order.shipment && (
-                      <div className="text-xs font-mono text-mint-secondary">
+                      <div className="text-xs font-mono text-neutral-500">
                         Vận đơn: {order.shipment.trackingNumber} · Phân công:{' '}
                         {formatDateTimeVi(order.shipment.assignedAt)}
                       </div>
@@ -305,14 +309,14 @@ export const ShipperDeliveryPage: React.FC = () => {
                     type="button"
                     data-testid={TEST_IDS.SHIPPER.HISTORY_BUTTON}
                     onClick={() => void handleOpenHistory(order)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-mint-secondary/30 text-mint-primary hover:bg-mint-neutral transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded border border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-50 transition-colors cursor-pointer"
                   >
                     <Clock className="w-3.5 h-3.5" />
                     <span>Lịch sử trạng thái</span>
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 bg-mint-neutral/40 rounded-xl p-3.5 border border-mint-secondary/15 text-xs">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 bg-neutral-50 rounded p-3 border border-neutral-200 text-xs">
                   <div className="space-y-1">
                     <div className="font-semibold text-mint-primary">Người nhận hàng</div>
                     <div className="text-mint-secondary-dark">
@@ -347,7 +351,7 @@ export const ShipperDeliveryPage: React.FC = () => {
                           confirmLabel: 'Xác nhận Đang giao',
                         })
                       }
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-mint-tertiary text-white hover:bg-mint-tertiary-hover transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded bg-mint-tertiary text-white hover:bg-mint-tertiary-hover transition-colors cursor-pointer"
                     >
                       <Truck className="w-3.5 h-3.5" />
                       <span>
@@ -373,7 +377,7 @@ export const ShipperDeliveryPage: React.FC = () => {
                             confirmLabel: 'Xác nhận Đã giao',
                           })
                         }
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-mint-tertiary text-white hover:bg-mint-tertiary-hover transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded bg-mint-tertiary text-white hover:bg-mint-tertiary-hover transition-colors cursor-pointer"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Giao thành công</span>
@@ -383,7 +387,7 @@ export const ShipperDeliveryPage: React.FC = () => {
                         type="button"
                         data-testid={TEST_IDS.SHIPPER.REPORT_ISSUE_BUTTON}
                         onClick={() => handleOpenIssueForm(order)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded border border-neutral-300 bg-white text-[#C25E00] hover:bg-neutral-50 hover:border-amber-600/40 transition-colors cursor-pointer"
                       >
                         <AlertTriangle className="w-3.5 h-3.5" />
                         <span>Báo cáo sự cố</span>
@@ -393,7 +397,7 @@ export const ShipperDeliveryPage: React.FC = () => {
                 </div>
 
                 {isReporting && canDeliverOrReport && (
-                  <div className="bg-amber-50/60 border border-amber-200 rounded-xl p-4 space-y-3">
+                  <div className="bg-neutral-50 border border-neutral-200 rounded p-4 space-y-3">
                     <div className="space-y-1.5">
                       <label
                         htmlFor={`issue-type-${order.id}`}
@@ -494,9 +498,9 @@ export const ShipperDeliveryPage: React.FC = () => {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45"
         >
-          <div className="w-full max-w-xl max-h-[85vh] overflow-y-auto bg-card rounded-2xl p-6 shadow-xl border border-mint-secondary/20 space-y-4">
+          <div className="w-full max-w-xl max-h-[85vh] overflow-y-auto bg-white rounded-md p-6 shadow-lg border border-neutral-200 space-y-4">
             <div className="flex items-center justify-between gap-3 border-b border-mint-secondary/15 pb-3">
               <h2 className="text-lg font-bold text-mint-primary">
                 Lịch sử trạng thái đơn {getOrderCode(historyOrder)}
@@ -513,7 +517,10 @@ export const ShipperDeliveryPage: React.FC = () => {
             {loadingHistory ? (
               <LoadingSkeleton rows={3} />
             ) : (
-              <OrderStatusTimeline entries={historyOrder.history} />
+              <div className="space-y-4">
+                <DeliveryProgressStepper status={historyOrder.status} />
+                <OrderStatusTimeline entries={historyOrder.history} />
+              </div>
             )}
           </div>
         </div>

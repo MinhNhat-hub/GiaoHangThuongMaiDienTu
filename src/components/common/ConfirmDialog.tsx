@@ -35,9 +35,9 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       role="dialog"
       aria-modal="true"
       data-testid={TEST_IDS.COMMON.CONFIRM_DIALOG}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45"
     >
-      <div className="w-full max-w-md bg-card rounded-lg p-6 shadow-xl border border-mint-secondary/20">
+      <div className="w-full max-w-md bg-card rounded-md p-6 shadow-lg border border-neutral-200">
         <h3 className="text-lg font-bold text-mint-primary mb-2">{title}</h3>
         <p className="text-sm text-mint-secondary-dark mb-6 leading-relaxed">{message}</p>
         <div className="flex items-center justify-end gap-3">

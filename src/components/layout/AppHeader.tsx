@@ -28,26 +28,26 @@ export const AppHeader: React.FC = () => {
   };
 
   return (
-    <header className="bg-card border-b border-mint-secondary/15 px-4 sm:px-6 py-3 shadow-sm sticky top-0 z-40">
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-5">
-          <Link to={APP_PATHS.login} className="hover:opacity-90 transition-opacity">
+    <header className="bg-white border-b border-neutral-200 px-4 sm:px-6 h-14 flex items-center sticky top-0 z-30">
+      <div className="w-full max-w-[1200px] mx-auto flex items-center justify-between gap-3 min-w-0">
+        <div className="flex items-center gap-5 min-w-0">
+          <Link to={APP_PATHS.login} className="hover:opacity-90 transition-opacity flex-shrink-0">
             <AppLogo size="sm" showText={true} />
           </Link>
 
           {currentUser?.role === 'Customer' && (
-            <nav aria-label="Điều hướng Customer" className="flex items-center gap-3 text-xs font-semibold">
+            <nav aria-label="Điều hướng Customer" className="flex items-center gap-1 text-[13px] font-medium">
               <Link
                 to={APP_PATHS.orderList}
                 data-testid={TEST_IDS.COMMON.NAV_ORDER_LIST_LINK}
-                className="px-2.5 py-1.5 rounded-lg text-mint-primary hover:bg-mint-neutral transition-colors"
+                className="px-3 py-1.5 rounded text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition-colors"
               >
                 Đơn hàng
               </Link>
               <Link
                 to={APP_PATHS.returnList}
                 data-testid={TEST_IDS.COMMON.NAV_RETURN_LIST_LINK}
-                className="px-2.5 py-1.5 rounded-lg text-mint-primary hover:bg-mint-neutral transition-colors"
+                className="px-3 py-1.5 rounded text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition-colors"
               >
                 Hoàn hàng
               </Link>
@@ -55,11 +55,11 @@ export const AppHeader: React.FC = () => {
           )}
 
           {currentUser?.role === 'Shipper' && (
-            <nav aria-label="Điều hướng Shipper" className="flex items-center gap-3 text-xs font-semibold">
+            <nav aria-label="Điều hướng Shipper" className="flex items-center gap-1 text-[13px] font-medium">
               <Link
                 to={APP_PATHS.shipperDeliveries}
                 data-testid={TEST_IDS.SHIPPER.NAV_ASSIGNED_LINK}
-                className="px-2.5 py-1.5 rounded-lg text-mint-primary hover:bg-mint-neutral transition-colors"
+                className="px-3 py-1.5 rounded text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition-colors"
               >
                 Đơn được phân công
               </Link>
@@ -67,21 +67,21 @@ export const AppHeader: React.FC = () => {
           )}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 flex-shrink-0">
           {currentUser ? (
-            <div className="flex items-center gap-3 pl-3 border-l border-mint-secondary/20">
+            <div className="flex items-center gap-3 pl-3 border-l border-neutral-200">
               <div className="flex items-center gap-2 text-xs">
-                <span className="p-1 rounded bg-mint-neutral border border-mint-secondary/20">
+                <span className="p-1 rounded bg-neutral-100 border border-neutral-200">
                   {renderRoleIcon(currentUser.role)}
                 </span>
                 <div className="text-left">
                   <div
                     data-testid={TEST_IDS.COMMON.ACCOUNT_FULLNAME}
-                    className="font-semibold text-mint-primary"
+                    className="font-semibold text-neutral-900 leading-tight"
                   >
                     {currentUser.fullName}
                   </div>
-                  <div className="text-[11px] text-mint-secondary flex flex-wrap items-center gap-x-2">
+                  <div className="text-[11px] text-neutral-500 flex flex-wrap items-center gap-x-2">
                     <span data-testid={TEST_IDS.COMMON.ACCOUNT_EMAIL}>{currentUser.email}</span>
                     {currentUser.phoneNumber && (
                       <span data-testid={TEST_IDS.COMMON.ACCOUNT_PHONE}>{currentUser.phoneNumber}</span>
@@ -94,7 +94,7 @@ export const AppHeader: React.FC = () => {
                 type="button"
                 data-testid={TEST_IDS.AUTH.LOGOUT_BUTTON}
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-red-200 text-red-700 bg-red-50 hover:bg-red-100 active:bg-red-200 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded border border-neutral-300 text-neutral-800 bg-white hover:bg-neutral-100 transition-colors cursor-pointer"
                 title="Đăng xuất khỏi hệ thống"
               >
                 <LogOut className="w-3.5 h-3.5" />
@@ -105,13 +105,13 @@ export const AppHeader: React.FC = () => {
             <div className="flex items-center gap-2">
               <Link
                 to={APP_PATHS.login}
-                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-mint-tertiary text-white hover:bg-mint-tertiary-hover active:bg-mint-tertiary-active transition-colors shadow-sm"
+                className="px-3 py-1.5 text-xs font-semibold rounded bg-mint-tertiary text-white hover:bg-mint-tertiary-hover transition-colors"
               >
                 Đăng nhập
               </Link>
               <Link
                 to={APP_PATHS.register}
-                className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-mint-secondary/30 text-mint-primary hover:bg-mint-neutral transition-colors"
+                className="px-3 py-1.5 text-xs font-medium rounded border border-neutral-300 text-neutral-800 bg-white hover:bg-neutral-100 transition-colors"
               >
                 Đăng ký
               </Link>
