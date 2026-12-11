@@ -257,6 +257,9 @@ export const apiClient = {
 
   async listOrders(params?: { status?: string; page?: number; limit?: number }): Promise<Order[]> {
     const query = new URLSearchParams();
+    if (params?.page === undefined && params?.limit === undefined) {
+      query.set('all', 'true');
+    }
     if (params?.status) query.set('status', params.status);
     if (params?.page) query.set('page', String(params.page));
     if (params?.limit) query.set('limit', String(params.limit));
@@ -318,6 +321,9 @@ export const apiClient = {
 
   async listIssues(params?: { resolved?: boolean; page?: number; limit?: number }): Promise<DeliveryIssue[]> {
     const query = new URLSearchParams();
+    if (params?.page === undefined && params?.limit === undefined) {
+      query.set('all', 'true');
+    }
     if (typeof params?.resolved === 'boolean') query.set('resolved', String(params.resolved));
     if (params?.page) query.set('page', String(params.page));
     if (params?.limit) query.set('limit', String(params.limit));
