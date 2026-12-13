@@ -13,7 +13,13 @@ import type {
   SubmitReturnPayload,
   UserProfile,
 } from '@/types/api';
-import type { OrderStatusCode, ReturnStatusCode } from '@/constants/status-map';
+import {
+  getOrderStatusMeta,
+  getReturnReasonLabel,
+  type OrderStatusCode,
+  type ReturnStatusCode,
+} from '@/constants/status-map';
+import { getIssueTypeLabel } from '@/constants/issues';
 import { APP_CONFIG } from '@/constants/config';
 import {
   FailurePoint,
@@ -24,6 +30,9 @@ import {
   UserAccount,
   getInitialSeedData,
 } from './seedData';
+
+// Signals an authorization violation for ownership or role checks.
+export class ForbiddenError extends Error {}
 
 export class AppStorage {
   private users: UserAccount[] = [];
@@ -299,7 +308,7 @@ export class AppStorage {
       throw new Error('Vận đơn hoặc đơn hàng không tồn tại');
     }
     if (order.shipment?.shipperId !== actor.id) {
-      throw new Error('Chỉ nhân viên giao hàng được phân công mới có quyền cập nhật');
+      throw new ForbiddenError('Chỉ nhân viên giao hàng được phân công mới có quyền cập nhật');
     }
 
     const timestamp = new Date().toISOString();
@@ -321,6 +330,8 @@ export class AppStorage {
         throw new Error('Chỉ có thể xác nhận giao hàng khi đơn đang trong trạng thái giao');
       }
       nextStatus = 'DELIVERED';
+    } else {
+      throw new Error('Hành động cập nhật trạng thái không hợp lệ');
     }
 
     order.status = nextStatus;
@@ -334,7 +345,7 @@ export class AppStorage {
       changedByName: actor.fullName,
       changedByEmail: actor.email,
       changedAt: timestamp,
-      notes: notes || `Cập nhật trạng thái sang ${nextStatus}`,
+      notes: notes || `Cập nhật trạng thái sang ${getOrderStatusMeta(nextStatus).labelVi}`,
     });
 
     return order;
@@ -399,7 +410,7 @@ export class AppStorage {
         throw new Error('Nhân viên chỉ có thể báo sự cố khi đơn đang trên đường giao');
       }
       if (order.shipment?.shipperId !== actor.id) {
-        throw new Error('Bạn không được phân công đơn hàng này');
+        throw new ForbiddenError('Bạn không được phân công đơn hàng này');
       }
       if (payload.issueType !== 'FAILED_DELIVERY' && payload.issueType !== 'DAMAGED' && payload.issueType !== 'LOST') {
         throw new Error('Loại sự cố không hợp lệ cho nhân viên giao hàng');
@@ -412,7 +423,7 @@ export class AppStorage {
         throw new Error('Quản trị viên chỉ được xác nhận sự cố thất lạc');
       }
     } else {
-      throw new Error('Không có quyền báo cáo sự cố');
+      throw new ForbiddenError('Không có quyền báo cáo sự cố');
     }
 
     const timestamp = new Date().toISOString();
@@ -452,6 +463,8 @@ export class AppStorage {
     order.status = nextStatus;
     order.updatedAt = timestamp;
     order.history = order.history || [];
+    const issueLabel = getIssueTypeLabel(payload.issueType);
+    const issueDetail = payload.notes?.trim();
     order.history.push({
       id: `hist_${order.id}_${order.history.length + 1}`,
       oldStatus: previousStatus,
@@ -460,7 +473,9 @@ export class AppStorage {
       changedByName: actor.fullName,
       changedByEmail: actor.email,
       changedAt: timestamp,
-      notes: `Báo cáo sự cố ${payload.issueType}: ${payload.notes || ''}`.trim(),
+      notes: issueDetail
+        ? `Báo cáo sự cố ${issueLabel}: ${issueDetail}`
+        : `Báo cáo sự cố ${issueLabel}`,
     });
 
     this.issues.push(newIssue);
@@ -522,6 +537,14 @@ export class AppStorage {
 
   // Submits a return request enforcing return window and active limit
   submitReturn(payload: SubmitReturnPayload, customer: UserProfile): ReturnRequest {
+    if (
+      payload.reason !== 'DAMAGED_OR_DEFECTIVE' &&
+      payload.reason !== 'ITEM_NOT_RECEIVED' &&
+      payload.reason !== 'OTHER'
+    ) {
+      throw new Error('Lý do hoàn hàng không hợp lệ');
+    }
+
     const notes = payload.notes?.trim();
     if (payload.reason === 'OTHER' && !notes) {
       throw new Error('Lý do khác yêu cầu phải nhập phần mô tả chi tiết');
@@ -609,8 +632,9 @@ export class AppStorage {
             newStatus: nextStatus,
             changedBy: reviewer.id,
             changedByName: reviewer.fullName,
+            changedByEmail: reviewer.email,
             changedAt: timestamp,
-            notes: `Duyệt hoàn hàng lý do ${request.reason}, chuyển trạng thái sang ${nextStatus}`,
+            notes: `Duyệt hoàn hàng lý do ${getReturnReasonLabel(request.reason)}, chuyển trạng thái sang ${getOrderStatusMeta(nextStatus).labelVi}`,
           });
         }
       }

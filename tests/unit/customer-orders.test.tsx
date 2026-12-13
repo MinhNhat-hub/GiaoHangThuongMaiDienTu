@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiClient } from '@/api/client';
+import { apiClient, ApiClientError } from '@/api/client';
 import { TEST_IDS } from '@/constants/test-ids';
 import { CreateOrderPage } from '@/features/orders/CreateOrderPage';
 import { CustomerHomePage } from '@/features/orders/CustomerHomePage';
@@ -345,5 +345,36 @@ describe('customer order list, creation, and details workflows', () => {
     await user.click(screen.getByTestId(TEST_IDS.ADMIN.CONFIRM_RETURNED_BUTTON));
     await user.click(screen.getByTestId(TEST_IDS.COMMON.CONFIRM_DIALOG_CONFIRM));
     expect(confirmSpy).toHaveBeenCalledWith('ship_1');
+  });
+
+  it('test_displays_server_error_reason_when_create_order_fails_with_500', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(apiClient, 'getProducts').mockResolvedValue(SAMPLE_PRODUCTS);
+    vi.spyOn(apiClient, 'createOrder').mockRejectedValue(
+      new ApiClientError('Lỗi lưu trữ đơn hàng từ máy chủ', 'ORDER_CREATE_FAILED', 'tr_err_500', 500)
+    );
+
+    render(
+      <MemoryRouter initialEntries={['/orders/new']}>
+        <CreateOrderPage />
+      </MemoryRouter>
+    );
+
+    await screen.findByTestId(TEST_IDS.ORDER.STEP_PRODUCT);
+    await user.selectOptions(screen.getByTestId(TEST_IDS.ORDER.PRODUCT_SELECT), 'prod_1');
+    await user.click(screen.getByTestId(TEST_IDS.ORDER.NEXT_STEP_BUTTON));
+
+    await user.type(screen.getByTestId(TEST_IDS.ORDER.RECIPIENT_NAME_INPUT), 'Tran Minh');
+    await user.type(screen.getByTestId(TEST_IDS.ORDER.RECIPIENT_PHONE_INPUT), '0987654321');
+    await user.type(screen.getByTestId(TEST_IDS.ORDER.DELIVERY_ADDRESS_INPUT), '45 Nguyen Hue');
+    await user.click(screen.getByTestId(TEST_IDS.ORDER.NEXT_STEP_BUTTON));
+
+    await screen.findByTestId(TEST_IDS.ORDER.STEP_CONFIRM);
+    await user.click(screen.getByTestId(TEST_IDS.ORDER.SUBMIT_ORDER_BUTTON));
+
+    const banner = await screen.findByTestId(TEST_IDS.COMMON.ERROR_BANNER);
+    expect(banner).toBeVisible();
+    expect(banner).toHaveTextContent('Lỗi lưu trữ đơn hàng từ máy chủ');
+    expect(screen.queryByTestId(TEST_IDS.ORDER.SUCCESS_CODE)).toBeNull();
   });
 });

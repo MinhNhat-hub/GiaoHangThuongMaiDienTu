@@ -33,8 +33,25 @@ export function closeServer(server: http.Server): Promise<void> {
   });
 }
 
-// Auto-start when executed directly via vite-node or node
-if (process.argv[1]?.includes('server') || process.env.RUN_STANDALONE === 'true') {
+// Checks whether the server entrypoint was invoked directly rather than imported by tests.
+export function shouldAutoStartServer(
+  argv: string[] = process.argv,
+  env: NodeJS.ProcessEnv = process.env
+): boolean {
+  if (env.RUN_STANDALONE === 'true') {
+    return true;
+  }
+  if (env.VITEST || env.NODE_ENV === 'test') {
+    return false;
+  }
+  const entryArg = argv[1] || '';
+  return (
+    /(?:^|[/\\])vite-node(?:\.[cm]?js)?$/.test(entryArg) ||
+    /(?:^|[/\\])src[/\\]server[/\\]index\.[cm]?[jt]s$/.test(entryArg)
+  );
+}
+
+if (shouldAutoStartServer()) {
   const port = parseInt(process.env.PORT || '3000', 10);
   startServer(port).catch((err) => {
     console.error('Failed to start server:', err);

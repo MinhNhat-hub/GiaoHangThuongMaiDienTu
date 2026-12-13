@@ -83,7 +83,7 @@ export const SEED_PRODUCTS: Product[] = [
   },
 ];
 
-const now = new Date('2026-11-20T10:00:00.000Z');
+const now = new Date();
 const twoDaysAgo = new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString();
 const twentyDaysAgo = new Date(now.getTime() - 20 * 24 * 60 * 60 * 1000).toISOString();
 const currentDateIso = now.toISOString();

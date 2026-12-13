@@ -738,7 +738,8 @@ export const AdminDashboardPage: React.FC = () => {
                           Lưu kết quả
                         </button>
 
-                        {issue.issueType === 'FAILED_DELIVERY' && (
+                        {issue.issueType === 'FAILED_DELIVERY' &&
+                          (!associatedOrder || canMoveToReturning(associatedOrder)) && (
                           <button
                             type="button"
                             data-testid={TEST_IDS.ADMIN.ISSUE_RETURN_BUTTON}
