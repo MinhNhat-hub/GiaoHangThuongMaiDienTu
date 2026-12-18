@@ -180,7 +180,7 @@ export const CreateOrderPage: React.FC = () => {
             type="button"
             data-testid={TEST_IDS.ORDER.CANCEL_ORDER_CREATION_BUTTON}
             onClick={() => navigate(APP_PATHS.orderList)}
-            className="px-4 py-2 text-xs font-medium rounded-sm border border-neutral-300 text-mint-primary bg-white hover:bg-neutral-100 transition-colors cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold rounded-lg border border-red-200 text-red-700 bg-red-50 hover:bg-red-100 transition-colors"
           >
             Hủy tạo đơn
           </button>
@@ -270,7 +270,7 @@ export const CreateOrderPage: React.FC = () => {
                       type="button"
                       onClick={() => handleRemoveLine(line.key)}
                       aria-label={`Xóa dòng sản phẩm ${index + 1}`}
-                      className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium rounded-sm border border-neutral-300 text-[#B91C1C] bg-white hover:bg-red-50 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium rounded-lg border border-red-200 text-red-700 bg-red-50 hover:bg-red-100 transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>Xóa</span>

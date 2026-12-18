@@ -179,14 +179,14 @@ export const ReturnRequestPage: React.FC = () => {
       {loading ? (
         <LoadingSkeleton rows={3} />
       ) : ineligibleReason ? (
-        <div className="space-y-3">
+        <div className="space-y-4">
           <ErrorBanner message={ineligibleReason} />
-          <div className="flex justify-start">
+          <div className="flex justify-end">
             <button
               type="button"
               data-testid={TEST_IDS.RETURN.CANCEL_BUTTON}
               onClick={() => navigate(APP_PATHS.orderDetails(orderCode))}
-              className="px-4 py-2 text-xs font-medium rounded-sm border border-neutral-300 bg-white text-mint-primary hover:bg-neutral-100 transition-colors cursor-pointer"
+              className="px-4 py-2 text-xs font-semibold rounded-lg border border-mint-secondary/35 text-mint-primary hover:bg-mint-neutral transition-colors"
             >
               Hủy bỏ
             </button>

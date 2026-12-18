@@ -23,10 +23,10 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({
     <div
       role="alert"
       data-testid={TEST_IDS.COMMON.ERROR_BANNER}
-      className={`rounded-sm border border-red-200 bg-red-50 p-4 text-red-900 ${className}`}
+      className={`rounded-md border border-red-200 bg-red-50 p-4 text-red-900 ${className}`}
     >
       <div className="flex items-start gap-3">
-        <AlertCircle className="w-5 h-5 text-[#B91C1C] flex-shrink-0 mt-0.5" />
+        <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
         <div className="flex-1 text-sm">
           <div className="font-semibold">{message}</div>
           {details && details.length > 0 && (

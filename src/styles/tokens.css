@@ -15,27 +15,27 @@
      Tier 1: Primitive Tokens (Raw Palette & Scales)
      ========================================================================= */
 
-  /* Brand Forest Green + Neutral Surfaces */
-  --primitive-mint-primary: #171717;        /* Core text & headlines */
-  --primitive-mint-secondary: #525252;      /* Secondary text (WCAG AA > 7:1 on white) */
-  --primitive-mint-secondary-dark: #404040; /* Darker secondary for captions */
-  --primitive-mint-tertiary: #007A5A;       /* Primary brand action green */
-  --primitive-mint-tertiary-hover: #00664B; /* Button hover state */
-  --primitive-mint-tertiary-active: #00523C;/* Button active state */
-  --primitive-mint-neutral: #F6F7F8;        /* Page foundation canvas */
-  --primitive-mint-surface: #FFFFFF;        /* Clean card surface */
+  /* Shopee / Shopify Operations Neutral + Brand Forest */
+  --primitive-mint-primary: #222222;        /* Core text & headlines */
+  --primitive-mint-secondary: #555555;      /* Secondary text (WCAG AA > 7:1 on white) */
+  --primitive-mint-secondary-dark: #444444; /* Darker secondary for captions */
+  --primitive-mint-tertiary: #007A5A;       /* Functional primary CTA green */
+  --primitive-mint-tertiary-hover: #006147; /* Button hover state */
+  --primitive-mint-tertiary-active: #004F3A;/* Button active state */
+  --primitive-mint-neutral: #F5F5F5;        /* Page foundation canvas */
+  --primitive-mint-surface: #FFFFFF;        /* Clean flat card surface */
   --primitive-mint-on-primary: #FFFFFF;     /* Contrast text on primary buttons */
 
   /* Alpha Opacity Primitives */
-  --primitive-secondary-15: rgba(23, 23, 23, 0.06);
-  --primitive-secondary-22: rgba(23, 23, 23, 0.1);
-  --primitive-secondary-33: rgba(23, 23, 23, 0.15);
-  --primitive-secondary-44: rgba(23, 23, 23, 0.2);
-  --primitive-secondary-55: rgba(23, 23, 23, 0.3);
-  --primitive-secondary-66: rgba(23, 23, 23, 0.4);
-  --primitive-tertiary-10: rgba(23, 23, 23, 0.05);
-  --primitive-tertiary-44: rgba(23, 23, 23, 0.2);
-  --primitive-primary-15: rgba(10, 10, 10, 0.06);
+  --primitive-secondary-15: rgba(107, 134, 121, 0.15);
+  --primitive-secondary-22: rgba(107, 134, 121, 0.133);
+  --primitive-secondary-33: rgba(107, 134, 121, 0.2);
+  --primitive-secondary-44: rgba(107, 134, 121, 0.27);
+  --primitive-secondary-55: rgba(107, 134, 121, 0.33);
+  --primitive-secondary-66: rgba(107, 134, 121, 0.4);
+  --primitive-tertiary-10: rgba(40, 199, 111, 0.06);
+  --primitive-tertiary-44: rgba(40, 199, 111, 0.27);
+  --primitive-primary-15: rgba(13, 59, 46, 0.08);
 
   /* Status Group Primitives (High Contrast & Semantic Visual Clarity) */
   --primitive-status-pending-bg: transparent;
@@ -55,17 +55,17 @@
   --primitive-status-warning-fg: #D97706;                             /* Outlined Matching Ink */
 
   --primitive-status-danger-bg: transparent;
-  --primitive-status-danger-border: #B91C1C;
-  --primitive-status-danger-fg: #B91C1C;
+  --primitive-status-danger-border: #E11D48;
+  --primitive-status-danger-fg: #E11D48;                              /* Outlined Matching Ink */
 
   --primitive-status-accepted-bg: transparent;
   --primitive-status-accepted-border: var(--primitive-mint-tertiary);
   --primitive-status-accepted-fg: var(--primitive-mint-tertiary);     /* Outlined Matching Ink #28C76F */
 
-  /* Compact Radii Primitives (6/8/12px) */
-  --primitive-radius-sm: 6px;
-  --primitive-radius-md: 8px;
-  --primitive-radius-lg: 12px;
+  /* Operational Radii Primitives (Crisp 4/6/8px — no bloated pill inputs/buttons) */
+  --primitive-radius-sm: 4px;
+  --primitive-radius-md: 6px;
+  --primitive-radius-lg: 8px;
   --primitive-radius-full: 9999px;
 
   /* Neobank Mint Spacing Primitives */
@@ -80,7 +80,7 @@
   /* Surface & Canvas (60-30-10 Rule) */
   --color-surface-canvas: var(--primitive-mint-neutral);   /* 60% Page Foundation */
   --color-surface-card: var(--primitive-mint-surface);     /* 30% Structural Cards */
-  --color-surface-sidebar: #FAFAFA;
+  --color-surface-sidebar: var(--primitive-mint-surface);
 
   /* Typography Colors */
   --color-text-primary: var(--primitive-mint-primary);         /* 12.48:1 on #FFFFFF, 11.77:1 on #F3FAF5 */
@@ -121,7 +121,7 @@
   --status-accepted-fg: var(--primitive-status-accepted-fg);
 
   /* Fonts */
-  --font-family-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-family-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-family-body: var(--font-family-sans);
   --font-family-code: "JetBrains Mono", monospace;
 
@@ -155,21 +155,16 @@ html, body {
 }
 
 body {
-  background-color: var(--color-surface-canvas);
+  background: var(--color-surface-canvas);
   color: var(--color-text-primary);
   font-family: var(--font-family-sans);
   font-size: var(--font-size-body);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   margin: 0;
   padding: 0;
   min-height: 100vh;
-}
-
-.bg-auth-dots {
-  background-color: var(--color-surface-canvas);
-  background-image: radial-gradient(rgba(23, 23, 23, 0.08) 1px, transparent 1px);
-  background-size: 20px 20px;
 }
 
 a {
@@ -346,8 +341,7 @@ a {
   background: var(--primitive-mint-surface);
   border-radius: var(--primitive-radius-lg);
   padding: var(--primitive-spacing-lg);
-  border: 1px solid #E5E5E5;
-  box-shadow: 0 0 0 1px rgba(23, 23, 23, 0.04), 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--primitive-secondary-22);
 }
 
 .card-padless {

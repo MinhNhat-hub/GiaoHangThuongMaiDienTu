@@ -378,11 +378,7 @@ export const ShipperDeliveryPage: React.FC = () => {
                             confirmLabel: 'Xác nhận Đã giao',
                           })
                         }
-                        className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-sm transition-colors cursor-pointer w-full sm:w-auto ${
-                          isReporting
-                            ? 'border border-neutral-300 bg-white text-mint-secondary hover:bg-neutral-50'
-                            : 'bg-mint-tertiary text-white hover:bg-mint-tertiary-hover'
-                        }`}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded bg-mint-tertiary text-white hover:bg-mint-tertiary-hover transition-colors cursor-pointer"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Giao thành công</span>
@@ -392,11 +388,7 @@ export const ShipperDeliveryPage: React.FC = () => {
                         type="button"
                         data-testid={TEST_IDS.SHIPPER.REPORT_ISSUE_BUTTON}
                         onClick={() => handleOpenIssueForm(order)}
-                        className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-sm border transition-colors cursor-pointer w-full sm:w-auto ${
-                          isReporting
-                            ? 'border-amber-600 bg-amber-50 text-[#92400E] font-semibold'
-                            : 'border-neutral-300 bg-white text-[#B45309] hover:bg-neutral-50 hover:border-amber-600/40'
-                        }`}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded border border-neutral-300 bg-white text-[#C25E00] hover:bg-neutral-50 hover:border-amber-600/40 transition-colors cursor-pointer"
                       >
                         <AlertTriangle className="w-3.5 h-3.5" />
                         <span>Báo cáo sự cố</span>
@@ -406,10 +398,7 @@ export const ShipperDeliveryPage: React.FC = () => {
                 </div>
 
                 {isReporting && canDeliverOrReport && (
-                  <div className="bg-neutral-50 border border-neutral-300 border-l-[3px] border-l-amber-600 rounded-md p-4 space-y-3">
-                    <div className="text-[13px] font-bold text-mint-primary">
-                      Biểu mẫu báo cáo sự cố
-                    </div>
+                  <div className="bg-neutral-50 border border-neutral-200 rounded p-4 space-y-3">
                     <div className="space-y-1.5">
                       <label
                         htmlFor={`issue-type-${order.id}`}
@@ -464,14 +453,14 @@ export const ShipperDeliveryPage: React.FC = () => {
                       </p>
                     )}
 
-                    <div className="flex flex-col-reverse sm:flex-row sm:justify-start gap-2 pt-1">
+                    <div className="flex justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => {
                           setReportingOrderId(null);
                           setIssueFormError(null);
                         }}
-                        className="w-full sm:w-auto px-3.5 py-2 text-xs font-medium rounded-sm border border-neutral-300 bg-white text-mint-primary hover:bg-neutral-100 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 text-xs font-semibold rounded-md border border-mint-secondary/30 text-mint-primary hover:bg-mint-neutral"
                       >
                         Hủy
                       </button>
@@ -479,7 +468,7 @@ export const ShipperDeliveryPage: React.FC = () => {
                         type="button"
                         data-testid={TEST_IDS.SHIPPER.SUBMIT_ISSUE_BUTTON}
                         onClick={() => handleRequestIssueConfirm(order)}
-                        className="w-full sm:w-auto px-4 py-2 text-xs font-semibold rounded-sm bg-amber-600 text-white hover:bg-amber-700 transition-colors cursor-pointer"
+                        className="px-3.5 py-1.5 text-xs font-semibold rounded-md bg-amber-600 text-white hover:bg-amber-700 transition-colors"
                       >
                         Gửi báo cáo sự cố
                       </button>

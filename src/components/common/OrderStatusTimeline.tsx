@@ -28,7 +28,6 @@ export const OrderStatusTimeline: React.FC<OrderStatusTimelineProps> = ({
       ) : (
         <ol className="relative border-l-2 border-neutral-200 ml-2 pl-5 space-y-4">
           {sortedEntries.map((entry, index) => {
-            const isLatest = index === sortedEntries.length - 1;
             const oldLabel = entry.oldStatus
               ? getOrderStatusMeta(entry.oldStatus)?.labelVi ?? entry.oldStatus
               : '';
@@ -46,20 +45,10 @@ export const OrderStatusTimeline: React.FC<OrderStatusTimelineProps> = ({
               >
                 <span
                   aria-hidden="true"
-                  className={`absolute top-1 rounded-full ring-4 ring-white ${
-                    isLatest
-                      ? '-left-[26px] w-3 h-3 bg-mint-tertiary'
-                      : '-left-[25px] w-2.5 h-2.5 bg-neutral-300'
-                  }`}
+                  className="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-mint-tertiary ring-4 ring-white"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div
-                    className={`flex flex-wrap items-center gap-1.5 ${
-                      isLatest
-                        ? 'text-[14px] font-bold text-mint-primary'
-                        : 'text-[13px] font-medium text-mint-secondary'
-                    }`}
-                  >
+                  <div className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-mint-primary">
                     <span data-testid={TEST_IDS.ORDER.TIMELINE_ENTRY_OLD_STATUS}>{oldLabel}</span>
                     {oldLabel ? (
                       <span aria-hidden="true" className="text-neutral-400">
@@ -68,15 +57,10 @@ export const OrderStatusTimeline: React.FC<OrderStatusTimelineProps> = ({
                     ) : null}
                     <span
                       data-testid={TEST_IDS.ORDER.TIMELINE_ENTRY_NEW_STATUS}
-                      className={isLatest ? 'text-mint-tertiary' : 'text-mint-secondary-dark'}
+                      className="text-mint-primary"
                     >
                       {newMeta?.labelVi ?? entry.newStatus}
                     </span>
-                    {isLatest && (
-                      <span className="ml-1 px-1.5 py-0.5 text-[11px] font-semibold rounded-sm bg-mint-tertiary/10 text-mint-tertiary">
-                        Mới nhất
-                      </span>
-                    )}
                   </div>
                   <div className="inline-flex items-center gap-1 text-xs font-mono text-neutral-500">
                     <Clock className="w-3.5 h-3.5" />

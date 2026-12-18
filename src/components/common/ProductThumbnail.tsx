@@ -12,7 +12,7 @@ interface ProductThumbnailProps {
   productId?: string;
   sku?: string;
   name: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md';
 }
 
 // Resolves a product studio photo from bundled product assets with icon fallback.
@@ -35,7 +35,7 @@ export const ProductThumbnail: React.FC<ProductThumbnailProps> = ({
 }) => {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const src = resolveProductImage(productId, sku, name);
-  const dimClass = size === 'sm' ? 'w-9 h-9' : size === 'lg' ? 'w-14 h-14' : 'w-11 h-11';
+  const dimClass = size === 'sm' ? 'w-9 h-9' : 'w-11 h-11';
   const showImage = Boolean(src) && failedSrc !== src;
 
   return (
