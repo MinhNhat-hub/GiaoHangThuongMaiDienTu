@@ -6,7 +6,9 @@ import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { CopyButton } from '@/components/common/CopyButton';
 import { ErrorBanner } from '@/components/common/ErrorBanner';
 import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
+import { DeliveryProgressStepper } from '@/components/common/DeliveryProgressStepper';
 import { OrderStatusTimeline } from '@/components/common/OrderStatusTimeline';
+import { ProductThumbnail } from '@/components/common/ProductThumbnail';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { MESSAGES, getMessage } from '@/constants/messages';
 import { APP_PATHS, SCREEN_NAMES } from '@/constants/routes';
@@ -173,16 +175,16 @@ export const OrderDetailPage: React.FC = () => {
   const orderCode = order ? getOrderCode(order) : id ?? '';
 
   return (
-    <div className="space-y-6">
-      <div className="bg-card rounded-2xl border border-mint-secondary/20 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
-        <div className="space-y-1">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
           <h1
             data-testid={TEST_IDS.COMMON.SCREEN_TITLE}
-            className="text-2xl font-bold text-mint-primary"
+            className="text-lg font-bold text-mint-primary"
           >
             {SCREEN_NAMES.ORDER_DETAILS}
           </h1>
-          <p className="text-xs text-mint-secondary">
+          <p className="text-xs text-mint-secondary mt-0.5">
             Theo dõi thông tin đơn hàng, vận đơn và lịch sử chuyển trạng thái.
           </p>
         </div>
@@ -195,7 +197,7 @@ export const OrderDetailPage: React.FC = () => {
                 ? APP_PATHS.shipperDeliveries
                 : APP_PATHS.orderList
           }
-          className="px-3.5 py-2 text-xs font-semibold rounded-lg border border-mint-secondary/30 text-mint-primary hover:bg-mint-neutral transition-colors"
+          className="px-3 py-1.5 text-xs font-medium rounded border border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-100 transition-colors"
         >
           Quay lại danh sách
         </Link>
@@ -215,32 +217,32 @@ export const OrderDetailPage: React.FC = () => {
       ) : !order ? null : (
         <div
           data-testid={TEST_IDS.ORDER.ORDER_DETAILS_CONTAINER}
-          className="bg-card rounded-2xl border border-mint-secondary/20 p-6 shadow-sm space-y-6"
+          className="bg-white rounded border border-neutral-200 p-5 space-y-5"
         >
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-mint-secondary/15 pb-5">
-            <div className="space-y-2">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-neutral-200 pb-4">
+            <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
                   data-testid={TEST_IDS.ORDER.DETAILS_CODE}
-                  className="text-lg font-bold font-mono text-mint-primary"
+                  className="text-base font-bold font-mono text-mint-primary"
                 >
                   {orderCode}
                 </span>
                 <CopyButton text={orderCode} />
-                <StatusBadge status={order.status} showDot />
+                <StatusBadge status={order.status} />
               </div>
-              <div className="text-xs text-mint-secondary font-mono">
+              <div className="text-xs text-neutral-500 font-mono">
                 Ngày tạo: {formatDateTimeVi(order.createdAt)}
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               {user?.role === 'Customer' && (
                 <button
                   type="button"
                   data-testid={TEST_IDS.ORDER.REQUEST_RETURN_BUTTON}
                   onClick={() => navigate(APP_PATHS.returnRequest(orderCode))}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg border border-mint-tertiary/50 text-mint-primary bg-mint-neutral hover:bg-mint-tertiary/15 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded border border-neutral-300 text-neutral-800 bg-white hover:bg-neutral-100 transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Yêu cầu hoàn hàng</span>
@@ -253,7 +255,7 @@ export const OrderDetailPage: React.FC = () => {
                   data-testid={TEST_IDS.ADMIN.CONFIRM_LOST_BUTTON}
                   disabled={submittingAction}
                   onClick={() => setPendingAction('lost')}
-                  className="px-4 py-2 text-xs font-semibold rounded-lg bg-red-600 text-white hover:bg-red-700 transition-colors disabled:opacity-50"
+                  className="px-3 py-1.5 text-xs font-medium rounded border border-red-300 bg-white text-red-700 hover:bg-red-50 transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   Xác nhận thất lạc
                 </button>
@@ -265,7 +267,7 @@ export const OrderDetailPage: React.FC = () => {
                   data-testid={TEST_IDS.ADMIN.CONFIRM_RETURNED_BUTTON}
                   disabled={submittingAction}
                   onClick={() => setPendingAction('returned')}
-                  className="px-4 py-2 text-xs font-semibold rounded-lg bg-mint-tertiary text-white hover:bg-mint-tertiary-hover transition-colors disabled:opacity-50"
+                  className="px-3 py-1.5 text-xs font-semibold rounded bg-mint-tertiary text-white hover:bg-mint-tertiary-hover transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   Xác nhận đã nhận lại hàng hoàn
                 </button>
@@ -273,14 +275,16 @@ export const OrderDetailPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            <div className="bg-mint-neutral/40 rounded-xl p-4 border border-mint-secondary/15 space-y-1">
-              <div className="text-xs font-bold uppercase tracking-wide text-mint-secondary">
+          <DeliveryProgressStepper status={order.status} />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            <div className="bg-neutral-50 rounded p-3.5 border border-neutral-200 space-y-1">
+              <div className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">
                 Khách hàng đặt đơn
               </div>
               <div
                 data-testid={TEST_IDS.ORDER.DETAILS_CUSTOMER}
-                className="font-medium text-mint-primary"
+                className="font-medium text-mint-primary text-[13px]"
               >
                 {order.customerName && order.customerEmail
                   ? `${order.customerName} (${order.customerEmail})`
@@ -288,25 +292,25 @@ export const OrderDetailPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-mint-neutral/40 rounded-xl p-4 border border-mint-secondary/15 space-y-1">
-              <div className="text-xs font-bold uppercase tracking-wide text-mint-secondary">
+            <div className="bg-neutral-50 rounded p-3.5 border border-neutral-200 space-y-1">
+              <div className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">
                 Thông tin người nhận
               </div>
-              <div className="font-semibold text-mint-primary">{order.recipientName}</div>
-              <div className="text-xs font-mono text-mint-secondary-dark">{order.recipientPhone}</div>
-              <div className="text-xs text-mint-secondary break-words">{order.deliveryAddress}</div>
+              <div className="font-semibold text-mint-primary text-[13px]">{order.recipientName}</div>
+              <div className="text-xs font-mono text-neutral-600">{order.recipientPhone}</div>
+              <div className="text-xs text-neutral-600 break-words">{order.deliveryAddress}</div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-b border-mint-secondary/15 pb-3">
+          <div className="flex flex-wrap items-center gap-1 border-b border-neutral-200">
             <button
               type="button"
               data-testid={TEST_IDS.ORDER.TAB_DETAILS}
               onClick={() => setActiveTab('details')}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border-b-2 -mb-px transition-colors cursor-pointer ${
                 activeTab === 'details'
-                  ? 'bg-mint-primary text-white'
-                  : 'bg-mint-neutral text-mint-primary hover:bg-mint-secondary/15'
+                  ? 'border-mint-tertiary text-mint-tertiary'
+                  : 'border-transparent text-neutral-600 hover:text-neutral-900'
               }`}
             >
               <Package className="w-3.5 h-3.5" />
@@ -321,10 +325,10 @@ export const OrderDetailPage: React.FC = () => {
                   void loadOrder();
                 }
               }}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border-b-2 -mb-px transition-colors cursor-pointer ${
                 activeTab === 'tracking'
-                  ? 'bg-mint-primary text-white'
-                  : 'bg-mint-neutral text-mint-primary hover:bg-mint-secondary/15'
+                  ? 'border-mint-tertiary text-mint-tertiary'
+                  : 'border-transparent text-neutral-600 hover:text-neutral-900'
               }`}
             >
               <Truck className="w-3.5 h-3.5" />
@@ -333,20 +337,27 @@ export const OrderDetailPage: React.FC = () => {
           </div>
 
           {activeTab === 'details' ? (
-            <div className="space-y-6">
+            <div className="space-y-5">
               <div className="space-y-2">
-                <h2 className="text-sm font-bold text-mint-primary">Sản phẩm trong đơn</h2>
-                <ul className="space-y-2">
+                <h2 className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Sản phẩm trong đơn</h2>
+                <ul className="divide-y divide-neutral-200 border border-neutral-200 rounded">
                   {order.items.map((item, idx) => (
                     <li
                       key={item.id ?? `${item.productId}-${idx}`}
                       data-testid={TEST_IDS.ORDER.DETAILS_LINE}
-                      className="flex items-center justify-between bg-mint-neutral/40 rounded-lg px-4 py-2.5 text-sm border border-mint-secondary/15"
+                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm bg-white"
                     >
-                      <span className="font-medium text-mint-primary">
-                        {item.productName ?? item.productId}
-                      </span>
-                      <span className="font-mono text-xs text-mint-secondary-dark">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <ProductThumbnail
+                          productId={item.productId}
+                          name={item.productName ?? item.productId}
+                          size="sm"
+                        />
+                        <span className="font-medium text-mint-primary text-[13px] truncate">
+                          {item.productName ?? item.productId}
+                        </span>
+                      </div>
+                      <span className="font-mono text-xs text-neutral-600 flex-shrink-0">
                         Số lượng: {item.quantity}
                       </span>
                     </li>

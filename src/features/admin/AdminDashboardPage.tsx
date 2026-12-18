@@ -6,6 +6,7 @@ import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorBanner } from '@/components/common/ErrorBanner';
 import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
+import { ProductThumbnail } from '@/components/common/ProductThumbnail';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { APP_CONFIG } from '@/constants/config';
 import { getIssueTypeLabel } from '@/constants/issues';
@@ -450,24 +451,24 @@ export const AdminDashboardPage: React.FC = () => {
         <div>
           <h1
             data-testid={TEST_IDS.COMMON.SCREEN_TITLE}
-            className="text-2xl font-bold text-mint-primary"
+            className="text-lg font-bold text-mint-primary"
           >
             {SCREEN_NAMES.ADMIN_DASHBOARD}
           </h1>
-          <p className="text-xs text-mint-secondary mt-1">
+          <p className="text-xs text-mint-secondary mt-0.5">
             Điều phối vận đơn, giám sát trạng thái giao hàng, xử lý sự cố và duyệt hoàn hàng.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2 border-t border-mint-secondary/15 pt-4">
+        <div className="flex flex-wrap gap-1 border-b border-neutral-200 pt-2">
           <button
             type="button"
             data-testid={TEST_IDS.ADMIN.ASSIGNMENT_TAB}
             onClick={() => handleTabSelect('assignment')}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border-b-2 -mb-px transition-colors cursor-pointer ${
               activeTab === 'assignment'
-                ? 'bg-mint-primary text-white'
-                : 'bg-mint-neutral text-mint-primary hover:bg-mint-secondary/15'
+                ? 'border-mint-tertiary text-mint-tertiary'
+                : 'border-transparent text-neutral-600 hover:text-neutral-900'
             }`}
           >
             <Truck className="w-3.5 h-3.5" />
@@ -478,10 +479,10 @@ export const AdminDashboardPage: React.FC = () => {
             type="button"
             data-testid={TEST_IDS.ADMIN.TRACKING_TAB}
             onClick={() => handleTabSelect('tracking')}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border-b-2 -mb-px transition-colors cursor-pointer ${
               activeTab === 'tracking'
-                ? 'bg-mint-primary text-white'
-                : 'bg-mint-neutral text-mint-primary hover:bg-mint-secondary/15'
+                ? 'border-mint-tertiary text-mint-tertiary'
+                : 'border-transparent text-neutral-600 hover:text-neutral-900'
             }`}
           >
             <ClipboardList className="w-3.5 h-3.5" />
@@ -492,10 +493,10 @@ export const AdminDashboardPage: React.FC = () => {
             type="button"
             data-testid={TEST_IDS.ADMIN.ISSUES_TAB}
             onClick={() => handleTabSelect('issues')}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border-b-2 -mb-px transition-colors cursor-pointer ${
               activeTab === 'issues'
-                ? 'bg-mint-primary text-white'
-                : 'bg-mint-neutral text-mint-primary hover:bg-mint-secondary/15'
+                ? 'border-mint-tertiary text-mint-tertiary'
+                : 'border-transparent text-neutral-600 hover:text-neutral-900'
             }`}
           >
             <AlertTriangle className="w-3.5 h-3.5" />
@@ -506,10 +507,10 @@ export const AdminDashboardPage: React.FC = () => {
             type="button"
             data-testid={TEST_IDS.ADMIN.RETURNS_TAB}
             onClick={() => handleTabSelect('returns')}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border-b-2 -mb-px transition-colors cursor-pointer ${
               activeTab === 'returns'
-                ? 'bg-mint-primary text-white'
-                : 'bg-mint-neutral text-mint-primary hover:bg-mint-secondary/15'
+                ? 'border-mint-tertiary text-mint-tertiary'
+                : 'border-transparent text-neutral-600 hover:text-neutral-900'
             }`}
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -528,7 +529,7 @@ export const AdminDashboardPage: React.FC = () => {
       )}
 
       {activeTab === 'assignment' && (
-        <section data-testid={TEST_IDS.ADMIN.DASHBOARD_TABLE} className="space-y-3">
+        <section data-testid={TEST_IDS.ADMIN.DASHBOARD_TABLE} className="space-y-2.5">
           {loadingOrders ? (
             <LoadingSkeleton rows={3} />
           ) : pendingOrders.length === 0 ? (
@@ -539,38 +540,55 @@ export const AdminDashboardPage: React.FC = () => {
           ) : (
             pendingOrders.map((order) => {
               const orderCode = getOrderCode(order);
+              const firstItem = order.items[0];
 
               return (
                 <div
                   key={order.id}
                   data-testid={TEST_IDS.ORDER.ORDER_LIST_ITEM}
-                  className="bg-card rounded-xl border border-mint-secondary/20 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+                  className="bg-white rounded border border-neutral-200 overflow-hidden"
                 >
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="font-bold font-mono text-sm text-mint-primary">
-                        {orderCode}
-                      </span>
-                      <StatusBadge status={order.status} showDot />
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-neutral-50 border-b border-neutral-200 text-xs">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold font-mono text-mint-primary">{orderCode}</span>
+                      <span className="text-neutral-300">|</span>
+                      <span className="font-mono text-neutral-500">Tạo lúc: {formatDateTimeVi(order.createdAt)}</span>
                     </div>
-                    <div className="text-xs text-mint-secondary-dark">
-                      <span>Người nhận: {order.recipientName}</span>
-                      <span> · {order.recipientPhone}</span>
-                    </div>
-                    <p className="text-xs text-mint-secondary">{order.deliveryAddress}</p>
-                    <p className="text-[11px] font-mono text-mint-secondary">
-                      Tạo lúc: {formatDateTimeVi(order.createdAt)}
-                    </p>
+                    <StatusBadge status={order.status} />
                   </div>
 
-                  <button
-                    type="button"
-                    data-testid={TEST_IDS.ADMIN.ASSIGN_BUTTON}
-                    onClick={() => void handleOpenAssignDialog(order)}
-                    className="px-4 py-2 text-xs font-semibold rounded-lg bg-mint-tertiary text-white hover:bg-mint-tertiary-hover active:bg-mint-tertiary-active transition-colors flex-shrink-0"
-                  >
-                    Tạo vận đơn &amp; Phân công
-                  </button>
+                  <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div className="flex items-start gap-3 min-w-0">
+                      {firstItem && (
+                        <ProductThumbnail
+                          productId={firstItem.productId}
+                          name={firstItem.productName ?? firstItem.productId}
+                        />
+                      )}
+                      <div className="space-y-0.5 min-w-0">
+                        {firstItem && (
+                          <div className="text-[13px] font-medium text-mint-primary truncate">
+                            {firstItem.productName ?? firstItem.productId}
+                            {order.items.length > 1 ? ` (+${order.items.length - 1})` : ''}
+                          </div>
+                        )}
+                        <div className="text-xs text-neutral-700">
+                          <span>Người nhận: {order.recipientName}</span>
+                          <span className="font-mono"> · {order.recipientPhone}</span>
+                        </div>
+                        <p className="text-xs text-neutral-500 truncate">{order.deliveryAddress}</p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      data-testid={TEST_IDS.ADMIN.ASSIGN_BUTTON}
+                      onClick={() => void handleOpenAssignDialog(order)}
+                      className="px-3.5 py-2 text-xs font-semibold rounded bg-mint-tertiary text-white hover:bg-mint-tertiary-hover active:bg-mint-tertiary-active transition-colors flex-shrink-0 cursor-pointer"
+                    >
+                      Tạo vận đơn &amp; Phân công
+                    </button>
+                  </div>
                 </div>
               );
             })
@@ -579,7 +597,7 @@ export const AdminDashboardPage: React.FC = () => {
       )}
 
       {activeTab === 'tracking' && (
-        <section data-testid={TEST_IDS.ADMIN.TRACKING_TABLE} className="space-y-3">
+        <section data-testid={TEST_IDS.ADMIN.TRACKING_TABLE} className="space-y-2.5">
           {loadingOrders ? (
             <LoadingSkeleton rows={4} />
           ) : orders.length === 0 ? (
@@ -587,6 +605,7 @@ export const AdminDashboardPage: React.FC = () => {
           ) : (
             orders.map((order) => {
               const orderCode = getOrderCode(order);
+              const firstItem = order.items[0];
 
               return (
                 <div
@@ -601,30 +620,45 @@ export const AdminDashboardPage: React.FC = () => {
                       navigate(APP_PATHS.orderDetails(orderCode));
                     }
                   }}
-                  className="bg-card rounded-xl border border-mint-secondary/20 p-4 sm:p-5 shadow-sm hover:border-mint-tertiary/50 cursor-pointer transition-all flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                  className="bg-white rounded border border-neutral-200 hover:border-neutral-300 cursor-pointer transition-colors overflow-hidden"
                 >
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="font-bold font-mono text-sm text-mint-primary">
-                        {orderCode}
-                      </span>
-                      <StatusBadge status={order.status} showDot />
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-neutral-50 border-b border-neutral-200 text-xs">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold font-mono text-mint-primary">{orderCode}</span>
+                      {order.shipment && (
+                        <>
+                          <span className="text-neutral-300">|</span>
+                          <span className="font-mono text-neutral-600">{order.shipment.trackingNumber}</span>
+                        </>
+                      )}
+                      <span className="text-neutral-300">|</span>
+                      <span className="font-mono text-neutral-500">{formatDateTimeVi(order.createdAt)}</span>
                     </div>
-                    <div className="text-xs text-mint-secondary-dark">
-                      <span>Khách hàng: {order.customerEmail || order.customerName}</span>
-                      <span> · Người nhận: {order.recipientName}</span>
-                    </div>
-                    {order.shipment && (
-                      <div className="text-xs text-mint-secondary font-mono">
-                        Vận đơn: {order.shipment.trackingNumber} · Shipper:{' '}
-                        {order.shipment.shipperEmail || order.shipment.shipperName}
-                      </div>
-                    )}
+                    <StatusBadge status={order.status} />
                   </div>
 
-                  <span className="text-xs font-mono text-mint-secondary flex-shrink-0">
-                    {formatDateTimeVi(order.createdAt)}
-                  </span>
+                  <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div className="flex items-start gap-3 min-w-0">
+                      {firstItem && (
+                        <ProductThumbnail
+                          productId={firstItem.productId}
+                          name={firstItem.productName ?? firstItem.productId}
+                        />
+                      )}
+                      <div className="space-y-0.5 min-w-0">
+                        <div className="text-xs text-neutral-700">
+                          <span>Khách hàng: {order.customerEmail || order.customerName}</span>
+                          <span> · Người nhận: {order.recipientName}</span>
+                        </div>
+                        {order.shipment && (
+                          <div className="text-xs text-neutral-500 font-mono">
+                            Vận đơn: {order.shipment.trackingNumber} · Shipper:{' '}
+                            {order.shipment.shipperEmail || order.shipment.shipperName}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               );
             })
@@ -653,30 +687,36 @@ export const AdminDashboardPage: React.FC = () => {
                 <div
                   key={issue.id}
                   data-testid={TEST_IDS.ADMIN.ISSUE_ITEM}
-                  className="bg-card rounded-xl border border-mint-secondary/20 p-5 shadow-sm space-y-3"
+                  className="bg-white rounded border border-neutral-200 p-4 space-y-3"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-neutral-100">
                     <div className="flex flex-wrap items-center gap-2.5">
                       <span
                         data-testid={TEST_IDS.ADMIN.ISSUE_CODE}
-                        className="font-bold font-mono text-sm text-mint-primary"
+                        className="font-semibold font-mono text-sm text-mint-primary"
                       >
                         {issueCode}
                       </span>
+                      <span className="text-neutral-300">|</span>
                       <span
                         data-testid={TEST_IDS.ADMIN.ISSUE_TYPE}
-                        className="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-amber-50 text-amber-900 border border-amber-200"
+                        className={`text-xs font-semibold ${
+                          issue.issueType === 'FAILED_DELIVERY'
+                            ? 'text-[#C25E00]'
+                            : 'text-[#C5221F]'
+                        }`}
                       >
                         {getIssueTypeLabel(issue.issueType)}
                       </span>
-                      <span className="text-xs font-mono text-mint-secondary">
+                      <span className="text-neutral-300">|</span>
+                      <span className="text-xs font-mono text-neutral-600">
                         Đơn: {orderCode}
                       </span>
                     </div>
 
                     <span
                       data-testid={TEST_IDS.ADMIN.ISSUE_REPORTED_AT}
-                      className="text-xs font-mono text-mint-secondary"
+                      className="text-xs font-mono text-neutral-500"
                     >
                       {formatDateTimeVi(issue.reportedAt)}
                     </span>
@@ -725,7 +765,7 @@ export const AdminDashboardPage: React.FC = () => {
                             });
                           }}
                           placeholder="Nhập kết quả xử lý sự cố..."
-                          className="flex-1 px-3 py-2 text-xs rounded-lg border border-mint-secondary/30 bg-card text-mint-primary focus:outline-none focus:ring-2 focus:ring-mint-tertiary"
+                          className="flex-1 px-3 py-2 text-xs rounded border border-neutral-300 bg-white text-mint-primary focus:outline-none focus:border-mint-tertiary"
                         />
 
                         <button
@@ -733,7 +773,7 @@ export const AdminDashboardPage: React.FC = () => {
                           data-testid={TEST_IDS.ADMIN.ISSUE_RESULT_SAVE_BUTTON}
                           disabled={busyIssueId === issue.id}
                           onClick={() => void handleSaveIssueResult(issue)}
-                          className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-mint-tertiary text-white hover:bg-mint-tertiary-hover transition-colors disabled:opacity-50"
+                          className="px-3.5 py-2 text-xs font-semibold rounded bg-mint-tertiary text-white hover:bg-mint-tertiary-hover transition-colors disabled:opacity-50 cursor-pointer"
                         >
                           Lưu kết quả
                         </button>
@@ -745,7 +785,7 @@ export const AdminDashboardPage: React.FC = () => {
                             data-testid={TEST_IDS.ADMIN.ISSUE_RETURN_BUTTON}
                             disabled={busyIssueId === issue.id}
                             onClick={() => handleRequestMoveToReturning(issue)}
-                            className="px-3.5 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 transition-colors disabled:opacity-50"
+                            className="px-3.5 py-2 text-xs font-medium rounded border border-red-300 bg-white text-[#C5221F] hover:bg-red-50 transition-colors disabled:opacity-50 cursor-pointer"
                           >
                             Chuyển hoàn hàng
                           </button>
@@ -926,9 +966,9 @@ export const AdminDashboardPage: React.FC = () => {
           role="dialog"
           aria-modal="true"
           data-testid={TEST_IDS.ADMIN.ASSIGN_SHIPPER_DIALOG}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45"
         >
-          <div className="w-full max-w-md bg-card rounded-2xl p-6 shadow-xl border border-mint-secondary/20 space-y-4">
+          <div className="w-full max-w-md bg-white rounded-md p-6 shadow-lg border border-neutral-200 space-y-4">
             <h2 className="text-lg font-bold text-mint-primary">
               Phân công Shipper cho đơn {getOrderCode(assigningOrder)}
             </h2>

@@ -16,7 +16,7 @@ export const LoginPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<LoginFormErrors>({});
-  const [serverError, setServerError] = useState<{ message: string; code?: string; traceId?: string } | null>(null);
+  const [serverError, setServerError] = useState<{ message: string; code?: string } | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -26,6 +26,9 @@ export const LoginPage: React.FC = () => {
     const validationErrors = validateLoginInput({ email, password });
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) {
+      if (email.trim() !== '' && validationErrors.password) {
+        setServerError({ message: validationErrors.password });
+      }
       return;
     }
 
@@ -49,13 +52,11 @@ export const LoginPage: React.FC = () => {
         setServerError({
           message: err.message || MESSAGES.AUTH.LOGIN_FAILED.vi,
           code: err.code,
-          traceId: err.traceId,
         });
       } else {
         setServerError({
           message: MESSAGES.AUTH.LOGIN_FAILED.vi,
           code: 'UNEXPECTED_ERROR',
-          traceId: 'client_' + Date.now().toString(36),
         });
       }
     } finally {
@@ -121,7 +122,6 @@ export const LoginPage: React.FC = () => {
                 className="mb-6"
                 message={serverError.message}
                 code={serverError.code}
-                traceId={serverError.traceId}
                 onDismiss={() => setServerError(null)}
               />
             )}
@@ -146,9 +146,10 @@ export const LoginPage: React.FC = () => {
                     onChange={(e) => {
                       setEmail(e.target.value);
                       if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                      if (serverError) setServerError(null);
                     }}
                     placeholder={getMessage(MESSAGES.AUTH_PAGE.IDENTIFIER_PLACEHOLDER)}
-                    className={`w-full h-11 pl-10 pr-10 text-sm rounded-xl border bg-card text-mint-primary placeholder:text-mint-secondary/45 outline-none transition-all ${
+                    className={`w-full h-11 pl-10 pr-10 text-sm rounded-xl border bg-card text-mint-primary placeholder:text-mint-secondary/45 outline-none transition-colors ${
                       errors.email
                         ? 'border-red-400 focus:border-red-500 ring-2 ring-red-400/20'
                         : 'border-mint-secondary/30 focus:border-mint-tertiary focus:ring-2 focus:ring-mint-tertiary/20'
@@ -197,9 +198,10 @@ export const LoginPage: React.FC = () => {
                     onChange={(e) => {
                       setPassword(e.target.value);
                       if (errors.password) setErrors((prev) => ({ ...prev, password: undefined }));
+                      if (serverError) setServerError(null);
                     }}
                     placeholder={getMessage(MESSAGES.AUTH_PAGE.PASSWORD_PLACEHOLDER)}
-                    className={`w-full h-11 pl-10 pr-20 text-sm rounded-xl border bg-card text-mint-primary placeholder:text-mint-secondary/45 outline-none transition-all ${
+                    className={`w-full h-11 pl-10 pr-20 text-sm rounded-xl border bg-card text-mint-primary placeholder:text-mint-secondary/45 outline-none transition-colors ${
                       errors.password
                         ? 'border-red-400 focus:border-red-500 ring-2 ring-red-400/20'
                         : 'border-mint-secondary/30 focus:border-mint-tertiary focus:ring-2 focus:ring-mint-tertiary/20'
@@ -243,7 +245,7 @@ export const LoginPage: React.FC = () => {
                 type="submit"
                 data-testid={TEST_IDS.AUTH.LOGIN_SUBMIT_BUTTON}
                 disabled={isLoading}
-                className="w-full h-11 min-h-[44px] mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-mint-tertiary text-white font-semibold text-sm hover:bg-mint-tertiary-hover active:bg-mint-tertiary-active active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm cursor-pointer"
+                className="w-full h-11 min-h-[44px] mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-mint-tertiary text-white font-semibold text-sm hover:bg-mint-tertiary-hover active:bg-mint-tertiary-active active:scale-[0.98] transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm cursor-pointer"
               >
                 {isLoading ? (
                   <>
