@@ -10,8 +10,9 @@ import { ProductThumbnail } from '@/components/common/ProductThumbnail';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { APP_CONFIG } from '@/constants/config';
 import { getIssueTypeLabel } from '@/constants/issues';
+import { resizeTextarea } from '@/utils/textarea';
 import { APP_PATHS, SCREEN_NAMES } from '@/constants/routes';
-import { getReturnReasonLabel } from '@/constants/status-map';
+import { getReturnReasonLabel, normalizeOrderStatus } from '@/constants/status-map';
 import { TEST_IDS } from '@/constants/test-ids';
 import { realtimeClient } from '@/realtime/event-client';
 import type { DeliveryIssue, Order, ReturnRequest } from '@/types/api';
@@ -729,7 +730,8 @@ export const AdminDashboardPage: React.FC = () => {
                         {issue.reportedByEmail || issue.reportedByName || issue.reportedBy}
                       </span>
                     </div>
-                    {associatedOrder && (
+                    {associatedOrder &&
+                      normalizeOrderStatus(associatedOrder.status) !== issue.issueType && (
                       <div>
                         <span>Trạng thái đơn hiện tại: </span>
                         <StatusBadge status={associatedOrder.status} />
@@ -750,13 +752,14 @@ export const AdminDashboardPage: React.FC = () => {
                     </div>
                   ) : (
                     <div className="space-y-2 pt-1">
-                      <div className="flex flex-col sm:flex-row gap-2">
-                        <input
-                          type="text"
+                      <div className="flex flex-col sm:flex-row sm:items-start gap-2">
+                        <textarea
+                          rows={1}
                           data-testid={TEST_IDS.ADMIN.ISSUE_RESULT_INPUT}
                           value={issueDrafts[issue.id] ?? ''}
                           onChange={(event) => {
                             const val = event.target.value;
+                            resizeTextarea(event.currentTarget);
                             setIssueDrafts((prev) => ({ ...prev, [issue.id]: val }));
                             setIssueErrors((prev) => {
                               const next = { ...prev };
@@ -765,7 +768,7 @@ export const AdminDashboardPage: React.FC = () => {
                             });
                           }}
                           placeholder="Nhập kết quả xử lý sự cố..."
-                          className="flex-1 px-3 py-2 text-xs rounded border border-neutral-300 bg-white text-mint-primary focus:outline-none focus:border-mint-tertiary"
+                          className="flex-1 min-w-0 resize-y max-h-48 overflow-y-auto px-3 py-2 text-xs rounded border border-neutral-300 bg-white text-mint-primary focus:outline-none focus:border-mint-tertiary"
                         />
 
                         <button

@@ -33,15 +33,15 @@ export const AppHeader: React.FC = () => {
   };
 
   return (
-    <header className="bg-white border-b border-neutral-200 px-4 sm:px-6 h-14 flex items-center sticky top-0 z-30">
-      <div className="w-full max-w-[1200px] mx-auto flex items-center justify-between gap-3 min-w-0">
-        <div className="flex items-center gap-5 min-w-0">
+    <header className="bg-white border-b border-neutral-200 px-4 sm:px-6 min-h-14 py-2 lg:py-0 flex items-center sticky top-0 z-30">
+      <div className="w-full max-w-[1200px] mx-auto flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-4 gap-y-2 min-w-0">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 min-w-0 w-full lg:w-auto">
           <Link to={APP_PATHS.login} className="hover:opacity-90 transition-opacity flex-shrink-0">
             <AppLogo size="sm" showText={true} />
           </Link>
 
           {currentUser?.role === 'Customer' && (
-            <nav aria-label="Điều hướng Customer" className="flex items-center gap-1 text-[13px] font-medium">
+            <nav aria-label="Điều hướng Customer" className="flex flex-wrap items-center gap-1 text-[13px] font-medium">
               <Link
                 to={APP_PATHS.orderList}
                 data-testid={TEST_IDS.COMMON.NAV_ORDER_LIST_LINK}
@@ -69,7 +69,7 @@ export const AppHeader: React.FC = () => {
           )}
 
           {currentUser?.role === 'Shipper' && (
-            <nav aria-label="Điều hướng Shipper" className="flex items-center gap-1 text-[13px] font-medium">
+            <nav aria-label="Điều hướng Shipper" className="flex flex-wrap items-center gap-1 text-[13px] font-medium">
               <Link
                 to={APP_PATHS.shipperDeliveries}
                 data-testid={TEST_IDS.SHIPPER.NAV_ASSIGNED_LINK}
@@ -81,24 +81,31 @@ export const AppHeader: React.FC = () => {
           )}
         </div>
 
-        <div className="flex items-center gap-3 flex-shrink-0">
+        <div className="flex items-center gap-3 w-full lg:w-auto lg:flex-shrink-0 min-w-0 border-t border-neutral-100 pt-2 lg:border-t-0 lg:pt-0">
           {currentUser ? (
-            <div className="flex items-center gap-3 pl-3 border-l border-neutral-200">
-              <div className="flex items-center gap-2 text-xs">
-                <span className="p-1 rounded bg-neutral-100 border border-neutral-200">
+            <div className="flex items-center justify-between lg:justify-start gap-3 w-full lg:w-auto lg:pl-3 lg:border-l lg:border-neutral-200 min-w-0">
+              <div className="flex items-center gap-2 text-xs min-w-0 flex-1 lg:flex-initial">
+                <span className="p-1 rounded bg-neutral-100 border border-neutral-200 flex-shrink-0">
                   {renderRoleIcon(currentUser.role)}
                 </span>
-                <div className="text-left">
+                <div className="text-left min-w-0">
                   <div
                     data-testid={TEST_IDS.COMMON.ACCOUNT_FULLNAME}
-                    className="font-semibold text-neutral-900 leading-tight"
+                    className="font-semibold text-neutral-900 leading-tight break-words lg:truncate lg:max-w-[220px]"
                   >
                     {currentUser.fullName}
                   </div>
-                  <div className="text-[11px] text-neutral-500 flex flex-wrap items-center gap-x-2">
-                    <span data-testid={TEST_IDS.COMMON.ACCOUNT_EMAIL}>{currentUser.email}</span>
+                  <div className="text-[11px] text-neutral-500 flex flex-wrap items-center gap-x-2 min-w-0">
+                    <span
+                      data-testid={TEST_IDS.COMMON.ACCOUNT_EMAIL}
+                      className="break-all lg:truncate lg:max-w-[240px]"
+                    >
+                      {currentUser.email}
+                    </span>
                     {currentUser.phoneNumber && (
-                      <span data-testid={TEST_IDS.COMMON.ACCOUNT_PHONE}>{currentUser.phoneNumber}</span>
+                      <span data-testid={TEST_IDS.COMMON.ACCOUNT_PHONE} className="whitespace-nowrap">
+                        {currentUser.phoneNumber}
+                      </span>
                     )}
                   </div>
                 </div>
@@ -108,7 +115,7 @@ export const AppHeader: React.FC = () => {
                 type="button"
                 data-testid={TEST_IDS.AUTH.LOGOUT_BUTTON}
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded border border-neutral-300 text-neutral-800 bg-white hover:bg-neutral-100 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded border border-neutral-300 text-neutral-800 bg-white hover:bg-neutral-100 transition-colors cursor-pointer whitespace-nowrap flex-shrink-0"
                 title="Đăng xuất khỏi hệ thống"
               >
                 <LogOut className="w-3.5 h-3.5" />
