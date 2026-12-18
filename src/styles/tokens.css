@@ -15,16 +15,16 @@
      Tier 1: Primitive Tokens (Raw Palette & Scales)
      ========================================================================= */
 
-  /* Monochromatic Neutral + Crisp Ink (shadcn/ui inspired) */
-  --primitive-mint-primary: #0A0A0A;        /* Core text & headlines */
-  --primitive-mint-secondary: #737373;      /* Muted secondary text (WCAG AA on white) */
-  --primitive-mint-secondary-dark: #525252; /* Darker secondary for captions */
-  --primitive-mint-tertiary: #171717;       /* Filled primary CTA button */
-  --primitive-mint-tertiary-hover: #262626; /* Button hover state */
-  --primitive-mint-tertiary-active: #0A0A0A;/* Button active state */
-  --primitive-mint-neutral: #F0F1F3;        /* Page foundation canvas */
+  /* Brand Forest Green + Neutral Surfaces */
+  --primitive-mint-primary: #171717;        /* Core text & headlines */
+  --primitive-mint-secondary: #525252;      /* Secondary text (WCAG AA > 7:1 on white) */
+  --primitive-mint-secondary-dark: #404040; /* Darker secondary for captions */
+  --primitive-mint-tertiary: #007A5A;       /* Primary brand action green */
+  --primitive-mint-tertiary-hover: #00664B; /* Button hover state */
+  --primitive-mint-tertiary-active: #00523C;/* Button active state */
+  --primitive-mint-neutral: #F6F7F8;        /* Page foundation canvas */
   --primitive-mint-surface: #FFFFFF;        /* Clean card surface */
-  --primitive-mint-on-primary: #FAFAFA;     /* Contrast text on primary buttons */
+  --primitive-mint-on-primary: #FFFFFF;     /* Contrast text on primary buttons */
 
   /* Alpha Opacity Primitives */
   --primitive-secondary-15: rgba(23, 23, 23, 0.06);
@@ -55,8 +55,8 @@
   --primitive-status-warning-fg: #D97706;                             /* Outlined Matching Ink */
 
   --primitive-status-danger-bg: transparent;
-  --primitive-status-danger-border: #E7000B;
-  --primitive-status-danger-fg: #E7000B;
+  --primitive-status-danger-border: #B91C1C;
+  --primitive-status-danger-fg: #B91C1C;
 
   --primitive-status-accepted-bg: transparent;
   --primitive-status-accepted-border: var(--primitive-mint-tertiary);
@@ -121,7 +121,7 @@
   --status-accepted-fg: var(--primitive-status-accepted-fg);
 
   /* Fonts */
-  --font-family-sans: "Geist", "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-family-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-family-body: var(--font-family-sans);
   --font-family-code: "JetBrains Mono", monospace;
 
@@ -156,17 +156,20 @@ html, body {
 
 body {
   background-color: var(--color-surface-canvas);
-  background-image: radial-gradient(rgba(10, 10, 10, 0.06) 1px, transparent 1px);
-  background-size: 20px 20px;
   color: var(--color-text-primary);
   font-family: var(--font-family-sans);
   font-size: var(--font-size-body);
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   margin: 0;
   padding: 0;
   min-height: 100vh;
+}
+
+.bg-auth-dots {
+  background-color: var(--color-surface-canvas);
+  background-image: radial-gradient(rgba(23, 23, 23, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 a {

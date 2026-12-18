@@ -448,21 +448,21 @@ export const AdminDashboardPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="bg-card rounded-2xl border border-mint-secondary/20 p-6 shadow-sm space-y-4">
+    <div className="space-y-4">
+      <div className="bg-card rounded-lg border border-neutral-200 px-5 pt-4 pb-0 shadow-sm space-y-2.5">
         <div>
           <h1
             data-testid={TEST_IDS.COMMON.SCREEN_TITLE}
-            className="text-lg font-bold text-mint-primary"
+            className="text-xl sm:text-2xl font-bold text-mint-primary tracking-tight"
           >
             {SCREEN_NAMES.ADMIN_DASHBOARD}
           </h1>
-          <p className="text-xs text-mint-secondary mt-0.5">
+          <p className="text-[13px] text-mint-secondary mt-0.5">
             Điều phối vận đơn, giám sát trạng thái giao hàng, xử lý sự cố và duyệt hoàn hàng.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1 border-b border-neutral-200 pt-2">
+        <div className="flex flex-wrap gap-1 border-t border-neutral-100 pt-1">
           <button
             type="button"
             data-testid={TEST_IDS.ADMIN.ASSIGNMENT_TAB}
@@ -769,7 +769,7 @@ export const AdminDashboardPage: React.FC = () => {
                             });
                           }}
                           placeholder="Nhập kết quả xử lý sự cố..."
-                          className="flex-1 min-w-0 resize-y max-h-48 overflow-y-auto px-3 py-2 text-xs rounded border border-neutral-300 bg-white text-mint-primary focus:outline-none focus:border-mint-tertiary"
+                          className="flex-1 min-w-0 resize-y max-h-48 overflow-y-auto px-3 py-2 text-[13px] rounded-sm border border-neutral-300 bg-white text-mint-primary focus:outline-none focus:border-mint-tertiary focus:ring-2 focus:ring-mint-tertiary/20"
                         />
 
                         <button
@@ -871,7 +871,7 @@ export const AdminDashboardPage: React.FC = () => {
                           data-testid={TEST_IDS.ADMIN.APPROVE_RETURN_BUTTON}
                           disabled={busyReturnId === item.id}
                           onClick={() => void handleApproveReturn(item)}
-                          className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-mint-tertiary text-white hover:bg-mint-tertiary-hover transition-colors disabled:opacity-50"
+                          className="px-3.5 py-2 text-xs font-semibold rounded-sm bg-mint-tertiary text-white hover:bg-mint-tertiary-hover transition-colors disabled:opacity-50 cursor-pointer"
                         >
                           Chấp nhận hoàn hàng
                         </button>
@@ -885,14 +885,14 @@ export const AdminDashboardPage: React.FC = () => {
                             setRejectReasonDraft('');
                             setRejectReasonError(null);
                           }}
-                          className="px-3.5 py-2 text-xs font-semibold rounded-lg border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 transition-colors disabled:opacity-50"
+                          className="px-3.5 py-2 text-xs font-medium rounded-sm border border-neutral-300 bg-white text-[#B91C1C] hover:bg-red-50 transition-colors disabled:opacity-50 cursor-pointer"
                         >
                           Từ chối
                         </button>
                       </div>
 
                       {isRejecting && (
-                        <div className="bg-red-50/60 border border-red-200 rounded-lg p-3.5 space-y-2">
+                        <div className="bg-white border border-neutral-200 border-l-[3px] border-l-[#B91C1C] rounded-sm p-3.5 space-y-2">
                           <label className="block text-xs font-semibold text-mint-primary">
                             Lý do từ chối yêu cầu hoàn hàng
                           </label>

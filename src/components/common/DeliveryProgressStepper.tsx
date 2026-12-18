@@ -84,7 +84,17 @@ export const DeliveryProgressStepper: React.FC<DeliveryProgressStepperProps> = (
               >
                 {index + 1}
               </span>
-              <span className="mt-1.5 text-[11.5px] font-medium text-neutral-800">{step.label}</span>
+              <span
+                className={`mt-1.5 text-[12px] ${
+                  isCurrent || isExceptionTerminal
+                    ? 'font-bold text-mint-primary'
+                    : isDone
+                      ? 'font-medium text-mint-secondary-dark'
+                      : 'font-normal text-mint-secondary'
+                }`}
+              >
+                {step.label}
+              </span>
             </div>
           );
         })}

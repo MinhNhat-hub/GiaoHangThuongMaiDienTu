@@ -100,12 +100,9 @@ export const LoginPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="w-full lg:w-1/2 bg-canvas flex items-center justify-center p-6 sm:p-10 lg:p-12 xl:p-16">
-          <div className="w-full max-w-[460px] bg-card rounded-2xl border border-mint-secondary/25 p-8 sm:p-10 shadow-[0_10px_30px_-5px_rgba(13,59,46,0.08)]">
-            <div className="text-center mb-8">
-              <div className="inline-flex items-center justify-center mb-3">
-                <AppLogo size="lg" showText={false} />
-              </div>
+        <div className="w-full lg:w-1/2 bg-auth-dots flex items-center justify-center p-6 sm:p-10 lg:p-12">
+          <div className="w-full max-w-[460px] bg-card rounded-lg border border-neutral-200 p-7 sm:p-9 shadow-[0_10px_30px_-5px_rgba(13,59,46,0.08)]">
+            <div className="text-center mb-6">
               <h1
                 data-testid={TEST_IDS.COMMON.SCREEN_TITLE}
                 className="text-2xl font-bold text-mint-primary tracking-tight"

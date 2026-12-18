@@ -3,6 +3,7 @@ import { Navigate, Outlet } from 'react-router-dom';
 import type { UserProfile, UserRole } from '@/types/api';
 import { AUTH_CHANGE_EVENT, apiClient } from '@/api/client';
 import { APP_PATHS } from '@/constants/routes';
+import { AppFooter } from '@/components/layout/AppFooter';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { RealtimeNotificationBar } from '@/components/layout/RealtimeNotificationBar';
 import { OfflineBanner } from '@/components/common/OfflineBanner';
@@ -59,6 +60,7 @@ export const ProtectedLayout: React.FC = () => {
       <main className="flex-1 w-full max-w-[1200px] mx-auto px-[clamp(16px,2.5vw,32px)] py-5 min-w-0">
         <Outlet />
       </main>
+      <AppFooter />
     </div>
   );
 };

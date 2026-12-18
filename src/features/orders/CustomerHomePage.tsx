@@ -134,7 +134,7 @@ export const CustomerHomePage: React.FC = () => {
                     navigate(APP_PATHS.orderDetails(orderCode));
                   }
                 }}
-                className="bg-white rounded border border-neutral-200 hover:border-neutral-300 transition-colors cursor-pointer overflow-hidden"
+                className="bg-white rounded-lg border border-neutral-200 shadow-sm hover:border-neutral-300 transition-colors cursor-pointer overflow-hidden"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-neutral-50 border-b border-neutral-200 text-xs">
                   <div className="flex flex-wrap items-center gap-2 min-w-0">
@@ -143,7 +143,7 @@ export const CustomerHomePage: React.FC = () => {
                       {orderCode}
                     </span>
                     <span className="text-neutral-300">|</span>
-                    <span className="font-mono text-neutral-500">{formatDateTimeVi(order.createdAt)}</span>
+                    <span className="font-mono text-mint-secondary">{formatDateTimeVi(order.createdAt)}</span>
                   </div>
                   <StatusBadge status={order.status} />
                 </div>
@@ -154,19 +154,20 @@ export const CustomerHomePage: React.FC = () => {
                       <ProductThumbnail
                         productId={firstItem.productId}
                         name={firstItem.productName ?? firstItem.productId}
+                        size="lg"
                       />
                     )}
                     <div className="space-y-1 min-w-0">
-                      <div className="text-[13px] font-medium text-mint-primary truncate">
+                      <div className="text-[14px] font-medium text-mint-primary truncate">
                         {firstItem ? (firstItem.productName ?? firstItem.productId) : orderCode}
                         {order.items.length > 1 ? ` (+${order.items.length - 1} sản phẩm khác)` : ''}
                       </div>
-                      <div className="text-xs text-mint-secondary flex flex-wrap gap-x-3 gap-y-0.5">
+                      <div className="text-[13px] text-mint-secondary flex flex-wrap gap-x-3 gap-y-0.5">
                         <span>Người nhận: {order.recipientName}</span>
                         <span className="font-mono">{order.recipientPhone}</span>
                         <span>Số lượng sản phẩm: {totalItems}</span>
                       </div>
-                      <p className="text-xs text-neutral-500 truncate">{order.deliveryAddress}</p>
+                      <p className="text-[13px] text-mint-secondary break-words">{order.deliveryAddress}</p>
                     </div>
                   </div>
 
