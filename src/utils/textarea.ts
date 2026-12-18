@@ -6,5 +6,9 @@ export function resizeTextarea(
   maxHeightPx: number = DEFAULT_MAX_TEXTAREA_HEIGHT_PX
 ): void {
   element.style.height = 'auto';
-  element.style.height = `${Math.min(element.scrollHeight, maxHeightPx)}px`;
+  if (element.scrollHeight <= 0) {
+    return;
+  }
+  const borderHeight = Math.max(0, element.offsetHeight - element.clientHeight);
+  element.style.height = `${Math.min(element.scrollHeight + borderHeight, maxHeightPx)}px`;
 }
