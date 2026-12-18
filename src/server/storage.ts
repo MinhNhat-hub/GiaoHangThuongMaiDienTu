@@ -22,6 +22,7 @@ import {
 import { getIssueTypeLabel } from '@/constants/issues';
 import { APP_CONFIG } from '@/constants/config';
 import { getDeliveredTimestamp } from '@/utils/order';
+import { isWithinReturnWindow } from '@/utils/date';
 import {
   FailurePoint,
   StorageError,
@@ -246,7 +247,6 @@ export class AppStorage {
     return newOrder;
   }
 
-  // Creates shipment for an order currently pending confirmation
   // Generates a unique tracking number and sequence for a new shipment.
   private nextTrackingNumber(datePrefix: string): { sequence: number; trackingNumber: string } {
     const usedNumbers = new Set(
@@ -263,6 +263,7 @@ export class AppStorage {
     return { sequence, trackingNumber: candidate };
   }
 
+  // Creates shipment for an order currently pending confirmation
   createShipment(orderId: string, shipperId: string, assignedBy: UserProfile): Order {
     const order = this.findOrderById(orderId);
     if (!order) {
@@ -582,10 +583,7 @@ export class AppStorage {
     }
 
     const deliveredTimestamp = getDeliveredTimestamp(order) || order.updatedAt || order.createdAt;
-    const deliveredDate = new Date(deliveredTimestamp).getTime();
-    const now = Date.now();
-    const diffDays = (now - deliveredDate) / (1000 * 60 * 60 * 24);
-    if (diffDays > APP_CONFIG.DELIVERY_RULES.RETURN_WINDOW_DAYS) {
+    if (!isWithinReturnWindow(deliveredTimestamp)) {
       throw new Error('Đơn hàng đã vượt quá thời hạn 15 ngày kể từ ngày giao');
     }
 

@@ -123,4 +123,104 @@ describe('server shipment tracking uniqueness and return window', () => {
     expect(created.status).toBe('PENDING_APPROVAL');
     expect(created.orderId).toBe(order.id);
   });
+
+  it('rejects a return request when delivered timestamp is invalid or in the future', () => {
+    const invalidOrder = storage.createOrder(
+      {
+        recipientName: 'Nguyen Van A',
+        recipientPhone: '0912345678',
+        deliveryAddress: '123 Le Loi, Q1',
+        items: [{ productId: 'prod_1', quantity: 1 }],
+      },
+      customerActor
+    );
+    invalidOrder.status = 'DELIVERED';
+    invalidOrder.history = [
+      {
+        id: 'hist_invalid',
+        oldStatus: 'DELIVERING',
+        newStatus: 'DELIVERED',
+        changedBy: shipperActor.id,
+        changedAt: 'not-a-date',
+      },
+    ];
+
+    expect(() =>
+      storage.submitReturn({ orderId: invalidOrder.id, reason: 'DAMAGED_OR_DEFECTIVE' }, customerActor)
+    ).toThrow(/15 ngày/);
+
+    const futureOrder = storage.createOrder(
+      {
+        recipientName: 'Nguyen Van B',
+        recipientPhone: '0912345679',
+        deliveryAddress: '124 Le Loi, Q1',
+        items: [{ productId: 'prod_1', quantity: 1 }],
+      },
+      customerActor
+    );
+    futureOrder.status = 'DELIVERED';
+    futureOrder.history = [
+      {
+        id: 'hist_future',
+        oldStatus: 'DELIVERING',
+        newStatus: 'DELIVERED',
+        changedBy: shipperActor.id,
+        changedAt: '2026-12-21T08:00:00.000Z',
+      },
+    ];
+
+    expect(() =>
+      storage.submitReturn({ orderId: futureOrder.id, reason: 'DAMAGED_OR_DEFECTIVE' }, customerActor)
+    ).toThrow(/15 ngày/);
+  });
+
+  it('enforces the 15-day return window at minute precision', () => {
+    vi.setSystemTime(new Date('2026-12-20T08:00:30.000Z'));
+    const sameMinuteOrder = storage.createOrder(
+      {
+        recipientName: 'Nguyen Van A',
+        recipientPhone: '0912345678',
+        deliveryAddress: '123 Le Loi, Q1',
+        items: [{ productId: 'prod_1', quantity: 1 }],
+      },
+      customerActor
+    );
+    sameMinuteOrder.status = 'DELIVERED';
+    sameMinuteOrder.history = [
+      {
+        id: 'hist_exact_min',
+        oldStatus: 'DELIVERING',
+        newStatus: 'DELIVERED',
+        changedBy: shipperActor.id,
+        changedAt: '2026-12-05T08:00:00.000Z',
+      },
+    ];
+    expect(
+      storage.submitReturn({ orderId: sameMinuteOrder.id, reason: 'DAMAGED_OR_DEFECTIVE' }, customerActor).status
+    ).toBe('PENDING_APPROVAL');
+
+    vi.setSystemTime(new Date('2026-12-20T08:01:00.000Z'));
+    const expiredOrder = storage.createOrder(
+      {
+        recipientName: 'Nguyen Van B',
+        recipientPhone: '0912345679',
+        deliveryAddress: '124 Le Loi, Q1',
+        items: [{ productId: 'prod_1', quantity: 1 }],
+      },
+      customerActor
+    );
+    expiredOrder.status = 'DELIVERED';
+    expiredOrder.history = [
+      {
+        id: 'hist_over_min',
+        oldStatus: 'DELIVERING',
+        newStatus: 'DELIVERED',
+        changedBy: shipperActor.id,
+        changedAt: '2026-12-05T08:00:00.000Z',
+      },
+    ];
+    expect(() =>
+      storage.submitReturn({ orderId: expiredOrder.id, reason: 'DAMAGED_OR_DEFECTIVE' }, customerActor)
+    ).toThrow(/15 ngày/);
+  });
 });
