@@ -1,34 +1,45 @@
 import React from 'react';
-import type { OrderStatusCode } from '@/constants/status-map';
+import {
+  getOrderStatusMeta,
+  normalizeOrderStatus,
+  type OrderStatusCode,
+} from '@/constants/status-map';
 
 interface DeliveryProgressStepperProps {
   status: OrderStatusCode;
 }
 
-const EXCEPTION_FINAL_LABEL: Partial<Record<OrderStatusCode, { label: string; isDanger: boolean }>> = {
-  FAILED_DELIVERY: { label: 'Giao thất bại', isDanger: false },
-  RETURNING: { label: 'Đang hoàn hàng', isDanger: false },
-  RETURNED_TO_SELLER: { label: 'Đã hoàn về người bán', isDanger: false },
-  DAMAGED: { label: 'Hư hỏng', isDanger: true },
-  LOST: { label: 'Thất lạc', isDanger: true },
+const EXCEPTION_DANGER_MAP: Partial<Record<OrderStatusCode, boolean>> = {
+  FAILED_DELIVERY: false,
+  RETURNING: false,
+  RETURNED_TO_SELLER: false,
+  DAMAGED: true,
+  LOST: true,
 };
 
 // Displays a 4-stage horizontal delivery progress bar handling normal and exception states.
 export const DeliveryProgressStepper: React.FC<DeliveryProgressStepperProps> = ({ status }) => {
-  const exceptionInfo = EXCEPTION_FINAL_LABEL[status];
+  const normalizedStatus = normalizeOrderStatus(status);
+  const isException = Object.prototype.hasOwnProperty.call(EXCEPTION_DANGER_MAP, normalizedStatus);
+  const exceptionInfo = isException
+    ? {
+        label: getOrderStatusMeta(normalizedStatus).labelVi,
+        isDanger: Boolean(EXCEPTION_DANGER_MAP[normalizedStatus]),
+      }
+    : undefined;
   const steps = [
-    { key: 'PENDING_CONFIRMATION', label: 'Chờ xác nhận' },
-    { key: 'WAITING_PICKUP', label: 'Chờ lấy hàng' },
-    { key: 'DELIVERING', label: 'Đang giao' },
-    { key: 'FINAL', label: exceptionInfo ? exceptionInfo.label : 'Đã giao' },
+    { key: 'PENDING_CONFIRMATION', label: getOrderStatusMeta('PENDING_CONFIRMATION').labelVi },
+    { key: 'WAITING_PICKUP', label: getOrderStatusMeta('WAITING_PICKUP').labelVi },
+    { key: 'DELIVERING', label: getOrderStatusMeta('DELIVERING').labelVi },
+    { key: 'FINAL', label: exceptionInfo ? exceptionInfo.label : getOrderStatusMeta('DELIVERED').labelVi },
   ];
 
   const activeStepIndex =
-    status === 'PENDING_CONFIRMATION'
+    normalizedStatus === 'PENDING_CONFIRMATION'
       ? 0
-      : status === 'WAITING_PICKUP'
+      : normalizedStatus === 'WAITING_PICKUP'
         ? 1
-        : status === 'DELIVERING' || status === 'FAILED_DELIVERY'
+        : normalizedStatus === 'DELIVERING' || normalizedStatus === 'FAILED_DELIVERY'
           ? 2
           : 3;
 
@@ -39,11 +50,14 @@ export const DeliveryProgressStepper: React.FC<DeliveryProgressStepperProps> = (
           const isFinalException = Boolean(exceptionInfo) && index === 3;
           const isDone =
             !isFinalException &&
-            (index < activeStepIndex || (index === 3 && status === 'DELIVERED'));
+            (index < activeStepIndex || (index === 3 && normalizedStatus === 'DELIVERED'));
           const isCurrent = index === activeStepIndex && !isDone;
           const isExceptionTerminal =
             isFinalException &&
-            (status === 'RETURNED_TO_SELLER' || status === 'DAMAGED' || status === 'LOST' || status === 'RETURNING');
+            (normalizedStatus === 'RETURNED_TO_SELLER' ||
+              normalizedStatus === 'DAMAGED' ||
+              normalizedStatus === 'LOST' ||
+              normalizedStatus === 'RETURNING');
 
           const circleClass = isExceptionTerminal
             ? exceptionInfo?.isDanger
@@ -52,7 +66,7 @@ export const DeliveryProgressStepper: React.FC<DeliveryProgressStepperProps> = (
             : isDone
               ? 'bg-mint-tertiary border-mint-tertiary text-white'
               : isCurrent
-                ? status === 'FAILED_DELIVERY'
+                ? normalizedStatus === 'FAILED_DELIVERY'
                   ? 'bg-white border-[#C25E00] text-[#C25E00]'
                   : 'bg-white border-[#0B57D0] text-[#0B57D0]'
                 : 'bg-white border-neutral-300 text-neutral-400';
