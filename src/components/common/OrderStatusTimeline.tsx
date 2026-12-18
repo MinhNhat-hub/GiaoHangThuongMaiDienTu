@@ -26,7 +26,7 @@ export const OrderStatusTimeline: React.FC<OrderStatusTimelineProps> = ({
       {sortedEntries.length === 0 ? (
         <p className="text-xs text-mint-secondary">Chưa có lịch sử cập nhật trạng thái.</p>
       ) : (
-        <ol className="relative border-l-2 border-mint-secondary/25 pl-4 space-y-4">
+        <ol className="relative border-l-2 border-neutral-200 ml-2 pl-5 space-y-4">
           {sortedEntries.map((entry, index) => {
             const oldLabel = entry.oldStatus
               ? getOrderStatusMeta(entry.oldStatus)?.labelVi ?? entry.oldStatus
@@ -41,17 +41,17 @@ export const OrderStatusTimeline: React.FC<OrderStatusTimelineProps> = ({
               <li
                 key={entry.id ?? `${entry.newStatus}-${entry.changedAt}-${index}`}
                 data-testid={TEST_IDS.ORDER.TIMELINE_ENTRY}
-                className="relative bg-card rounded-xl border border-mint-secondary/15 p-3.5 shadow-sm"
+                className="relative pb-3 border-b border-neutral-100 last:border-b-0 last:pb-0"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[22px] top-4 w-2.5 h-2.5 rounded-full bg-mint-tertiary ring-4 ring-canvas"
+                  className="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-mint-tertiary ring-4 ring-white"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-mint-primary">
+                  <div className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-mint-primary">
                     <span data-testid={TEST_IDS.ORDER.TIMELINE_ENTRY_OLD_STATUS}>{oldLabel}</span>
                     {oldLabel ? (
-                      <span aria-hidden="true" className="text-mint-secondary">
+                      <span aria-hidden="true" className="text-neutral-400">
                         →
                       </span>
                     ) : null}
@@ -62,7 +62,7 @@ export const OrderStatusTimeline: React.FC<OrderStatusTimelineProps> = ({
                       {newMeta?.labelVi ?? entry.newStatus}
                     </span>
                   </div>
-                  <div className="inline-flex items-center gap-1 text-xs font-mono text-mint-secondary">
+                  <div className="inline-flex items-center gap-1 text-xs font-mono text-neutral-500">
                     <Clock className="w-3.5 h-3.5" />
                     <span data-testid={TEST_IDS.ORDER.TIMELINE_ENTRY_TIME}>
                       {formatDateTimeVi(entry.changedAt)}
@@ -70,13 +70,13 @@ export const OrderStatusTimeline: React.FC<OrderStatusTimelineProps> = ({
                   </div>
                 </div>
 
-                <div className="mt-1.5 flex items-center gap-1.5 text-xs text-mint-secondary">
+                <div className="mt-1 flex items-center gap-1.5 text-xs text-neutral-600">
                   <User className="w-3.5 h-3.5 flex-shrink-0" />
                   <span data-testid={TEST_IDS.ORDER.TIMELINE_ENTRY_ACTOR}>{actorText}</span>
                 </div>
 
                 {entry.notes && (
-                  <p className="mt-1.5 text-xs text-mint-secondary-dark bg-mint-neutral/60 rounded-md px-2.5 py-1.5">
+                  <p className="mt-1.5 text-xs text-neutral-700 bg-neutral-50 border-l-2 border-neutral-300 px-2.5 py-1">
                     {entry.notes}
                   </p>
                 )}

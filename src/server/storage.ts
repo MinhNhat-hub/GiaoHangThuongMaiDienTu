@@ -21,6 +21,8 @@ import {
 } from '@/constants/status-map';
 import { getIssueTypeLabel } from '@/constants/issues';
 import { APP_CONFIG } from '@/constants/config';
+import { getDeliveredTimestamp } from '@/utils/order';
+import { isWithinReturnWindow } from '@/utils/date';
 import {
   FailurePoint,
   StorageError,
@@ -111,6 +113,7 @@ export class AppStorage {
   listOrders(params?: {
     customerId?: string;
     status?: OrderStatusCode;
+    all?: boolean;
     page?: number;
     limit?: number;
   }): { items: Order[]; total: number } {
@@ -129,7 +132,7 @@ export class AppStorage {
     const page = Math.max(1, params?.page || 1);
     const limit = Math.max(1, params?.limit || APP_CONFIG.PAGINATION.DEFAULT_LIMIT);
     const startIndex = (page - 1) * limit;
-    const items = result.slice(startIndex, startIndex + limit);
+    const items = params?.all ? result : result.slice(startIndex, startIndex + limit);
 
     return { items, total };
   }
@@ -242,7 +245,31 @@ export class AppStorage {
       );
     }
 
+    if (shouldFailAt('ORDER_SUCCESS', failurePoint)) {
+      this.orders = orderBackup;
+      throw new StorageError(
+        'Không thể hoàn tất thông báo tạo đơn thành công. Giao dịch đã được hoàn tác.',
+        'ORDER_SUCCESS'
+      );
+    }
+
     return newOrder;
+  }
+
+  // Generates a unique tracking number and sequence for a new shipment.
+  private nextTrackingNumber(datePrefix: string): { sequence: number; trackingNumber: string } {
+    const usedNumbers = new Set(
+      this.orders
+        .map((existing) => existing.shipment?.trackingNumber)
+        .filter((value): value is string => Boolean(value))
+    );
+    let sequence = usedNumbers.size + 1;
+    let candidate = `TRK-${datePrefix}-${String(sequence).padStart(4, '0')}`;
+    while (usedNumbers.has(candidate)) {
+      sequence += 1;
+      candidate = `TRK-${datePrefix}-${String(sequence).padStart(4, '0')}`;
+    }
+    return { sequence, trackingNumber: candidate };
   }
 
   // Creates shipment for an order currently pending confirmation
@@ -262,10 +289,10 @@ export class AppStorage {
 
     const timestamp = new Date().toISOString();
     const datePrefix = timestamp.slice(0, 10).replace(/-/g, '');
-    const trackingNumber = `TRK-${datePrefix}-${order.id.slice(-4)}`;
+    const { sequence, trackingNumber } = this.nextTrackingNumber(datePrefix);
 
     order.shipment = {
-      id: `shp_${Date.now()}`,
+      id: `shp_${Date.now()}_${sequence}`,
       trackingNumber,
       shipperId: shipper.id,
       shipperName: shipper.fullName,
@@ -351,13 +378,9 @@ export class AppStorage {
     return order;
   }
 
-  // Lists assigned shipments for a specific shipper
+  // Lists all shipments assigned to a specific shipper regardless of status
   listAssignedShipments(shipperId: string): Order[] {
-    return this.orders.filter(
-      (o) =>
-        o.shipment?.shipperId === shipperId &&
-        ['WAITING_PICKUP', 'DELIVERING', 'FAILED_DELIVERY'].includes(o.status)
-    );
+    return this.orders.filter((o) => o.shipment?.shipperId === shipperId);
   }
 
   // Looks up shipment tracking record by identifier
@@ -374,6 +397,7 @@ export class AppStorage {
   // Lists delivery issues with optional filter
   listIssues(params?: {
     resolved?: boolean;
+    all?: boolean;
     page?: number;
     limit?: number;
   }): { items: DeliveryIssue[]; total: number } {
@@ -388,7 +412,7 @@ export class AppStorage {
     const page = Math.max(1, params?.page || 1);
     const limit = Math.max(1, params?.limit || APP_CONFIG.PAGINATION.DEFAULT_LIMIT);
     const startIndex = (page - 1) * limit;
-    const items = result.slice(startIndex, startIndex + limit);
+    const items = params?.all ? result : result.slice(startIndex, startIndex + limit);
 
     return { items, total };
   }
@@ -564,10 +588,8 @@ export class AppStorage {
       throw new Error('Chỉ có thể yêu cầu trả hàng với đơn đã giao thành công');
     }
 
-    const deliveredDate = new Date(order.updatedAt || order.createdAt).getTime();
-    const now = Date.now();
-    const diffDays = (now - deliveredDate) / (1000 * 60 * 60 * 24);
-    if (diffDays > APP_CONFIG.DELIVERY_RULES.RETURN_WINDOW_DAYS) {
+    const deliveredTimestamp = getDeliveredTimestamp(order) || order.updatedAt || order.createdAt;
+    if (!isWithinReturnWindow(deliveredTimestamp)) {
       throw new Error('Đơn hàng đã vượt quá thời hạn 15 ngày kể từ ngày giao');
     }
 

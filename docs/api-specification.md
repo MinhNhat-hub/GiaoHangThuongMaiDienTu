@@ -100,6 +100,11 @@ This document defines the RESTful API endpoints and real-time event interfaces s
   - `Customer`: Returns own orders.
   - `Admin`: Returns all orders (supports status filtering, e.g., `?status=PENDING_CONFIRMATION`).
   - `Shipper`: Forbidden (shippers access assigned orders via shipments endpoint).
+- **Query Parameters**:
+  - `status` (optional): Filter by order status.
+  - `page`, `limit` (optional): Request a page; defaults remain page 1 and 20 items.
+  - `all=true` (optional): Return all matching orders when neither `page` nor `limit` is provided. Explicit pagination takes precedence over `all`; other values of `all` keep the paginated behavior.
+- **Response**: `200 OK` with an array of orders. Customer ownership and status filtering apply before pagination or returning all matches.
 
 ### 3.3 Get Order Detail
 - **GET** `/orders/:id`
@@ -289,6 +294,7 @@ This document defines the RESTful API endpoints and real-time event interfaces s
   - `resolved` (boolean, optional): Filter by resolution status (e.g., `false` for unresolved issues).
   - `page` (number, optional): Page number.
   - `limit` (number, optional): Items per page.
+- **Complete list**: `all=true` returns all matching issues when neither `page` nor `limit` is provided. Explicit pagination takes precedence; other values of `all` keep the existing defaults of page 1 and 10 items. The `resolved` filter still applies, and access remains Admin-only.
 - **Response**: `200 OK` with list of delivery issues.
 
 ### 6.3 Resolve Delivery Issue
