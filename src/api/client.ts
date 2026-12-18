@@ -99,7 +99,11 @@ async function executeRequest<T>(
 
   const token = localStorage.getItem(TOKEN_KEY);
   if (token) {
-    headers.set('Authorization', `Bearer ${token}`);
+    try {
+      headers.set('Authorization', `Bearer ${token}`);
+    } catch {
+      apiClient.clearToken();
+    }
   }
 
   let response: Response;
@@ -118,7 +122,7 @@ async function executeRequest<T>(
     response.status === 401
     && endpoint !== '/auth/login'
     && endpoint !== '/auth/register'
-    && token
+    && token !== null
     && localStorage.getItem(TOKEN_KEY) === token
   ) {
     apiClient.clearToken();
