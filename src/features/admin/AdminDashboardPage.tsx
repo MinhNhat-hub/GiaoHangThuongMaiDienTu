@@ -75,8 +75,10 @@ export const AdminDashboardPage: React.FC = () => {
     }
   }, []);
 
-  const loadOrders = useCallback(async () => {
-    setError(null);
+  const loadOrders = useCallback(async (preserveError = false) => {
+    if (!preserveError) {
+      setError(null);
+    }
     setLoadingOrders(true);
     try {
       const data = await apiClient.listOrders();
@@ -89,8 +91,10 @@ export const AdminDashboardPage: React.FC = () => {
     }
   }, [captureError]);
 
-  const loadIssues = useCallback(async () => {
-    setError(null);
+  const loadIssues = useCallback(async (preserveError = false) => {
+    if (!preserveError) {
+      setError(null);
+    }
     setLoadingIssues(true);
     try {
       const [unresolvedIssues, latestOrders] = await Promise.all([
@@ -107,8 +111,10 @@ export const AdminDashboardPage: React.FC = () => {
     }
   }, [captureError]);
 
-  const loadReturns = useCallback(async () => {
-    setError(null);
+  const loadReturns = useCallback(async (preserveError = false) => {
+    if (!preserveError) {
+      setError(null);
+    }
     setLoadingReturns(true);
     try {
       const data = await apiClient.listReturns();
@@ -127,7 +133,7 @@ export const AdminDashboardPage: React.FC = () => {
   useEffect(() => {
     const unsubscribeCreated = realtimeClient.subscribe('order.created', () => {
       if (activeTab === 'assignment' || activeTab === 'tracking') {
-        void loadOrders();
+        void loadOrders(true);
       }
     });
 
@@ -151,23 +157,23 @@ export const AdminDashboardPage: React.FC = () => {
 
     const unsubscribeIssue = realtimeClient.subscribe('issue.reported', () => {
       if (activeTab === 'issues') {
-        void loadIssues();
+        void loadIssues(true);
       }
     });
 
     const unsubscribeReturn = realtimeClient.subscribe('return.status_changed', () => {
       if (activeTab === 'returns') {
-        void loadReturns();
+        void loadReturns(true);
       }
     });
 
     const unsubscribeReconnect = realtimeClient.subscribe('realtime:reconnected', () => {
       if (activeTab === 'issues') {
-        void loadIssues();
+        void loadIssues(true);
       } else if (activeTab === 'returns') {
-        void loadReturns();
+        void loadReturns(true);
       } else {
-        void loadOrders();
+        void loadOrders(true);
       }
     });
 
@@ -251,7 +257,7 @@ export const AdminDashboardPage: React.FC = () => {
     } catch (err) {
       setAssigningOrder(null);
       captureError(err, 'Không thể tạo vận đơn và phân công Shipper.');
-      await loadOrders();
+      await loadOrders(true);
     } finally {
       setAssigningSubmitting(false);
     }
