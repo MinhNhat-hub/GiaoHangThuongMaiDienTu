@@ -12,6 +12,7 @@ import { ProductThumbnail } from '@/components/common/ProductThumbnail';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { MESSAGES, getMessage } from '@/constants/messages';
 import { APP_PATHS, SCREEN_NAMES } from '@/constants/routes';
+import { normalizeOrderStatus, type OrderStatusCode } from '@/constants/status-map';
 import { TEST_IDS } from '@/constants/test-ids';
 import { realtimeClient } from '@/realtime/event-client';
 import { useAuthSession } from '@/routes/guards';
@@ -21,6 +22,12 @@ import { getOrderCode, rememberOrder } from '@/utils/order';
 
 type DetailTab = 'details' | 'tracking';
 type PendingAdminAction = 'lost' | 'returned' | null;
+
+const TERMINAL_ORDER_STATUSES = new Set<OrderStatusCode>([
+  'RETURNED_TO_SELLER',
+  'DAMAGED',
+  'LOST',
+]);
 
 // Displays order items, recipient information, status timeline, and role actions.
 export const OrderDetailPage: React.FC = () => {
@@ -237,7 +244,8 @@ export const OrderDetailPage: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {user?.role === 'Customer' && (
+              {user?.role === 'Customer' &&
+                !TERMINAL_ORDER_STATUSES.has(normalizeOrderStatus(order.status)) && (
                 <button
                   type="button"
                   data-testid={TEST_IDS.ORDER.REQUEST_RETURN_BUTTON}
