@@ -1,10 +1,10 @@
 # Báo cáo thực thi kiểm thử hệ thống — Module RET và ISS
 
-- **Môn học:** Nhập môn Công nghệ Phần mềm (SE113)
+- **Môn học:** Kiểm chứng phần mềm (SE113)
 - **Đề tài:** Hệ thống Quản lý Dịch vụ Giao hàng Thương mại Điện tử
 - **Người thực hiện:** TV4 (`@prime-2k12`)
-- **Commit kiểm thử:** `efcf042` (30 TC API thủ công) và `fa2ac89` (chạy thử Playwright trên `main`)
-- **Ngày cập nhật:** 10/12/2026
+- **Commit kiểm thử:** `efcf042` (30 TC API thủ công), `fa2ac89` (chạy thử Playwright 10/12/2026) và `281f45f` (cập nhật hiện trạng 18/12/2026)
+- **Ngày cập nhật:** 18/12/2026
 
 ## 1. Phạm vi và cách tách biệt Unit Test với System Test
 
@@ -52,4 +52,7 @@ Môi trường chạy: khởi động server thật từ nhánh `main` (`efcf042
 
 - **`tests/e2e/return.spec.ts` (77 ca không gắn `@isolated`)**: 10 ca đầu (`[1..10/77]`) qua liên tiếp; tới ca `[11/77]` (`return.spec.ts:200`, tạo 2 đơn liên tiếp) bị chặn do `main` chưa có PR `#62` (nút `order-create-btn` trên màn báo tạo đơn thành công) và chưa có PR `#58`/`#59` (`?all=true`, khiến danh sách đơn bị cắt ở 20 đơn sau 10 ca đầu).
 - **`tests/e2e/issue.spec.ts` (55 ca)**: chạy thử 30 ca đầu ghi nhận **18 Pass / 12 Fail**, nguyên nhân tập trung ở 3 nhóm trên `main`: (1) `POST /shipments/:id/return` và `confirm-returned` trả 404 khi nhận `shipmentId` (đã sửa ở PR `#60`), (2) thiếu SSE/danh sách đầy đủ (đã sửa ở PR `#57`, `#58`, `#59`), và (3) API danh sách Shipper đang lọc bỏ đơn `DAMAGED`/`LOST`/`DELIVERED` (chờ TV1 chốt SRS `Track.Update.List`).
-- **Nguyên tắc ghi workbook**: chưa đánh `Pass` vào `system-test-cases.xlsx` cho 133 ca Playwright và 7 ca biên 15 ngày (`TC-RET-003`–`TC-RET-006`, `TC-RET-077`–`TC-RET-079`); sẽ chạy lại trọn bộ và điền cột `Result` ngay sau khi cụm PR `#57`–`#62` được merge lên `main`.
+- **Nguyên tắc ghi workbook & cập nhật 18/12/2026:** Các PR `#57`, `#58`, `#59`, `#61`, `#62`, `#63`, `#70`, `#71` đã merge lên `main` (`281f45f`). Tuy nhiên việc chạy trọn bộ Playwright RET/ISS/TRK/BCT vẫn đang bị chặn bởi:
+  1. PR `#60` (`returnShipment` / `confirmReturnedShipment`) còn chờ `@MinhNhat-hub` duyệt lại sau commit `8977218`.
+  2. Các lỗi/mâu thuẫn helper & test E2E đã mở Issue (`#65`, `#66`, `#68`, `#72`), cộng thêm quan sát ngày 18/12/2026: `tests/e2e/helpers/flows.ts:291` và `tests/e2e/helpers/return-flows.ts:133` không quay lại `/admin` trước khi bấm tab; `tests/e2e/helpers/issue-flows.ts` chưa xác nhận `ConfirmDialog` (`Chuyển đơn sang hoàn hàng`) gây timeout 240s/720s trên `business-cycle.spec.ts` và `tracking.spec.ts:79`.
+  3. Theo `AGENTS.md`, chưa tự sửa test/helper E2E do TV1 viết và chưa đánh `Pass` trước vào `system-test-cases.xlsx` cho 133 ca Playwright RET/ISS cũng như 7 ca biên 15 ngày (`TC-RET-003`–`TC-RET-006`, `TC-RET-077`–`TC-RET-079`).

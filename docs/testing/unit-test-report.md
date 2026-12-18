@@ -1,5 +1,5 @@
 # Báo cáo Kiểm thử Đơn vị (Unit Test Report) - Lab 2
-**Môn học**: Nhập môn Công nghệ Phần mềm (SE113)  
+**Môn học**: Kiểm chứng phần mềm (SE113)  
 **Đề tài**: Hệ thống Quản lý Giao hàng Thương mại Điện tử  
 **Người thực hiện**: TV4 (`@prime-2k12` - Backend & System Testing)  
 **Phạm vi**: Mã nguồn máy chủ và các dịch vụ xử lý nghiệp vụ trung tâm  
@@ -22,9 +22,9 @@ Báo cáo này tổng hợp kết quả thực thi các bài kiểm thử đơn 
 
 | Tổng số tệp kiểm thử | Tổng số Test Cases | Số lượng Đạt (Passed) | Số lượng Lỗi (Failed) | Tỷ lệ Đạt (%) | Thời gian thực thi |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **21 tệp** | **126 tests** | **126** | **0** | **100%** | **~42 giây** |
+| **32 tệp** | **169 tests** | **169** | **0** | **100%** | **218,80 giây** |
 
-*(Số liệu đo trên `main` tại `fa2ac89` bằng `npx vitest run`: gồm 12 tệp frontend/shared do TV3 phụ trách và 9 tệp backend/server do TV4 phụ trách — bổ sung thêm 4 tệp mới `copy-button.test.tsx`, `server-autostart.test.ts`, `server-history-notes.test.ts`, `server-realtime-payload.test.ts` so với mốc 112 tests trước đó. Ngoài ra các PR đang mở `#58`, `#60`, `#63` bổ sung thêm 11 unit test phía server).*
+*(Số liệu đo ngày 18/12/2026 trực tiếp trên `main` tại `281f45f` sau khi merge `#57`, `#58`, `#59`, `#61`, `#62`, `#63`, `#70`, `#71` bằng `npx vitest run --no-file-parallelism`: gồm 18 tệp frontend/shared do TV3 phụ trách và 14 tệp backend/server do TV4 phụ trách; `npm run build` đạt exit 0 trong `10.04s`. Ngoài ra PR `#60` đang chờ `@MinhNhat-hub` duyệt lại bổ sung thêm 6 unit test phía server ở `tests/unit/server-return-transitions.test.ts`. Không dùng kết quả unit test để thay kết quả System Test trong workbook.)*
 
 ---
 
@@ -101,6 +101,13 @@ Báo cáo này tổng hợp kết quả thực thi các bài kiểm thử đơn 
 | 34 | `test_filters_sse_events_by_admin_role_and_target_user_and_confirms_admin_lost_order` | Admin xác nhận thất lạc và lọc SSE `adminOnly` / `targetUserId` đúng đối tượng | **PASS** |
 
 ---
+
+### 3.7. Sự kiện trạng thái đơn và vòng đời phiên SSE (09/12/2026)
+
+- `tests/unit/server-order-events.test.ts`: 9 test gọi HTTP thật qua router/storage, kiểm sự kiện đổi trạng thái khi Shipper báo ba loại sự cố, Admin xác nhận thất lạc, chấp nhận hai lý do hoàn hàng làm đổi trạng thái đơn; không phát khi đơn không đổi hoặc request bị từ chối.
+- `tests/unit/server-sse-session.test.ts`: 5 test kiểm logout với stream cookie-only và Bearer, giữ phiên khác cùng người dùng, từ chối kết nối lại bằng cookie cũ, đóng stream hết hạn và dọn timer khi ngắt kết nối, đóng toàn bộ hoặc ghi thất bại.
+- Kiểm thử trước sửa: 10/13 test mới thất bại đúng các lỗi cần sửa. Sau sửa và bổ sung test dọn timer: 14/14 test mới đạt; toàn bộ bộ test đạt 140/140. `npm run build` đạt.
+- Chạy thử HTTP và SSE cookie-only trên server local cổng 3141: báo sự cố và duyệt hoàn đều phát đủ sự kiện; sau logout, stream kết thúc và không nhận sự kiện mới. Chưa chạy toàn bộ Playwright trên nhánh này.
 
 ## 4. Kết luận Đánh giá Chất lượng
 
