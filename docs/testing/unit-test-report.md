@@ -22,9 +22,9 @@ Báo cáo này tổng hợp kết quả thực thi các bài kiểm thử đơn 
 
 | Tổng số tệp kiểm thử | Tổng số Test Cases | Số lượng Đạt (Passed) | Số lượng Lỗi (Failed) | Tỷ lệ Đạt (%) | Thời gian thực thi |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **32 tệp** | **169 tests** | **169** | **0** | **100%** | **218,80 giây** |
+| **36 tệp** | **202 tests** | **202** | **0** | **100%** | **124,83 giây** |
 
-*(Số liệu đo ngày 18/12/2026 trực tiếp trên `main` tại `281f45f` sau khi merge `#57`, `#58`, `#59`, `#61`, `#62`, `#63`, `#70`, `#71` bằng `npx vitest run --no-file-parallelism`: gồm 18 tệp frontend/shared do TV3 phụ trách và 14 tệp backend/server do TV4 phụ trách; `npm run build` đạt exit 0 trong `10.04s`. Ngoài ra PR `#60` đang chờ `@MinhNhat-hub` duyệt lại bổ sung thêm 6 unit test phía server ở `tests/unit/server-return-transitions.test.ts`. Không dùng kết quả unit test để thay kết quả System Test trong workbook.)*
+*(Số liệu đo ngày 18/12/2026 trên nhánh từ `main` `1e2b2d0` bằng `npx vitest run --no-file-parallelism`: gồm 20 tệp frontend/shared và 16 tệp backend/server; `npm run build` đạt exit 0 trong `5.57s`. Workbook `docs/testing/unit-test-cases.xlsx` (mẫu Lab 2) đã điền đủ **119/119 UTCID Passed** cho 20 đơn vị kèm cache công thức khớp `Test Report`, được kiểm chứng bằng `tests/unit/domain-rules-matrix.test.ts`. Ngoài ra PR `#60` đang chờ `@MinhNhat-hub` duyệt lại bổ sung thêm 6 unit test phía server ở `tests/unit/server-return-transitions.test.ts`. Không dùng kết quả unit test để thay kết quả System Test trong `docs/testing/system-test-cases.xlsx`.)*
 
 ---
 
