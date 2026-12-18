@@ -4,7 +4,7 @@ Soạn bởi TV2
 
 Nhóm 10 – SE113 Kiểm chứng phần mềm
 
-14/12/2026
+18/12/2026
 
 ## Lịch sử sửa đổi
 
@@ -12,7 +12,7 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 |---|---|---|---|
 | TV2 | 06/11/2026 | Bản đầu tiên | 1.0 |
 | TV1 | 13/11/2026 | Đồng bộ với SRS 1.0 (93 ID, bỏ TBD); đổi mẫu sang Lab1, Lab2; phân công test theo module; thêm module ACC, BCT | 1.1 |
-| TV2 | 14/12/2026 | Ghi server, mockup và công cụ đang dùng; chốt lưu dữ liệu trong bộ nhớ; đóng mốc Test design, ước lượng công Test execution | 1.1 |
+| TV2 | 18/12/2026 | Ghi server, mockup và công cụ đang dùng; chốt lưu dữ liệu trong bộ nhớ; đóng mốc Test design, ước lượng công Test execution | 1.1 |
 
 ## 1 Giới thiệu
 
@@ -79,7 +79,7 @@ Tóm tắt dự án, các vai trò người dùng và 4 tính năng của phiên
 - **Môi trường.** Server có từ 27/11/2026, cấu hình ở §4.2. Server giữ dữ liệu trong bộ nhớ, không có database server, nên dữ liệu mất khi server khởi động lại và được nạp lại từ dữ liệu seed. Nhóm chốt cách lưu này cho phiên bản 1.0 (28/11/2026). Trình duyệt là Chrome cho máy tính (OE-2). Mọi test thiết kế từ SRS; mã sẽ sửa theo SRS.
 - **Nhân lực.** Cả 4 thành viên tham gia kiểm thử, chia theo module (§4.1).
 - **Lịch.** Test design chạy từ 13/11/2026 đến 27/11/2026. Chưa có hạn cuối kỳ cho giai đoạn 2, nên ngày kết thúc của Test execution và Test evaluation ở §5 ghi "Chưa xác định". Khi có hạn, Test Plan cập nhật tiếp.
-- **Công cụ.** Danh sách công cụ ở §3.3. Unit test dùng Vitest. System test tự động dùng Playwright (`tests/e2e/`). Trên `main` chưa có workflow GitHub Actions (14/12/2026).
+- **Công cụ.** Danh sách công cụ ở §3.3. Unit test dùng Vitest. System test tự động dùng Playwright (`tests/e2e/`). Trên `main` chưa có workflow GitHub Actions (18/12/2026).
 
 ### 1.6 Rủi ro
 
@@ -362,7 +362,7 @@ Giá trị biên của BR-06 (giới hạn 3 lần): đơn giao không thành c�
 
 **Tiêu chí hoàn thành:** Mọi thao tác đổi trạng thái đơn (T1 đến T12) ở vòng đời 1 đến 5 (§3.1.2) để lại đúng một bản ghi lịch sử với bốn trường đúng; không có mã trùng; rollback không để lại dữ liệu; DI-1 bị từ chối ở mọi lần thử; SEC-10 đạt (không có mật khẩu đọc lại được, mật khẩu 64 ký tự đăng nhập được).
 
-**Lưu ý đặc biệt:** Server giữ dữ liệu trong bộ nhớ, không có database server (§1.5, §4.2), nên "đọc lại cơ sở dữ liệu" nghĩa là đọc qua API hoặc qua đối tượng lưu trữ của server trong test. Ép lỗi giữa chừng dùng header `X-Simulate-Failure` của server, với ba điểm lỗi `ORDER_STORE`, `ORDER_HISTORY`, `DELIVERY_STORE` (TV4 làm). Lịch sử hiển thị theo thứ tự từ cũ đến mới (Track.View.History); kiểm lưu trữ không phụ thuộc điều đó.
+**Lưu ý đặc biệt:** Server giữ dữ liệu trong bộ nhớ, không có database server (§1.5, §4.2), nên "đọc lại cơ sở dữ liệu" nghĩa là đọc qua API hoặc qua đối tượng lưu trữ của server trong test. Ép lỗi giữa chừng dùng header `X-Simulate-Failure` của server, với bốn điểm lỗi `ORDER_STORE`, `ORDER_HISTORY`, `ORDER_SUCCESS`, `DELIVERY_STORE` (TV4 làm). Lịch sử hiển thị theo thứ tự từ cũ đến mới (Track.View.History); kiểm lưu trữ không phụ thuộc điều đó.
 
 #### 3.1.5 Security and Access Control Testing
 
@@ -407,7 +407,7 @@ Xếp theo các nhóm công cụ của slide.
 | Unit test | Vitest 2.1.9, môi trường jsdom, Testing Library cho component (`vitest.config.ts`, chạy bằng `npm test`) |
 | Function test | Playwright (`playwright.config.ts`, `tests/e2e/`) |
 | Real-time | Playwright, nhiều browser context (phiên Customer, phiên Shipper hoặc Admin đổi trạng thái, phiên Bảng điều khiển Admin, thêm phiên Customer khác); server đẩy cập nhật qua SSE ở `/api/v1/events` |
-| Chạy lại bộ test | GitHub Actions (chưa có workflow trên `main`, 14/12/2026) |
+| Chạy lại bộ test | GitHub Actions (chưa có workflow trên `main`, 18/12/2026) |
 | Load / Performance test | Không dùng (lý do ở §1.4) |
 | Sinh dữ liệu test | Dữ liệu seed của server (`src/server/seedData.ts`) |
 | Giả lỗi | Header `X-Simulate-Failure` của server (`src/server/failureInjection.ts`) |
@@ -465,7 +465,7 @@ Danh sách việc test của từng người (test gì, ai test, đã xong chưa
 | Server | Node.js, module `http`, TypeScript, mã ở `src/server/`. Chạy bằng `npm run server` (vite-node), cổng 3000. API REST ở `/api/v1`, cập nhật real-time qua SSE ở `/api/v1/events`. Mật khẩu băm bằng scrypt (SEC-10) |
 | Client | React 18, Vite 5, TypeScript 5, Tailwind CSS 3 (theo `package.json`). Trình duyệt: Chrome cho máy tính, bản ổn định mới nhất (OE-2) |
 | Database server | Không có. Server giữ dữ liệu trong bộ nhớ và nạp lại từ dữ liệu seed khi khởi động; nhóm chốt cách lưu này cho phiên bản 1.0 (§1.5, §1.6) |
-| Môi trường CI | GitHub Actions, chạy lại bộ test (§3.3); chưa có workflow trên `main` (14/12/2026) |
+| Môi trường CI | GitHub Actions, chạy lại bộ test (§3.3); chưa có workflow trên `main` (18/12/2026) |
 
 ## 5 Mốc kiểm thử và ước lượng
 

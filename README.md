@@ -95,7 +95,7 @@ Ví dụ:
 
 ## Chạy và kiểm thử
 
-Cần Node.js 20 trở lên.
+Cần Node.js 18 trở lên.
 
 ```
 npm install        # cài thư viện
