@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { matchPath, useLocation, useNavigate, Link } from 'react-router-dom';
 import { LogOut, Shield, Truck, User } from 'lucide-react';
 import { apiClient } from '@/api/client';
 import { APP_PATHS } from '@/constants/routes';
@@ -20,7 +20,12 @@ function renderRoleIcon(role?: UserRole): React.ReactNode {
 
 export const AppHeader: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const currentUser = apiClient.getUser();
+  const showHeaderCreateOrder =
+    !matchPath(APP_PATHS.customerHome, location.pathname) &&
+    !matchPath(APP_PATHS.orderList, location.pathname) &&
+    !matchPath(APP_PATHS.orderCreation, location.pathname);
 
   const handleLogout = async () => {
     await apiClient.logout();
@@ -51,6 +56,15 @@ export const AppHeader: React.FC = () => {
               >
                 Hoàn hàng
               </Link>
+              {showHeaderCreateOrder && (
+                <Link
+                  to={APP_PATHS.orderCreation}
+                  data-testid={TEST_IDS.ORDER.CREATE_BUTTON}
+                  className="px-3 py-1.5 rounded text-mint-tertiary hover:bg-neutral-100 font-semibold transition-colors"
+                >
+                  Tạo đơn hàng
+                </Link>
+              )}
             </nav>
           )}
 
