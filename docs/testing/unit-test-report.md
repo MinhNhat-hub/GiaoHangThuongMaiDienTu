@@ -1,5 +1,5 @@
 # Báo cáo Kiểm thử Đơn vị (Unit Test Report) - Lab 2
-**Môn học**: Nhập môn Công nghệ Phần mềm (SE113)  
+**Môn học**: Kiểm chứng phần mềm (SE113)  
 **Đề tài**: Hệ thống Quản lý Giao hàng Thương mại Điện tử  
 **Người thực hiện**: TV4 (`@prime-2k12` - Backend & System Testing)  
 **Phạm vi**: Mã nguồn máy chủ và các dịch vụ xử lý nghiệp vụ trung tâm  
@@ -22,9 +22,9 @@ Báo cáo này tổng hợp kết quả thực thi các bài kiểm thử đơn 
 
 | Tổng số tệp kiểm thử | Tổng số Test Cases | Số lượng Đạt (Passed) | Số lượng Lỗi (Failed) | Tỷ lệ Đạt (%) | Thời gian thực thi |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **23 tệp** | **140 tests** | **140** | **0** | **100%** | **23,71 giây** |
+| **32 tệp** | **169 tests** | **169** | **0** | **100%** | **218,80 giây** |
 
-Gồm 68 test frontend/shared trong 12 tệp và 72 test backend/server trong 11 tệp. Kết quả từ `npm test` ngày 09/12/2026 trên nhánh `codex/tv4-session-realtime`, dựa trên `main` tại `fa2ac89`; không dùng để thay kết quả System Test trong workbook.
+*(Số liệu đo ngày 18/12/2026 trực tiếp trên `main` tại `281f45f` sau khi merge `#57`, `#58`, `#59`, `#61`, `#62`, `#63`, `#70`, `#71` bằng `npx vitest run --no-file-parallelism`: gồm 18 tệp frontend/shared do TV3 phụ trách và 14 tệp backend/server do TV4 phụ trách; `npm run build` đạt exit 0 trong `10.04s`. Ngoài ra PR `#60` đang chờ `@MinhNhat-hub` duyệt lại bổ sung thêm 6 unit test phía server ở `tests/unit/server-return-transitions.test.ts`. Không dùng kết quả unit test để thay kết quả System Test trong workbook.)*
 
 ---
 
