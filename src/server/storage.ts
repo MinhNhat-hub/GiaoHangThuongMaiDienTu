@@ -111,6 +111,7 @@ export class AppStorage {
   listOrders(params?: {
     customerId?: string;
     status?: OrderStatusCode;
+    all?: boolean;
     page?: number;
     limit?: number;
   }): { items: Order[]; total: number } {
@@ -129,7 +130,7 @@ export class AppStorage {
     const page = Math.max(1, params?.page || 1);
     const limit = Math.max(1, params?.limit || APP_CONFIG.PAGINATION.DEFAULT_LIMIT);
     const startIndex = (page - 1) * limit;
-    const items = result.slice(startIndex, startIndex + limit);
+    const items = params?.all ? result : result.slice(startIndex, startIndex + limit);
 
     return { items, total };
   }
@@ -374,6 +375,7 @@ export class AppStorage {
   // Lists delivery issues with optional filter
   listIssues(params?: {
     resolved?: boolean;
+    all?: boolean;
     page?: number;
     limit?: number;
   }): { items: DeliveryIssue[]; total: number } {
@@ -388,7 +390,7 @@ export class AppStorage {
     const page = Math.max(1, params?.page || 1);
     const limit = Math.max(1, params?.limit || APP_CONFIG.PAGINATION.DEFAULT_LIMIT);
     const startIndex = (page - 1) * limit;
-    const items = result.slice(startIndex, startIndex + limit);
+    const items = params?.all ? result : result.slice(startIndex, startIndex + limit);
 
     return { items, total };
   }
