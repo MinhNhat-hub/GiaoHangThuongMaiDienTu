@@ -16,6 +16,7 @@ import { realtimeClient } from '@/realtime/event-client';
 import type { DeliveryIssueType, Order, ShipmentStatusAction } from '@/types/api';
 import { formatDateTimeVi } from '@/utils/date';
 import { getOrderCode, rememberOrders } from '@/utils/order';
+import { resizeTextarea } from '@/utils/textarea';
 import { validateFreeText } from '@/utils/validation';
 
 const ISSUE_OPTIONS = Object.entries(ISSUE_TYPE_LABELS) as Array<[DeliveryIssueType, string]>;
@@ -433,15 +434,16 @@ export const ShipperDeliveryPage: React.FC = () => {
                       </label>
                       <textarea
                         id={`issue-notes-${order.id}`}
-                        rows={2}
+                        rows={3}
                         data-testid={TEST_IDS.SHIPPER.ISSUE_NOTES_INPUT}
                         value={issueNotes}
                         onChange={(event) => {
+                          resizeTextarea(event.currentTarget);
                           setIssueNotes(event.target.value);
                           setIssueFormError(null);
                         }}
                         placeholder="Mô tả chi tiết tình huống giao hàng (tối đa 500 ký tự)..."
-                        className="w-full px-3 py-2 text-xs rounded-lg border border-mint-secondary/30 bg-card text-mint-primary focus:outline-none focus:ring-2 focus:ring-amber-400"
+                        className="w-full resize-y max-h-48 overflow-y-auto px-3 py-2 text-xs rounded-lg border border-neutral-300 bg-white text-mint-primary focus:outline-none focus:ring-2 focus:ring-mint-tertiary"
                       />
                     </div>
 
