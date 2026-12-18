@@ -99,7 +99,11 @@ async function executeRequest<T>(
 
   const token = localStorage.getItem(TOKEN_KEY);
   if (token) {
-    headers.set('Authorization', `Bearer ${token}`);
+    try {
+      headers.set('Authorization', `Bearer ${token}`);
+    } catch {
+      apiClient.clearToken();
+    }
   }
 
   let response: Response;
@@ -112,6 +116,16 @@ async function executeRequest<T>(
       outgoingTraceId,
       0
     );
+  }
+
+  if (
+    response.status === 401
+    && endpoint !== '/auth/login'
+    && endpoint !== '/auth/register'
+    && token !== null
+    && localStorage.getItem(TOKEN_KEY) === token
+  ) {
+    apiClient.clearToken();
   }
 
   let json: ApiResponse<T>;
@@ -225,13 +239,21 @@ export const apiClient = {
     }
   },
 
-  // Signs out on the server, ignores request failures, and always clears the local session.
+  // Signs out the captured session without clearing a newer sign-in.
   async logout(): Promise<void> {
+    const token = this.getToken();
     await executeRequest<void>('/auth/logout', {
       method: 'POST',
       credentials: 'include',
     }).catch(() => undefined);
-    this.clearToken();
+    if (token && this.getToken() === token) {
+      this.clearToken();
+    }
+  },
+
+  // Checks the current session without updating the cached user profile.
+  async checkSession(): Promise<void> {
+    await executeRequest<UserProfile>('/auth/me');
   },
 
   async getMe(): Promise<UserProfile> {
