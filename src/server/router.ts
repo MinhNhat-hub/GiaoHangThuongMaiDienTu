@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { URL } from 'node:url';
 import { APP_CONFIG } from '@/constants/config';
-import type { UserProfile } from '@/types/api';
+import type { Order, UserProfile } from '@/types/api';
 import { hashPassword, verifyPassword } from './auth';
 import { sseManager } from './events';
 import {
@@ -49,6 +49,7 @@ export function createSession(user: UserProfile): string {
 // Invalidates session on sign-out
 export function removeSession(token: string): void {
   activeSessions.delete(token);
+  sseManager.closeSession(token);
 }
 
 // Resolves active session user and evicts expired tokens
@@ -58,7 +59,7 @@ function resolveSessionUser(token: string): UserProfile | undefined {
     return undefined;
   }
   if (session.expiresAt <= Date.now()) {
-    activeSessions.delete(token);
+    removeSession(token);
     return undefined;
   }
   return session.user;
@@ -75,10 +76,11 @@ function authenticateBearerRequest(req: IncomingMessage): UserProfile | undefine
 }
 
 // Resolves user from cookie or Bearer token specifically for real-time event stream
-function authenticateEventStreamRequest(req: IncomingMessage): UserProfile | undefined {
-  const bearerUser = authenticateBearerRequest(req);
-  if (bearerUser) {
-    return bearerUser;
+function authenticateEventStreamRequest(req: IncomingMessage): { token: string; session: ActiveSession } | undefined {
+  const authHeader = req.headers['authorization'];
+  const bearerToken = authHeader?.startsWith('Bearer ') ? authHeader.substring(7).trim() : '';
+  if (bearerToken && resolveSessionUser(bearerToken)) {
+    return { token: bearerToken, session: activeSessions.get(bearerToken)! };
   }
 
   const cookieHeader = req.headers['cookie'];
@@ -94,11 +96,28 @@ function authenticateEventStreamRequest(req: IncomingMessage): UserProfile | und
   );
 
   const eventToken = cookies['events_token'];
-  if (eventToken) {
-    return resolveSessionUser(eventToken);
+  if (eventToken && resolveSessionUser(eventToken)) {
+    return { token: eventToken, session: activeSessions.get(eventToken)! };
   }
 
   return undefined;
+}
+
+// Publishes a stored order change to its Customer and the Admin dashboard.
+function broadcastOrderStatusChange(order: Order, actor: UserProfile): void {
+  const history = order.history?.[order.history.length - 1];
+  sseManager.broadcast('order.status_changed', {
+    orderId: order.id,
+    orderCode: order.code,
+    oldStatus: history?.oldStatus ?? null,
+    newStatus: order.status,
+    changedAt: history?.changedAt ?? order.updatedAt,
+    changedBy: actor.id,
+    changedByName: actor.fullName,
+    changedByEmail: actor.email,
+    shipment: order.shipment,
+    notes: history?.notes,
+  }, order.customerId);
 }
 
 // Reads and parses JSON payload from incoming stream
@@ -213,8 +232,8 @@ export async function handleApiRequest(
 
   try {
     if (apiPath === '/events' && method === 'GET') {
-      const user = authenticateEventStreamRequest(req);
-      if (!user) {
+      const authentication = authenticateEventStreamRequest(req);
+      if (!authentication) {
         sendError(res, 'UNAUTHORIZED', 'Vui lòng đăng nhập để mở kênh sự kiện thời gian thực.', 401, traceId);
         return;
       }
@@ -224,7 +243,8 @@ export async function handleApiRequest(
         'Connection': 'keep-alive',
         'X-Trace-Id': traceId,
       });
-      sseManager.addClient(res, user);
+      const { token, session } = authentication;
+      sseManager.addClient(res, session.user, { token, expiresAt: session.expiresAt });
       return;
     }
 
@@ -774,6 +794,9 @@ export async function handleApiRequest(
       }
 
       try {
+        const request = defaultStorage.findReturnById(requestId);
+        const order = request && defaultStorage.findOrderById(request.orderId);
+        const previousStatus = order?.status;
         const updated = defaultStorage.reviewReturn(
           requestId,
           { action, rejectionReason: body.rejectionReason },
@@ -786,6 +809,9 @@ export async function handleApiRequest(
           newStatus: updated.status,
           rejectionReason: updated.rejectionReason,
         }, updated.customerId);
+        if (order && order.status !== previousStatus) {
+          broadcastOrderStatusChange(order, user);
+        }
         sendSuccess(res, updated, 200, traceId);
       } catch (err: any) {
         sendError(res, 'REVIEW_FAILED', err.message || 'Không thể duyệt yêu cầu trả hàng.', 400, traceId);
@@ -853,6 +879,7 @@ export async function handleApiRequest(
           reportedBy: user.id,
           notes: issue.notes,
         }, { adminOnly: true });
+        broadcastOrderStatusChange(defaultStorage.findOrderById(issue.orderId)!, user);
         sendSuccess(res, issue, 201, traceId);
       } catch (err: any) {
         if (err instanceof ForbiddenError) {
