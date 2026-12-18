@@ -4,6 +4,8 @@ Ngày rà lần đầu: 28/11/2026. Người soạn: TV2.
 
 Tệp này ghi ID nào của SRS đã có TC hệ thống, đã có unit test, và còn thiếu gì so với Test Plan. Ai thêm hoặc sửa code test thì cập nhật cột Unit test và mục 5.2 trong cùng PR.
 
+Cập nhật 09/12/2026: các dòng về sự kiện trạng thái và đăng xuất bên dưới đã đối chiếu trên nhánh `codex/tv4-session-realtime`, dựa trên `main` tại `fa2ac89`. Các số liệu và nhận xét khác vẫn thuộc lần rà 28/11, không phải báo cáo thực thi System Test hiện tại.
+
 ## 1. Phạm vi và cách rà
 
 - Code: `origin/main` tại `d4273fb` (đã merge PR #36). Đọc qua `git archive`/`git show`, không checkout.
@@ -12,6 +14,7 @@ Tệp này ghi ID nào của SRS đã có TC hệ thống, đã có unit test, v
 - Unit test: `docs/testing/unit-test-report.md` và 13 tệp trong `tests/unit/`. Cột Unit ghi tên tệp viết tắt:
   - S-api = `server-api-endpoints.test.ts`, S-br = `server-business-rules.test.ts`, S-sm = `server-order-statemachine.test.ts`, S-ri = `server-ret-iss-system-execution.test.ts`, S-seed = `server-seed-and-failure-injection.test.ts`
   - F-ord = `customer-orders.test.tsx`, F-adm = `admin-dashboard.test.tsx`, F-shp = `shipper-delivery.test.tsx`, F-ret = `customer-returns-realtime.test.tsx`, F-login = `auth-login.test.tsx`, F-reg = `auth-register.test.tsx`, F-rt = `realtime-session.test.ts`, F-val = `validation-and-date.test.ts`
+  - S-events = `server-order-events.test.ts`, S-session = `server-sse-session.test.ts` (bổ sung ngày 09/12)
 - Đường dẫn code: `R` = `src/server/router.ts`, `St` = `src/server/storage.ts`, các tệp khác ghi đủ đường dẫn dưới `src/`.
 - Người phụ trách lấy theo sheet By Module của `test-assignment.xlsx`: ORD TV3, TRK TV2, RET TV4, ISS TV4, ACC TV1, NFR TV1, BCT TV2. Unit test phía frontend là TV3, phía server là TV4 (By Member dòng 19 và 30).
 
@@ -79,7 +82,7 @@ Ký hiệu ở cột Khoảng trống: "Đủ" nghĩa là đã có TC hệ thố
 | Return.Review.List | Admin xem "Chờ duyệt" và "Đã chấp nhận" | `AdminDashboardPage.tsx:112, 189` | TC-RET-028..035 | F-adm:272 | Đủ phía UI |
 | Return.Review.Approve | Sang "Đã chấp nhận" | `St:591-592` | TC-RET-036..038 | S-br:81, S-api:220, F-adm:272 | Đủ |
 | Return.Review.Reject | Sang "Bị từ chối", bắt buộc lý do | `St:617-627` | TC-RET-039..046 | S-br:93, F-adm:272 | Đủ |
-| Return.Review.OrderStatus | Đơn sang "Hư hỏng"/"Thất lạc" | `St:593-615` | TC-RET-047..052 | S-br:81, S-ri:80 | Thiếu kiểm sự kiện real-time: `R:741` chỉ phát `return.status_changed`, không phát `order.status_changed` (xem RT-1) |
+| Return.Review.OrderStatus | Đơn sang "Hư hỏng"/"Thất lạc" | `server/router.ts`, `reviewReturn` | TC-RET-047..052 | S-br:81, S-ri:80, S-events | Đã sửa và kiểm route phát đúng một `order.status_changed` khi đơn đổi; giữ `return.status_changed` |
 | Return.Review.Complete | Ghi "Hoàn tất" | `St:634-647` | TC-RET-053..056 | S-ri:97, F-adm:272 | Đủ |
 | Return.Review.Valid | Từ chối bước chuyển yêu cầu sai | `St:584, 639` | TC-RET-057..066, BCT | không có | Thiếu unit server: duyệt lại yêu cầu đã xử lý, hoàn tất yêu cầu chưa chấp nhận |
 | 5.0.E1 | Đơn chưa "Đã giao" | `St:540` | TC-RET-067..076 | S-ri:41, F-ret:77 | Đủ |
@@ -94,7 +97,7 @@ Ký hiệu ở cột Khoảng trống: "Đủ" nghĩa là đã có TC hệ thố
 |---|---|---|---|---|---|
 | Issue.Report.Type | 3 loại sự cố cho đơn "Đang giao" | `St:397-406`, `ShipperDeliveryPage.tsx:153-201` | TC-ISS-001..005 | S-br:147, F-shp:127 | Thiếu unit server cho loại không hợp lệ |
 | Issue.Report.Store | Lưu đơn, loại, người báo, thời điểm | `St:418-436, 466` | TC-ISS-006..010 | S-ri:131 | Đủ |
-| Issue.Report.Status | T5, T9, T10 | `St:438-464` | TC-ISS-011.., TC-BCT-030 | S-sm:65, S-ri:108, 131 | Thiếu kiểm sự kiện: `R:807` chỉ gửi `issue.reported` cho Admin. Customer không nhận `order.status_changed` |
+| Issue.Report.Status | T5, T9, T10 | `server/router.ts`, `reportIssue` | TC-ISS-011.., TC-BCT-030 | S-sm:65, S-ri:108, 131, S-events | Đã sửa và kiểm route phát `order.status_changed` cho chủ đơn và Admin; giữ `issue.reported` chỉ cho Admin |
 | Issue.Resolve.List | DS sự cố chưa xử lý | `AdminDashboardPage.tsx:95`, `R:822-841` | TC-ISS-028..032 | F-adm:150 | Lệch: client không truyền `limit`, server mặc định 10 (`R:836`). Sự cố thứ 11 trở đi không hiện |
 | Issue.Resolve.Return | T7 khi đủ 3 lần | `R:559-614`, `AdminDashboardPage.tsx:270-301` | TC-ISS-033.., TC-BCT-028 | S-api:279, S-ri:145, F-adm:150, 358 | Đủ |
 | Issue.Resolve.Returned | T8 | `R:616-664`, `OrderDetailPage.tsx:143-150` | TC-ISS-037..042 | S-sm:90 (gọi thẳng storage), F-ord:318 | Thiếu unit cho route `R:616` (403 với vai trò khác, 409 khi đơn chưa RETURNING) |
@@ -125,8 +128,8 @@ Ký hiệu ở cột Khoảng trống: "Đủ" nghĩa là đã có TC hệ thố
 
 | ID | Mô tả ngắn | Code | TC hệ thống | Unit test | Khoảng trống |
 |---|---|---|---|---|---|
-| RT-1 | Customer thấy trạng thái mới không cần tải lại | `OrderDetailPage.tsx:69`, `ShipmentTrackingPage.tsx:54`, `R:465, 514, 603, 653` | TC-NFR-001..003 | F-ret:233 | Lệch: T5, T9, T10 (báo sự cố, `R:807`) và T11, T12 (duyệt hoàn, `R:741`) không phát `order.status_changed` cho Customer. Chưa có TC nào nêu riêng các bước chuyển này |
-| RT-2 | Admin thấy trạng thái mới | `AdminDashboardPage.tsx:126-170`, `server/events.ts:62-70` | TC-NFR-004..005 | F-adm:114 | Thiếu unit cho `server/events.ts` (lọc theo vai trò và theo user) |
+| RT-1 | Customer thấy trạng thái mới không cần tải lại | `OrderDetailPage.tsx`, `ShipmentTrackingPage.tsx`, `server/router.ts` | TC-NFR-001..003 | F-ret:233, S-events | Đã bổ sung sự kiện T5/T9/T10/T11/T12 và kiểm HTTP/SSE; chưa chạy lại toàn bộ giao diện Playwright |
+| RT-2 | Admin thấy trạng thái mới | `AdminDashboardPage.tsx`, `server/events.ts`, `server/router.ts` | TC-NFR-004..005 | F-adm:114, S-events, `server-security-and-gaps.test.ts` | Đã kiểm phát sự kiện từ route và bộ lọc SSE; chưa ghi kết quả System Test mới |
 | SEC-1 | Bắt buộc đăng nhập | `R:44-51`, `routes/guards.tsx:42-82` | TC-NFR-006..008 | S-api:79, F-login:146 | Lệch: `R:23-29` tạo sẵn token dạng `token_<userId>` cho mọi user mẫu và token này không bao giờ hết hạn. Ai đoán được id là vào được. Chưa có TC |
 | SEC-2 | Customer chỉ thấy đơn và yêu cầu của mình | `R:404, 425, 546, 709` | TC-NFR-009..011 | không có | Thiếu unit server (403 khi xem đơn của Customer khác) |
 | SEC-3 | Chỉ hoàn hàng đơn của mình | `St:537` | TC-NFR-012..014 | S-br:63, S-ri:68 | Đủ |
@@ -135,7 +138,7 @@ Ký hiệu ở cột Khoảng trống: "Đủ" nghĩa là đã có TC hệ thố
 | SEC-6 | Chỉ Admin duyệt, từ chối, hoàn tất | `R:722, 762` | TC-NFR-021..023 | không có | Thiếu unit server |
 | SEC-7 | Chỉ Admin xử lý sự cố | `R:566, 623, 828, 850` | TC-NFR-024..028 | S-api:79 (chỉ POST `/issues`) | Thiếu unit cho các route `R:566, 623, 850` |
 | SEC-8 | Chỉ Shipper được giao mới cập nhật và báo sự cố | `St:301, 401` | TC-NFR-027..029 | không có | Thiếu unit server với một Shipper khác |
-| SEC-9 | Đăng xuất | `R:283-291`, `components/layout/AppHeader.tsx:25` | TC-NFR-030..032 | F-login:189, F-rt:66 | Thiếu unit server: sau logout, token cũ phải bị trả 401 |
+| SEC-9 | Đăng xuất | `server/router.ts`, `server/events.ts`, `components/layout/AppHeader.tsx` | TC-NFR-030..032 | F-login:189, F-rt:66, S-session, `server-security-and-gaps.test.ts` | Đã kiểm REST trả 401, stream cũ đóng, cookie cũ không kết nối lại; phiên khác cùng user vẫn hoạt động |
 | SEC-10 | Băm mật khẩu thích ứng | `server/auth.ts` (scrypt) | TC-NFR-033..034 | không có | Thiếu unit cho `hashPassword`, `verifyPassword` |
 | SEC-11 | Một thông báo chung khi đăng nhập sai | `R:265, 271` | TC-NFR-035 | S-api:63, F-login:89 | Đủ |
 | ROB-1 | Kết nối lại thì hiện trạng thái mới nhất | `realtime/event-client.ts:184-286`, các trang nghe `realtime:reconnected` | TC-TRK-046.., TC-NFR-036..037 | F-ret:233, F-rt | Đủ phía UI |
@@ -195,6 +198,7 @@ Test Plan §3.1.1 ghi rõ Function Testing ở system test không thay unit test
 3. ~~Đăng ký và đăng nhập phía server (TV4): Required, Email, Unique (409, kể cả khác chữ hoa), Password, Phone, đăng nhập với email khác chữ hoa. SEC-10: `hashPassword`, `verifyPassword`.~~ *(Đã bổ sung ở `tests/unit/server-security-and-gaps.test.ts`)*
 4. ~~Lọc sự kiện real-time trong `server/events.ts` (TV4): `adminOnly` và `targetUserId`.~~ *(Đã bổ sung ở `tests/unit/server-security-and-gaps.test.ts`)*
 5. ~~Cập nhật `unit-test-report.md` (TV4): số tệp, số test, sửa dòng 22 cho khớp BR-05.~~ *(Đã cập nhật trong `docs/testing/unit-test-report.md`)*
+6. Đã bổ sung 14 test hồi quy trong S-events và S-session cho sự kiện từ route thật, cookie-only SSE, logout, hết hạn và dọn timer. `npm test` ngày 09/12/2026 đạt 140/140 test trong 23 tệp; không thay kết quả System Test bằng kết quả unit test.
 
 ### 5.3 Code lệch SRS: không mở thêm TC
 
@@ -208,7 +212,7 @@ Lệch nào đã có TC sẵn bắt được thì để TC đó báo lỗi khi c
 | Lịch sử thiếu email người đổi ở một số lối chuyển | TC-TRK-031, TC-TRK-032 | Như trên (chỉ Fail nếu TC đòi email) |
 | `action` thiếu hoặc lạ vẫn trả 200 | TC-TRK-025, 026 gần nhất, không trùng hẳn | Không thêm TC. Ghi vào review cho TV4 |
 | Token `token_<userId>` dựng sẵn, không hết hạn | Không có (TC-NFR-008 chỉ gửi request không có token) | Không thêm TC. Báo TV4 ngay vì thuộc phân quyền |
-| T5, T9, T10, T11, T12 không đẩy real-time cho Customer | Không có (TC-NFR-001..003, 047..050 chỉ dùng T2, T3, T4) | Không thêm TC. Báo TV4 |
+| T5, T9, T10, T11, T12 không đẩy real-time cho Customer | TC cũ chỉ dùng T2, T3, T4 | Đã sửa trong đợt 09/12, thêm test hồi quy riêng S-events; chưa đổi TC hệ thống đã duyệt |
 | Danh sách dừng ở 20 đơn, 10 sự cố | Không có | Bỏ qua. Dữ liệu seed và lúc demo ít hơn mức này |
 | Server không kiểm `productId` có trong danh mục | Không có | Bỏ qua. UI chỉ cho chọn từ danh mục |
 | Order.Create.Format không trả `field` khi số lượng sai | Không có | Bỏ qua. UI đã chặn trước |

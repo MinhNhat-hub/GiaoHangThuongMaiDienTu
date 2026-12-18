@@ -22,9 +22,9 @@ Báo cáo này tổng hợp kết quả thực thi các bài kiểm thử đơn 
 
 | Tổng số tệp kiểm thử | Tổng số Test Cases | Số lượng Đạt (Passed) | Số lượng Lỗi (Failed) | Tỷ lệ Đạt (%) | Thời gian thực thi |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **17 tệp** | **112 tests** | **112** | **0** | **100%** | **~14.5 giây** |
+| **32 tệp** | **169 tests** | **169** | **0** | **100%** | **218,80 giây** |
 
-*(Gồm 65 test cases frontend/shared trong 11 tệp do TV3 phụ trách và 47 test cases backend/server trong 6 tệp do TV4 phụ trách)*.
+*(Số liệu đo ngày 18/12/2026 trực tiếp trên `main` tại `281f45f` sau khi merge `#57`, `#58`, `#59`, `#61`, `#62`, `#63`, `#70`, `#71` bằng `npx vitest run --no-file-parallelism`: gồm 18 tệp frontend/shared do TV3 phụ trách và 14 tệp backend/server do TV4 phụ trách; `npm run build` đạt exit 0 trong `10.04s`. Ngoài ra PR `#60` đang chờ `@MinhNhat-hub` duyệt lại bổ sung thêm 6 unit test phía server ở `tests/unit/server-return-transitions.test.ts`. Không dùng kết quả unit test để thay kết quả System Test trong workbook.)*
 
 ---
 
@@ -101,6 +101,13 @@ Báo cáo này tổng hợp kết quả thực thi các bài kiểm thử đơn 
 | 34 | `test_filters_sse_events_by_admin_role_and_target_user_and_confirms_admin_lost_order` | Admin xác nhận thất lạc và lọc SSE `adminOnly` / `targetUserId` đúng đối tượng | **PASS** |
 
 ---
+
+### 3.7. Sự kiện trạng thái đơn và vòng đời phiên SSE (09/12/2026)
+
+- `tests/unit/server-order-events.test.ts`: 9 test gọi HTTP thật qua router/storage, kiểm sự kiện đổi trạng thái khi Shipper báo ba loại sự cố, Admin xác nhận thất lạc, chấp nhận hai lý do hoàn hàng làm đổi trạng thái đơn; không phát khi đơn không đổi hoặc request bị từ chối.
+- `tests/unit/server-sse-session.test.ts`: 5 test kiểm logout với stream cookie-only và Bearer, giữ phiên khác cùng người dùng, từ chối kết nối lại bằng cookie cũ, đóng stream hết hạn và dọn timer khi ngắt kết nối, đóng toàn bộ hoặc ghi thất bại.
+- Kiểm thử trước sửa: 10/13 test mới thất bại đúng các lỗi cần sửa. Sau sửa và bổ sung test dọn timer: 14/14 test mới đạt; toàn bộ bộ test đạt 140/140. `npm run build` đạt.
+- Chạy thử HTTP và SSE cookie-only trên server local cổng 3141: báo sự cố và duyệt hoàn đều phát đủ sự kiện; sau logout, stream kết thúc và không nhận sự kiện mới. Chưa chạy toàn bộ Playwright trên nhánh này.
 
 ## 4. Kết luận Đánh giá Chất lượng
 
