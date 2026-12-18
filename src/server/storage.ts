@@ -21,6 +21,7 @@ import {
 } from '@/constants/status-map';
 import { getIssueTypeLabel } from '@/constants/issues';
 import { APP_CONFIG } from '@/constants/config';
+import { getDeliveredTimestamp } from '@/utils/order';
 import {
   FailurePoint,
   StorageError,
@@ -246,6 +247,22 @@ export class AppStorage {
   }
 
   // Creates shipment for an order currently pending confirmation
+  // Generates a unique tracking number and sequence for a new shipment.
+  private nextTrackingNumber(datePrefix: string): { sequence: number; trackingNumber: string } {
+    const usedNumbers = new Set(
+      this.orders
+        .map((existing) => existing.shipment?.trackingNumber)
+        .filter((value): value is string => Boolean(value))
+    );
+    let sequence = usedNumbers.size + 1;
+    let candidate = `TRK-${datePrefix}-${String(sequence).padStart(4, '0')}`;
+    while (usedNumbers.has(candidate)) {
+      sequence += 1;
+      candidate = `TRK-${datePrefix}-${String(sequence).padStart(4, '0')}`;
+    }
+    return { sequence, trackingNumber: candidate };
+  }
+
   createShipment(orderId: string, shipperId: string, assignedBy: UserProfile): Order {
     const order = this.findOrderById(orderId);
     if (!order) {
@@ -262,10 +279,10 @@ export class AppStorage {
 
     const timestamp = new Date().toISOString();
     const datePrefix = timestamp.slice(0, 10).replace(/-/g, '');
-    const trackingNumber = `TRK-${datePrefix}-${order.id.slice(-4)}`;
+    const { sequence, trackingNumber } = this.nextTrackingNumber(datePrefix);
 
     order.shipment = {
-      id: `shp_${Date.now()}`,
+      id: `shp_${Date.now()}_${sequence}`,
       trackingNumber,
       shipperId: shipper.id,
       shipperName: shipper.fullName,
@@ -564,7 +581,8 @@ export class AppStorage {
       throw new Error('Chỉ có thể yêu cầu trả hàng với đơn đã giao thành công');
     }
 
-    const deliveredDate = new Date(order.updatedAt || order.createdAt).getTime();
+    const deliveredTimestamp = getDeliveredTimestamp(order) || order.updatedAt || order.createdAt;
+    const deliveredDate = new Date(deliveredTimestamp).getTime();
     const now = Date.now();
     const diffDays = (now - deliveredDate) / (1000 * 60 * 60 * 24);
     if (diffDays > APP_CONFIG.DELIVERY_RULES.RETURN_WINDOW_DAYS) {
