@@ -378,13 +378,9 @@ export class AppStorage {
     return order;
   }
 
-  // Lists assigned shipments for a specific shipper
+  // Lists all shipments assigned to a specific shipper regardless of status
   listAssignedShipments(shipperId: string): Order[] {
-    return this.orders.filter(
-      (o) =>
-        o.shipment?.shipperId === shipperId &&
-        ['WAITING_PICKUP', 'DELIVERING', 'FAILED_DELIVERY'].includes(o.status)
-    );
+    return this.orders.filter((o) => o.shipment?.shipperId === shipperId);
   }
 
   // Looks up shipment tracking record by identifier
