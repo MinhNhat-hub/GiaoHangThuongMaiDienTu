@@ -1,4 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { APP_CONFIG } from '../../../src/constants/config';
+import type { ReturnReasonCode } from '../../../src/constants/status-map';
 import { TEST_IDS } from '../../../src/constants/test-ids';
 import { RETURN_STATUS, TIMESTAMP_FORMAT } from './constants';
 import { openOrderByCode, waitForListLoaded } from './flows';
@@ -12,6 +14,29 @@ const ADMIN_FIELDS = TEST_IDS.ADMIN;
 export async function openReturnRequest(page: Page, code: string): Promise<void> {
   await openOrderByCode(page, code);
   await page.getByTestId(TEST_IDS.ORDER.REQUEST_RETURN_BUTTON).click();
+}
+
+/**
+ * Signs in through the API as the given account and sends a return request for the order, bypassing the screens.
+ * Returns the HTTP status of the request.
+ */
+export async function submitReturnThroughApi(
+  page: Page,
+  account: { email: string; password: string },
+  code: string,
+  reason: ReturnReasonCode = 'DAMAGED_OR_DEFECTIVE',
+): Promise<number> {
+  const api = APP_CONFIG.API_BASE_URL;
+  const login = await page.request.post(`${api}/auth/login`, { data: { email: account.email, password: account.password } });
+  expect(login.ok()).toBe(true);
+  const headers = { Authorization: `Bearer ${(await login.json()).data.token}` };
+  const order = await page.request.get(`${api}/orders/${encodeURIComponent(code)}`, { headers });
+  expect(order.ok()).toBe(true);
+  const response = await page.request.post(`${api}/returns`, {
+    headers,
+    data: { orderId: (await order.json()).data.id, reason },
+  });
+  return response.status();
 }
 
 /**
