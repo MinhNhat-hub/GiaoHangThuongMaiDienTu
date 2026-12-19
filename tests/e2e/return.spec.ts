@@ -52,6 +52,13 @@ import { type Customer, type DriveOptions, expect, test, World } from './helpers
 
 test.describe.configure({ timeout: LONG_SCENARIO_TIMEOUT_MS });
 
+/**
+ * Returns the description a return request needs: the reason Other requires one, the other reasons take none.
+ */
+function notesFor(reason: string): string | null {
+  return reason === RETURN_REASON.OTHER ? 'A' : null;
+}
+
 async function requestAndApprove(world: World, reason: string, notes: string | null = null): Promise<{ customer: Customer; code: string }> {
   const placed = await world.orderWithReturn(reason, notes);
   await approveReturn(await world.admin(), placed.code);
@@ -114,13 +121,13 @@ async function expectInvalidRejection(world: World, rejectReason: string): Promi
 }
 
 async function expectRejectionKeepsOrderDelivered(world: World, reason: string): Promise<void> {
-  const { customer, code } = await requestAndReject(world, reason, reason === RETURN_REASON.OTHER ? 'A' : null, 'A');
+  const { customer, code } = await requestAndReject(world, reason, notesFor(reason), 'A');
   await expectMyReturn(customer.page, code, { status: RETURN_STATUS.REJECTED, rejectReason: 'A' });
   await expectAdminOrderStatus(await world.admin(), code, ORDER_STATUS.DELIVERED);
 }
 
 async function expectApprovalMovesOrder(world: World, reason: string, orderStatus: string): Promise<void> {
-  const { code } = await requestAndApprove(world, reason);
+  const { code } = await requestAndApprove(world, reason, notesFor(reason));
   await expectAdminOrderStatus(await world.admin(), code, orderStatus);
 }
 
@@ -136,7 +143,7 @@ async function expectApprovalHistory(world: World, reason: string, newStatus: st
 }
 
 async function expectCompletionKeepsOrder(world: World, reason: string, orderStatus: string): Promise<void> {
-  const { customer, code } = await requestApproveAndComplete(world, reason);
+  const { customer, code } = await requestApproveAndComplete(world, reason, notesFor(reason));
   await expectMyReturn(customer.page, code, { status: RETURN_STATUS.COMPLETED });
   await expectAdminOrderStatus(await world.admin(), code, orderStatus);
 }

@@ -72,7 +72,8 @@ export async function expectIncidentReportUnavailable(page: Page, code: string):
 }
 
 /**
- * Asserts that incident reporting is blocked for the order, the status is unchanged and no incident was stored.
+ * Asserts that incident reporting is blocked for the order, the status is unchanged and no new incident was stored.
+ * Incidents created while the order was set up, such as a failed delivery, are counted before the check.
  */
 export async function expectIncidentReportBlocked(
   shipperPage: Page,
@@ -80,10 +81,12 @@ export async function expectIncidentReportBlocked(
   code: string,
   status: string,
 ): Promise<void> {
+  await openIssuesList(adminPage);
+  const before = await issueRows(adminPage, code).count();
   await expectIncidentReportUnavailable(shipperPage, code);
   await expectShipmentStatus(shipperPage, code, status);
   await openIssuesList(adminPage);
-  await expect(issueRows(adminPage, code)).toHaveCount(0);
+  await expect(issueRows(adminPage, code)).toHaveCount(before);
 }
 
 /**
