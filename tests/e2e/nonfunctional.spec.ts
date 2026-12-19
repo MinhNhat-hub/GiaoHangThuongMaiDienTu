@@ -103,8 +103,15 @@ const HISTORY_EDIT_IDS = [
   ABSENCE_IDS.TIMELINE_DELETE_BUTTON,
 ];
 
+/**
+ * Signs out, then goes back to and reopens the protected screen the user was on.
+ * Login and logout replace the current history entry, so the app address is opened once more while signed in:
+ * the app sends the user to the role home, which then sits in the browser history behind the login screen.
+ */
 async function expectSignedOutAfterLogout(page: Page, homeTestId: string): Promise<void> {
   const previousAddress = page.url();
+  await page.goto(APP_PATHS.login);
+  await expect(page.getByTestId(homeTestId)).toBeVisible();
   await logout(page);
   await page.goBack();
   await expect(page.getByTestId(TEST_IDS.AUTH.LOGIN_EMAIL_INPUT)).toBeVisible();
