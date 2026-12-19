@@ -1,5 +1,6 @@
 import { TEST_IDS } from '../../src/constants/test-ids';
 import {
+  confirmDialog,
   expectAdminOrderStatus,
   expectLatestHistoryEntry,
   expectNextStatusChoices,
@@ -358,6 +359,7 @@ test.describe('Admin incident handling', () => {
     await openAdminOrder(admin, code);
     await expect(admin.getByTestId(TEST_IDS.ADMIN.CONFIRM_LOST_BUTTON)).toBeEnabled();
     await admin.getByTestId(TEST_IDS.ADMIN.CONFIRM_LOST_BUTTON).click();
+    await confirmDialog(admin);
     await expectIncidentCount(world, code, INCIDENT_TYPE.LOST, 1);
     await expectAdminOrderStatus(await world.admin(), code, ORDER_STATUS.LOST);
   });

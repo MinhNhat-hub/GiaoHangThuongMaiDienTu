@@ -231,9 +231,21 @@ export async function selectOptionContaining(select: Locator, text: string): Pro
 }
 
 /**
+ * Returns to the admin dashboard through the back link of the order details screen when that screen is open.
+ */
+export async function openAdminDashboard(page: Page): Promise<void> {
+  if (new URL(page.url()).pathname === APP_PATHS.adminDashboard) {
+    return;
+  }
+  await page.getByTestId(TEST_IDS.ORDER.BACK_TO_LIST_LINK).click();
+  await expect(page).toHaveURL((url) => url.pathname === APP_PATHS.adminDashboard);
+}
+
+/**
  * Opens the admin list of orders waiting for assignment and waits until loading is finished.
  */
 export async function openAssignmentList(page: Page): Promise<void> {
+  await openAdminDashboard(page);
   await page.getByTestId(TEST_IDS.ADMIN.ASSIGNMENT_TAB).click();
   const table = page.getByTestId(TEST_IDS.ADMIN.DASHBOARD_TABLE);
   await expect(table).toBeVisible();
@@ -288,6 +300,7 @@ export async function assignOrderToShipper(page: Page, code: string, slot: Accou
  * Opens the admin order tracking list, which shows orders of every status.
  */
 export async function openTrackingList(page: Page): Promise<void> {
+  await openAdminDashboard(page);
   await page.getByTestId(TEST_IDS.ADMIN.TRACKING_TAB).click();
   const table = page.getByTestId(TEST_IDS.ADMIN.TRACKING_TABLE);
   await expect(table).toBeVisible();
