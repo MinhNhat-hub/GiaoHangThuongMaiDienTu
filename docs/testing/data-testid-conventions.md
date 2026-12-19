@@ -97,6 +97,7 @@ Tài liệu này chuẩn hóa toàn bộ các thuộc tính `data-testid` trên 
 | `order-request-return-btn` | Nút mở màn hình yêu cầu hoàn hàng từ chi tiết đơn |
 | `order-tab-details` | Tab chuyển sang Chi tiết đơn hàng |
 | `order-tab-tracking` | Tab chuyển sang Theo dõi vận chuyển |
+| `order-detail-back-link` | Liên kết quay lại danh sách đơn hàng theo vai trò trên màn hình chi tiết đơn |
 
 ### 2.4 Theo dõi vận chuyển (Shipment Tracking)
 
