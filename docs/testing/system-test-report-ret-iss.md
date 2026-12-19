@@ -3,8 +3,8 @@
 - **Môn học:** Kiểm chứng phần mềm (SE113)
 - **Đề tài:** Hệ thống Quản lý Dịch vụ Giao hàng Thương mại Điện tử
 - **Người thực hiện:** TV4 (`@prime-2k12`)
-- **Commit kiểm thử:** `efcf042` (30 TC API thủ công), `fa2ac89` (chạy thử Playwright 10/12/2026) và `281f45f` (cập nhật hiện trạng 18/12/2026)
-- **Ngày cập nhật:** 18/12/2026
+- **Commit kiểm thử:** `efcf042` (30 TC API thủ công), `fa2ac89` (chạy thử Playwright 10/12/2026), `281f45f` (cập nhật hiện trạng 18/12/2026) và `6b00426` (7 TC biên 15 ngày 19/12/2026)
+- **Ngày cập nhật:** 19/12/2026
 
 ## 1. Phạm vi và cách tách biệt Unit Test với System Test
 
@@ -20,9 +20,9 @@ Theo [test-assignment.xlsx](./test-assignment.xlsx) và Test Plan §3.2–§3.3,
 
 | Module | Tổng TC | Pass | Fail | Untested | Trạng thái | Ghi chú phạm vi |
 |---|---:|---:|---:|---:|---|---|
-| **RET** | 100 | **15** | 0 | **85** | Đang làm | 15/15 TC thủ công gọi API trực tiếp đạt; 78 TC Playwright chờ PR `#47` lên `main`; 7 TC biên đồng hồ (`TC-RET-003..006`, `TC-RET-077..079`) chưa chạy. |
-| **ISS** | 70 | **15** | 0 | **55** | Đang làm | 15/15 TC thủ công gọi API trực tiếp đạt; 55 TC Playwright chờ PR `#47` lên `main`. |
-| **Tổng cộng** | **170** | **30** | **0** | **140** | **Đang làm** | Cập nhật khớp hai sheet `By Member` và `By Module` trong `test-assignment.xlsx`. |
+| **RET** | 100 | **22** | 0 | **78** | Đang làm | Đạt đủ 22/22 TC thủ công (15 TC gọi API trực tiếp + 7 TC biên 15 ngày `TC-RET-003..006`, `TC-RET-077..079`); còn 78 TC Playwright chờ PR `#60`, `#82`, `#83` lên `main`. |
+| **ISS** | 70 | **15** | 0 | **55** | Đang làm | Đạt đủ 15/15 TC thủ công gọi API trực tiếp; còn 55 TC Playwright chờ PR `#60`, `#82` và PR xử lý `#68` lên `main`. |
+| **Tổng cộng** | **170** | **37** | **0** | **133** | **Đang làm** | Đạt đủ 37/37 TC thủ công (RET + ISS); 133 TC Playwright sẽ chạy trọn bộ sau khi các PR sửa E2E và `#60` merge lên `main`. |
 
 ## 3. Chi tiết 30 TC thủ công gọi API trực tiếp đã chạy (02/12/2026)
 
@@ -48,11 +48,23 @@ Môi trường chạy: khởi động server thật từ nhánh `main` (`efcf042
 - `TC-ISS-058`: Admin gọi `PATCH /api/v1/issues/:id/resolve` với `resolutionNotes` rỗng → HTTP `400`, sự cố vẫn chưa xử lý.
 - `TC-ISS-062`: Admin gọi `PATCH /api/v1/issues/iss_2/resolve` khi `ord_8` (3 lần thất bại) chưa chuyển `RETURNING` → HTTP `409`, `iss_2` giữ chưa xử lý.
 
+### 3.3. Module RET — 7/7 TC biên thời hạn 15 ngày (19/12/2026)
+
+Môi trường chạy: khởi động HTTP server thật (`:3000`) + Vite (`:5173`) từ `main` (`6b00426`), dùng Chrome Playwright và chỉnh mốc thời gian giao thành công / đóng băng đồng hồ máy chủ theo đúng Procedure trong `system-test-cases.xlsx`:
+
+- `TC-RET-003` (`15 × 24h − 1 phút`): UI hiển thị danh sách lý do hoàn hàng (`return-reason-select`), không có banner lỗi, `POST /api/v1/returns` trả HTTP `201`.
+- `TC-RET-004` (đóng băng đúng mốc `15 × 24h`): UI hiển thị danh sách lý do hoàn hàng (`return-reason-select`), không có banner lỗi, `POST /api/v1/returns` trả HTTP `201`.
+- `TC-RET-005` (`15 × 24h + 1 phút`, gọi API trực tiếp): `POST /api/v1/returns` trả HTTP `400`; kiểm tra `/returns` xác nhận 0 yêu cầu được lưu.
+- `TC-RET-006` (đơn tạo cách 16 ngày nhưng giao cách 1 ngày): UI hiển thị danh sách lý do hoàn hàng (`return-reason-select`), không có banner lỗi.
+- `TC-RET-077` (UI đơn quá hạn `15 × 24h + 1 phút`): UI hiển thị thông báo quá thời hạn 15 ngày, không hiển thị danh sách lý do, 0 yêu cầu được lưu.
+- `TC-RET-078` (quá hạn D1 rồi chuyển sang đơn hợp lệ D2): UI qua kiểm tra trên D2 và hiển thị danh sách lý do hoàn hàng, không có banner lỗi.
+- `TC-RET-079` (quá hạn D1 rồi bấm Hủy bỏ): thao tác kết thúc, kiểm tra `/returns` xác nhận 0 yêu cầu được lưu.
+
 ## 4. Kết quả chạy thử Playwright trên `main` (`fa2ac89`, 10/12/2026) và phần còn lại
 
 - **`tests/e2e/return.spec.ts` (77 ca không gắn `@isolated`)**: 10 ca đầu (`[1..10/77]`) qua liên tiếp; tới ca `[11/77]` (`return.spec.ts:200`, tạo 2 đơn liên tiếp) bị chặn do `main` chưa có PR `#62` (nút `order-create-btn` trên màn báo tạo đơn thành công) và chưa có PR `#58`/`#59` (`?all=true`, khiến danh sách đơn bị cắt ở 20 đơn sau 10 ca đầu).
 - **`tests/e2e/issue.spec.ts` (55 ca)**: chạy thử 30 ca đầu ghi nhận **18 Pass / 12 Fail**, nguyên nhân tập trung ở 3 nhóm trên `main`: (1) `POST /shipments/:id/return` và `confirm-returned` trả 404 khi nhận `shipmentId` (đã sửa ở PR `#60`), (2) thiếu SSE/danh sách đầy đủ (đã sửa ở PR `#57`, `#58`, `#59`), và (3) API danh sách Shipper đang lọc bỏ đơn `DAMAGED`/`LOST`/`DELIVERED` (chờ TV1 chốt SRS `Track.Update.List`).
-- **Nguyên tắc ghi workbook & cập nhật 18/12/2026:** Các PR `#57`, `#58`, `#59`, `#61`, `#62`, `#63`, `#70`, `#71` đã merge lên `main` (`281f45f`). Tuy nhiên việc chạy trọn bộ Playwright RET/ISS/TRK/BCT vẫn đang bị chặn bởi:
-  1. PR `#60` (`returnShipment` / `confirmReturnedShipment`) còn chờ `@MinhNhat-hub` duyệt lại sau commit `8977218`.
-  2. Các lỗi/mâu thuẫn helper & test E2E đã mở Issue (`#65`, `#66`, `#68`, `#72`), cộng thêm quan sát ngày 18/12/2026: `tests/e2e/helpers/flows.ts:291` và `tests/e2e/helpers/return-flows.ts:133` không quay lại `/admin` trước khi bấm tab; `tests/e2e/helpers/issue-flows.ts` chưa xác nhận `ConfirmDialog` (`Chuyển đơn sang hoàn hàng`) gây timeout 240s/720s trên `business-cycle.spec.ts` và `tracking.spec.ts:79`.
-  3. Theo `AGENTS.md`, chưa tự sửa test/helper E2E do TV1 viết và chưa đánh `Pass` trước vào `system-test-cases.xlsx` cho 133 ca Playwright RET/ISS cũng như 7 ca biên 15 ngày (`TC-RET-003`–`TC-RET-006`, `TC-RET-077`–`TC-RET-079`).
+- **Nguyên tắc ghi workbook & cập nhật 19/12/2026:** Các PR `#57`, `#58`, `#59`, `#61`, `#62`, `#63`, `#70`, `#71`, `#73`, `#75`, `#76`, `#77`, `#78`, `#79` (đóng `#66`), `#80` đã merge lên `main` (`9ba1243`). TV4 đã hoàn tất toàn bộ 37/37 TC thủ công (22/22 RET + 15/15 ISS). Việc chạy trọn bộ 133 ca Playwright RET/ISS vẫn chờ:
+  1. PR `#60` (`returnShipment` / `confirmReturnedShipment`, đóng `#54` và `#81`) chờ `@MinhNhat-hub` duyệt lại và merge.
+  2. PR `#82` (sửa `#65`: `ConfirmDialog` và quay về `/admin`), PR `#83` (sửa `#72`: nút hoàn hàng ẩn ở 3 trạng thái kết thúc) và PR xử lý `#68` (`issue.spec.ts:498, :506`) được merge lên `main`.
+  3. Theo `AGENTS.md`, chưa đánh `Pass` trước vào `system-test-cases.xlsx` cho 133 ca Playwright RET/ISS khi chưa chạy trọn bộ trên `main` sau các PR trên.
