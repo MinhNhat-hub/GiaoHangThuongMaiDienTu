@@ -94,6 +94,7 @@ async function expectResultRefused(
 ): Promise<void> {
   const admin = await world.admin();
   const row = await openIssue(admin, code, type);
+  const before = await issueRows(admin, code, type).count();
   await submitIssueResult(row, result);
   const refusal =
     sign === 'field-error'
@@ -101,7 +102,7 @@ async function expectResultRefused(
       : admin.getByTestId(TEST_IDS.COMMON.ERROR_BANNER);
   await expect(refusal).toBeVisible();
   await openIssuesList(admin);
-  await expect(issueRows(admin, code, type)).toHaveCount(1);
+  await expect(issueRows(admin, code, type)).toHaveCount(before);
   await expect(issueRows(admin, code, type).getByTestId(TEST_IDS.ADMIN.ISSUE_RESULT_TEXT)).toHaveCount(0);
 }
 
