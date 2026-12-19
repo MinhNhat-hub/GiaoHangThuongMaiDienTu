@@ -72,6 +72,7 @@ export const TEST_IDS = {
     REQUEST_RETURN_BUTTON: 'order-request-return-btn',
     TAB_DETAILS: 'order-tab-details',
     TAB_TRACKING: 'order-tab-tracking',
+    BACK_TO_LIST_LINK: 'order-detail-back-link',
   },
   SHIPMENT: {
     TRACKING_INPUT: 'shipment-tracking-input',

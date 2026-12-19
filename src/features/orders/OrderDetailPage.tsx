@@ -197,6 +197,7 @@ export const OrderDetailPage: React.FC = () => {
         </div>
 
         <Link
+          data-testid={TEST_IDS.ORDER.BACK_TO_LIST_LINK}
           to={
             user?.role === 'Admin'
               ? APP_PATHS.adminDashboard
