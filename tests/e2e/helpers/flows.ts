@@ -245,6 +245,7 @@ export async function openAdminDashboard(page: Page): Promise<void> {
  * Opens the admin list of orders waiting for assignment and waits until loading is finished.
  */
 export async function openAssignmentList(page: Page): Promise<void> {
+  await openAdminDashboard(page);
   await page.getByTestId(TEST_IDS.ADMIN.ASSIGNMENT_TAB).click();
   const table = page.getByTestId(TEST_IDS.ADMIN.DASHBOARD_TABLE);
   await expect(table).toBeVisible();
