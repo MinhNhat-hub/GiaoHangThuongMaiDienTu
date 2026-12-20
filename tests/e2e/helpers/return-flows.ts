@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { TEST_IDS } from '../../../src/constants/test-ids';
 import { RETURN_STATUS, TIMESTAMP_FORMAT } from './constants';
-import { openOrderByCode, waitForListLoaded } from './flows';
+import { openAdminDashboard, openOrderByCode, waitForListLoaded } from './flows';
 
 const RETURN_FIELDS = TEST_IDS.RETURN;
 const ADMIN_FIELDS = TEST_IDS.ADMIN;
@@ -130,6 +130,7 @@ export async function expectReturnSubmitTime(row: Locator): Promise<void> {
  * Opens the admin list of return requests that wait for a decision or for completion.
  */
 export async function openReturnReviewList(page: Page): Promise<void> {
+  await openAdminDashboard(page);
   await page.getByTestId(TEST_IDS.ADMIN.RETURNS_TAB).click();
   const list = page.getByTestId(ADMIN_FIELDS.RETURNS_LIST);
   await expect(list).toBeVisible();
