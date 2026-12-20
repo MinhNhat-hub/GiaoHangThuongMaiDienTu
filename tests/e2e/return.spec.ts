@@ -18,6 +18,7 @@ import {
   expectMyReturn,
   expectMyReturnCount,
   expectNoReturnRequest,
+  submitReturnThroughApi,
   expectReturnRequestRefused,
   expectReturnSubmitTime,
   expectReviewStatus,
@@ -95,6 +96,19 @@ async function expectRefusedFor(world: World, status: OrderStatusName, options: 
   const { customer, code } = await world.orderAt(status, options);
   await openReturnRequest(customer.page, code);
   await expectReturnRequestRefused(customer.page);
+  await expectNoReturnRequest(customer.page, code);
+}
+
+/**
+ * For an order in a final status: the customer sees no return request button and the API refuses a request sent directly.
+ */
+async function expectHiddenAndRefusedFor(world: World, status: OrderStatusName): Promise<void> {
+  const { customer, code } = await world.orderAt(status);
+  await openOrderByCode(customer.page, code);
+  await expect(customer.page.getByTestId(TEST_IDS.ORDER.REQUEST_RETURN_BUTTON)).toHaveCount(0);
+  const responseStatus = await submitReturnThroughApi(customer.page, customer, code);
+  expect(responseStatus).toBeGreaterThanOrEqual(400);
+  expect(responseStatus).toBeLessThan(500);
   await expectNoReturnRequest(customer.page, code);
 }
 
@@ -494,15 +508,15 @@ test.describe('Order not delivered', () => {
   });
 
   test('refuses a return request for an order returned to the seller', async ({ world }) => {
-    await expectRefusedFor(world, ORDER_STATUS.RETURNED_TO_SELLER);
+    await expectHiddenAndRefusedFor(world, ORDER_STATUS.RETURNED_TO_SELLER);
   });
 
   test('refuses a return request for a damaged order', async ({ world }) => {
-    await expectRefusedFor(world, ORDER_STATUS.DAMAGED);
+    await expectHiddenAndRefusedFor(world, ORDER_STATUS.DAMAGED);
   });
 
   test('refuses a return request for a lost order', async ({ world }) => {
-    await expectRefusedFor(world, ORDER_STATUS.LOST);
+    await expectHiddenAndRefusedFor(world, ORDER_STATUS.LOST);
   });
 
   test('lets the customer choose another delivered order after an order-status refusal', async ({ world }) => {
