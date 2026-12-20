@@ -268,7 +268,7 @@ export const ReturnRequestPage: React.FC = () => {
               htmlFor="return-notes-input"
               className="block text-xs font-semibold text-mint-primary"
             >
-              Ghi chú mô tả (tùy chọn)
+              Mô tả chi tiết (bắt buộc khi chọn &quot;Khác&quot;, tối đa 500 ký tự)
             </label>
             <textarea
               id="return-notes-input"
