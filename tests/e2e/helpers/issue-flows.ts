@@ -17,11 +17,16 @@ const ADMIN_FIELDS = TEST_IDS.ADMIN;
 
 /**
  * Opens the incident report form of the order from its shipment card.
+ * The report button toggles the form, so it is clicked only when the form of that card is not already open.
  */
 export async function openIncidentForm(page: Page, code: string): Promise<void> {
   await openAssignedList(page);
-  await shipmentCardByCode(page, code).getByTestId(TEST_IDS.SHIPPER.REPORT_ISSUE_BUTTON).click();
-  await expect(page.getByTestId(TEST_IDS.SHIPPER.ISSUE_TYPE_SELECT)).toBeVisible();
+  const card = shipmentCardByCode(page, code);
+  const typeSelect = card.getByTestId(TEST_IDS.SHIPPER.ISSUE_TYPE_SELECT);
+  if (!(await typeSelect.isVisible())) {
+    await card.getByTestId(TEST_IDS.SHIPPER.REPORT_ISSUE_BUTTON).click();
+  }
+  await expect(typeSelect).toBeVisible();
 }
 
 /**
