@@ -277,11 +277,6 @@ export const AdminDashboardPage: React.FC = () => {
 
   const handleRequestMoveToReturning = (issue: DeliveryIssue) => {
     setError(null);
-    const associatedOrder = findAssociatedOrder(issue);
-    if (associatedOrder && !canMoveToReturning(associatedOrder)) {
-      setError({ message: 'Chỉ có thể chuyển sang trạng thái Đang hoàn hàng khi đơn hàng đã đạt đủ 3 lần giao không thành công.' });
-      return;
-    }
     setReturningIssue(issue);
   };
 
@@ -788,7 +783,7 @@ export const AdminDashboardPage: React.FC = () => {
                         </button>
 
                         {issue.issueType === 'FAILED_DELIVERY' &&
-                          (!associatedOrder || canMoveToReturning(associatedOrder)) && (
+                          (!associatedOrder || associatedOrder.status === 'FAILED_DELIVERY') && (
                           <button
                             type="button"
                             data-testid={TEST_IDS.ADMIN.ISSUE_RETURN_BUTTON}
