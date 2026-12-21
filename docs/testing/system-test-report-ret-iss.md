@@ -3,8 +3,8 @@
 - **Môn học:** Kiểm chứng phần mềm (SE113)
 - **Đề tài:** Hệ thống Quản lý Dịch vụ Giao hàng Thương mại Điện tử
 - **Người thực hiện:** TV4 (`@prime-2k12`)
-- **Commit kiểm thử:** `efcf042` (30 TC API thủ công), `fa2ac89` (chạy thử Playwright 10/12/2026), `281f45f` (cập nhật hiện trạng 18/12/2026) và `6b00426` (7 TC biên 15 ngày 19/12/2026)
-- **Ngày cập nhật:** 19/12/2026
+- **Commit kiểm thử:** `efcf042` (30 TC API thủ công), `6b00426` (7 TC biên 15 ngày 19/12/2026) và `fa9652b` (chạy trọn bộ 133 TC Playwright RET + ISS 21/12/2026)
+- **Ngày cập nhật:** 21/12/2026
 
 ## 1. Phạm vi và cách tách biệt Unit Test với System Test
 
@@ -14,17 +14,17 @@ Theo [test-assignment.xlsx](./test-assignment.xlsx) và Test Plan §3.2–§3.3,
 
 **Lưu ý phân tách kết quả theo review PR #40:**
 - Tệp `tests/unit/server-ret-iss-system-execution.test.ts` (11 test gọi trực tiếp `AppStorage` trong bộ nhớ) được tính vào **Unit test phía server (A73–A79)**, **không** dùng để ghi cột `Result` trong workbook System Test.
-- Cột `Result` trong [system-test-cases.xlsx](./system-test-cases.xlsx) chỉ ghi nhận cho các TC đã chạy đúng Procedure trên máy chủ HTTP đang chạy (`http://127.0.0.1:3140/api/v1`). Các TC chưa chạy đúng Procedure được để trống (`Untested`).
+- Cột `Result` trong [system-test-cases.xlsx](./system-test-cases.xlsx) chỉ ghi nhận cho các TC đã chạy đúng Procedure trên máy chủ HTTP cục bộ đang chạy (gọi API trực tiếp hoặc qua Vite + Chrome Playwright). Các TC chưa chạy đúng Procedure được để trống (`Untested`).
 
 ## 2. Thống kê kết quả thực thi thực tế (đếm khớp `system-test-cases.xlsx`)
 
 | Module | Tổng TC | Pass | Fail | Untested | Trạng thái | Ghi chú phạm vi |
 |---|---:|---:|---:|---:|---|---|
-| **RET** | 100 | **22** | 0 | **78** | Đang làm | Đạt đủ 22/22 TC thủ công (15 TC gọi API trực tiếp + 7 TC biên 15 ngày `TC-RET-003..006`, `TC-RET-077..079`); còn 78 TC Playwright chờ PR `#60`, `#82`, `#83` lên `main`. |
-| **ISS** | 70 | **15** | 0 | **55** | Đang làm | Đạt đủ 15/15 TC thủ công gọi API trực tiếp; còn 55 TC Playwright chờ PR `#60`, `#82` và PR xử lý `#68` lên `main`. |
-| **Tổng cộng** | **170** | **37** | **0** | **133** | **Đang làm** | Đạt đủ 37/37 TC thủ công (RET + ISS); 133 TC Playwright sẽ chạy trọn bộ sau khi các PR sửa E2E và `#60` merge lên `main`. |
+| **RET** | 100 | **97** | **3** | **0** | Hoàn thành chạy (còn 3 ca 6.0.E1) | 22/22 TC thủ công Pass; 75/78 TC Playwright Pass (gồm `@isolated`); 3 ca `TC-RET-095..097` (`return.spec.ts:646, :662, :675`) Fail do SSE realtime ẩn nút ở tab Admin 2 trước khi test kịp bấm. |
+| **ISS** | 70 | **70** | **0** | **0** | Hoàn thành (100% Pass) | 15/15 TC thủ công gọi API trực tiếp Pass; 55/55 TC Playwright Pass (gồm `@isolated`). |
+| **Tổng cộng** | **170** | **167** | **3** | **0** | **100% đã chạy** | Đạt **98,2%** Pass (`167/170`); không còn TC nào ở trạng thái `Untested`. |
 
-## 3. Chi tiết 30 TC thủ công gọi API trực tiếp đã chạy (02/12/2026)
+## 3. Chi tiết 37 TC thủ công đã chạy (02/12/2026 và 19/12/2026)
 
 Môi trường chạy: khởi động server thật từ nhánh `main` (`efcf042`) bằng `RUN_STANDALONE=true PORT=3140 npx vite-node src/server/index.ts`, đăng nhập bằng các tài khoản seed (`cust@example.com`, `cust2@example.com`, `shipper@store.vn`, `admin@store.vn`), gửi request HTTP kèm Bearer token và kiểm tra lại trạng thái không đổi qua các endpoint `GET /api/v1/orders/:id`, `GET /api/v1/returns`, `GET /api/v1/issues`.
 
@@ -60,11 +60,16 @@ Môi trường chạy: khởi động HTTP server thật (`:3000`) + Vite (`:517
 - `TC-RET-078` (quá hạn D1 rồi chuyển sang đơn hợp lệ D2): UI qua kiểm tra trên D2 và hiển thị danh sách lý do hoàn hàng, không có banner lỗi.
 - `TC-RET-079` (quá hạn D1 rồi bấm Hủy bỏ): thao tác kết thúc, kiểm tra `/returns` xác nhận 0 yêu cầu được lưu.
 
-## 4. Kết quả chạy thử Playwright trên `main` (`fa2ac89`, 10/12/2026) và phần còn lại
+## 4. Kết quả chạy trọn bộ 133 TC Playwright trên `main` (`fa9652b`, 21/12/2026)
 
-- **`tests/e2e/return.spec.ts` (77 ca không gắn `@isolated`)**: 10 ca đầu (`[1..10/77]`) qua liên tiếp; tới ca `[11/77]` (`return.spec.ts:200`, tạo 2 đơn liên tiếp) bị chặn do `main` chưa có PR `#62` (nút `order-create-btn` trên màn báo tạo đơn thành công) và chưa có PR `#58`/`#59` (`?all=true`, khiến danh sách đơn bị cắt ở 20 đơn sau 10 ca đầu).
-- **`tests/e2e/issue.spec.ts` (55 ca)**: chạy thử 30 ca đầu ghi nhận **18 Pass / 12 Fail**, nguyên nhân tập trung ở 3 nhóm trên `main`: (1) `POST /shipments/:id/return` và `confirm-returned` trả 404 khi nhận `shipmentId` (đã sửa ở PR `#60`), (2) thiếu SSE/danh sách đầy đủ (đã sửa ở PR `#57`, `#58`, `#59`), và (3) API danh sách Shipper đang lọc bỏ đơn `DAMAGED`/`LOST`/`DELIVERED` (chờ TV1 chốt SRS `Track.Update.List`).
-- **Nguyên tắc ghi workbook & cập nhật 19/12/2026:** Các PR `#57`, `#58`, `#59`, `#61`, `#62`, `#63`, `#70`, `#71`, `#73`, `#75`, `#76`, `#77`, `#78`, `#79` (đóng `#66`), `#80` đã merge lên `main` (`9ba1243`). TV4 đã hoàn tất toàn bộ 37/37 TC thủ công (22/22 RET + 15/15 ISS). Việc chạy trọn bộ 133 ca Playwright RET/ISS vẫn chờ:
-  1. PR `#60` (`returnShipment` / `confirmReturnedShipment`, đóng `#54` và `#81`) chờ `@MinhNhat-hub` duyệt lại và merge.
-  2. PR `#82` (sửa `#65`: `ConfirmDialog` và quay về `/admin`), PR `#83` (sửa `#72`: nút hoàn hàng ẩn ở 3 trạng thái kết thúc) và PR xử lý `#68` (`issue.spec.ts:498, :506`) được merge lên `main`.
-  3. Theo `AGENTS.md`, chưa đánh `Pass` trước vào `system-test-cases.xlsx` cho 133 ca Playwright RET/ISS khi chưa chạy trọn bộ trên `main` sau các PR trên.
+Môi trường chạy: `E2E_API_COMMAND="npm run server"`, `E2E_API_URL="http://localhost:3000/api/v1/auth/me"`, Vite (`:5173`), Chrome Playwright, dùng tài khoản seed gốc trong `src/server/seedData.ts` (với `E2E_ADMIN_2_EMAIL=admin@store.vn` mở phiên trình duyệt độc lập thứ hai vì seed gốc có 1 tài khoản Admin).
+
+- **Đợt 1 (131 ca thường — `return.spec.ts` 77 ca + `issue.spec.ts` 54 ca, 29,2 phút):**
+  - `tests/e2e/issue.spec.ts`: **54/54 PASS (100%)**.
+  - `tests/e2e/return.spec.ts`: **74/77 PASS**, **3 FAIL**.
+- **Đợt 2 (2 ca `@isolated` trên server khởi động mới sạch dữ liệu, 14,2 giây):**
+  - `tests/e2e/issue.spec.ts:296` (`@isolated`) → **PASS**.
+  - `tests/e2e/return.spec.ts:353` (`@isolated`) → **PASS**.
+- **Phân tích nguyên nhân 3 ca Fail duy nhất (`TC-RET-095`, `TC-RET-096`, `TC-RET-097` — `return.spec.ts:646, :662, :675`, ngoại lệ `6.0.E1`):**
+  - Khi Admin 1 bấm Chấp nhận hoặc Từ chối yêu cầu hoàn hàng đang `Chờ duyệt`, server lập tức đẩy sự kiện SSE realtime sang tab Admin 2 (đúng `RT-2`), làm nút `admin-approve-return-btn` / `admin-reject-return-btn` trên hàng tương ứng của Admin 2 biến mất ngay trước khi kịch bản test kịp bấm vào nút cũ → timeout 240s ở `helpers/return-flows.ts:186, :202`.
+  - Theo `AGENTS.md`, TV4 không tự sửa kịch bản test `return.spec.ts` của TV1 và ghi trung thực trạng thái `Fail` kèm nguyên nhân cho 3 ca này trong `system-test-cases.xlsx` để TV1/TV2 thống nhất cách kiểm `6.0.E1` (ví dụ gọi API trực tiếp hoặc tạm ngắt SSE trước thao tác Admin 2).
