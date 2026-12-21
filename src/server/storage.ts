@@ -595,7 +595,10 @@ export class AppStorage {
     const order = this.findOrderById(issue.orderId);
     if (issue.issueType === 'FAILED_DELIVERY') {
       const attempts = order?.shipment?.failedAttempts || 0;
-      if (attempts >= APP_CONFIG.DELIVERY_RULES.MAX_FAILED_DELIVERY_ATTEMPTS && order?.status !== 'RETURNING') {
+      if (
+        attempts >= APP_CONFIG.DELIVERY_RULES.MAX_FAILED_DELIVERY_ATTEMPTS &&
+        order?.status === 'FAILED_DELIVERY'
+      ) {
         throw new Error('Đơn hàng đã giao thất bại 3 lần phải được chuyển hoàn trước khi giải quyết sự cố');
       }
     }
