@@ -4,6 +4,7 @@ import { INCIDENT_TYPE, TIMESTAMP_FORMAT } from './constants';
 import {
   confirmDialog,
   dismissDialog,
+  openAdminDashboard,
   openAdminOrder,
   openAssignedList,
   expectShipmentStatus,
@@ -16,11 +17,16 @@ const ADMIN_FIELDS = TEST_IDS.ADMIN;
 
 /**
  * Opens the incident report form of the order from its shipment card.
+ * The report button toggles the form, so it is clicked only when the form of that card is not already open.
  */
 export async function openIncidentForm(page: Page, code: string): Promise<void> {
   await openAssignedList(page);
-  await shipmentCardByCode(page, code).getByTestId(TEST_IDS.SHIPPER.REPORT_ISSUE_BUTTON).click();
-  await expect(page.getByTestId(TEST_IDS.SHIPPER.ISSUE_TYPE_SELECT)).toBeVisible();
+  const card = shipmentCardByCode(page, code);
+  const typeSelect = card.getByTestId(TEST_IDS.SHIPPER.ISSUE_TYPE_SELECT);
+  if (!(await typeSelect.isVisible())) {
+    await card.getByTestId(TEST_IDS.SHIPPER.REPORT_ISSUE_BUTTON).click();
+  }
+  await expect(typeSelect).toBeVisible();
 }
 
 /**
@@ -93,6 +99,7 @@ export async function expectIncidentReportBlocked(
  * Opens the admin list of incidents that have no resolution result yet.
  */
 export async function openIssuesList(page: Page): Promise<void> {
+  await openAdminDashboard(page);
   await page.getByTestId(TEST_IDS.ADMIN.ISSUES_TAB).click();
   const list = page.getByTestId(ADMIN_FIELDS.ISSUES_LIST);
   await expect(list).toBeVisible();
@@ -152,18 +159,20 @@ export async function saveIssueResult(row: Locator, result: string): Promise<voi
 }
 
 /**
- * Moves the order of the selected failed-delivery incident to the returning status.
+ * Moves the order of the selected failed-delivery incident to the returning status and confirms the move.
  */
 export async function moveIssueOrderToReturning(row: Locator): Promise<void> {
   await row.getByTestId(ADMIN_FIELDS.ISSUE_RETURN_BUTTON).click();
+  await confirmDialog(row.page());
 }
 
 /**
- * Confirms from the admin order details that a delivering order is lost.
+ * Confirms from the admin order details that a delivering order is lost, including the confirmation dialog.
  */
 export async function adminConfirmLost(page: Page, code: string): Promise<void> {
   await openAdminOrder(page, code);
   await page.getByTestId(ADMIN_FIELDS.CONFIRM_LOST_BUTTON).click();
+  await confirmDialog(page);
 }
 
 /**
@@ -179,11 +188,12 @@ export async function expectConfirmLostUnavailable(page: Page): Promise<void> {
 }
 
 /**
- * Confirms from the admin order details that the returned goods were received back.
+ * Confirms from the admin order details that the returned goods were received back, including the confirmation dialog.
  */
 export async function adminConfirmReturnedGoods(page: Page, code: string): Promise<void> {
   await openAdminOrder(page, code);
   await page.getByTestId(ADMIN_FIELDS.CONFIRM_RETURNED_BUTTON).click();
+  await confirmDialog(page);
 }
 
 /**
@@ -196,12 +206,18 @@ export async function adminMoveToReturning(page: Page, code: string): Promise<vo
 
 /**
  * Gives every unresolved incident a result, one attempt per row, so that the unresolved list can be checked empty.
+ * A row that offers the move to returning has its order moved first, because its result is refused until then.
  */
 export async function resolveAllIssues(page: Page, result: string): Promise<void> {
   await openIssuesList(page);
   const rows = page.getByTestId(ADMIN_FIELDS.ISSUES_LIST).getByTestId(ADMIN_FIELDS.ISSUE_ITEM);
   let position = 0;
   while ((await rows.count()) > position) {
+    const returnButton = rows.nth(position).getByTestId(ADMIN_FIELDS.ISSUE_RETURN_BUTTON);
+    if ((await returnButton.count()) > 0 && (await returnButton.isEnabled())) {
+      await moveIssueOrderToReturning(rows.nth(position));
+      await openIssuesList(page);
+    }
     const before = await rows.count();
     await submitIssueResult(rows.nth(position), result);
     await openIssuesList(page);
