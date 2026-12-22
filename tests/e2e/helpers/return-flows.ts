@@ -180,6 +180,14 @@ export async function openReview(page: Page, code: string): Promise<Locator> {
 }
 
 /**
+ * Holds every new real-time stream of the page and reloads it, so the page keeps showing what it loaded until it reloads again.
+ */
+export async function holdRealtimeUpdates(page: Page): Promise<void> {
+  await page.route(`**${APP_CONFIG.EVENTS_URL}`, () => undefined);
+  await page.reload();
+}
+
+/**
  * Presses approve on the request without waiting for the outcome.
  */
 export async function pressApprove(row: Locator): Promise<void> {
