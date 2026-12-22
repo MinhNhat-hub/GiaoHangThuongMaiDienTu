@@ -79,16 +79,16 @@ Tóm tắt dự án, các vai trò người dùng và 4 tính năng của phiên
 - **Môi trường.** Server có từ 27/11/2026, cấu hình ở §4.2. Server giữ dữ liệu trong bộ nhớ, không có database server, nên dữ liệu mất khi server khởi động lại và được nạp lại từ dữ liệu seed. Nhóm chốt cách lưu này cho phiên bản 1.0 (28/11/2026). Trình duyệt là Chrome cho máy tính (OE-2). Mọi test thiết kế từ SRS; mã sẽ sửa theo SRS.
 - **Nhân lực.** Cả 4 thành viên tham gia kiểm thử, chia theo module (§4.1).
 - **Lịch.** Test design chạy từ 13/11/2026 đến 27/11/2026. Chưa có hạn cuối kỳ cho giai đoạn 2, nên ngày kết thúc của Test execution và Test evaluation ở §5 ghi "Chưa xác định". Khi có hạn, Test Plan cập nhật tiếp.
-- **Công cụ.** Danh sách công cụ ở §3.3. Unit test dùng Vitest. System test tự động dùng Playwright (`tests/e2e/`). Trên `main` chưa có workflow GitHub Actions (18/12/2026).
+- **Công cụ.** Danh sách công cụ ở §3.3. Unit test dùng Vitest. System test tự động dùng Playwright (`tests/e2e/`). Workflow GitHub Actions `.github/workflows/ci.yml` chạy build và unit test ở mỗi push và PR vào `main`; bộ Playwright chưa chạy trên GitHub Actions (task A84).
 
 ### 1.6 Rủi ro
 
 | Rủi ro | Ảnh hưởng | Cách giảm |
 |---|---|---|
-| Kịch bản Playwright chưa chạy trọn bộ trên hệ thống đã ghép | Lỗi ở chỗ nối giữa giao diện và server chỉ lộ khi chạy | Chạy trọn bộ bằng `npm run test:e2e` khi các lỗi đang chặn được sửa; trong lúc chờ, người test module chạy thử trên API của server |
+| Bộ Playwright còn ca hỏng khi chạy trên hệ thống đã ghép | Lỗi ở chỗ nối giữa giao diện và server chỉ lộ khi chạy | Chạy lại bằng `npm run test:e2e` sau mỗi lần sửa lỗi; ca hỏng ghi `Fail` kèm nguyên nhân vào workbook để người phụ trách module theo dõi |
 | SRS có thể đổi ID sau 06/11/2026 (task A43, A71 sửa SRS theo code thực tế) | Dòng ở §2 bị lệch ID so với SRS | Trước mỗi lần xuất, kiểm lại rằng mọi ID của SRS đều có một dòng ở §2 hoặc lý do ở §2.3; khi SRS đổi thì cập nhật §2 và nâng phiên bản Test Plan |
 | Server giữ dữ liệu trong bộ nhớ, không có database server | Các ca đọc lại dữ liệu đã lưu (Track.Update.History, DI-1, DI-2, SEC-10) chỉ đọc được qua API hoặc qua đối tượng lưu trữ trong test server; dữ liệu mất khi server khởi động lại | Nhóm chốt giữ cách lưu này (28/11/2026). Mỗi lượt test bắt đầu từ dữ liệu seed; các ca đọc lại dữ liệu chạy trong cùng một lần chạy server với thao tác tạo ra dữ liệu đó (§3.1.4) |
-| Bốn người cùng viết test case và chạy test, chia theo module | Cách ghi test case, ID và dữ liệu có thể lệch giữa các module | Dùng chung mẫu Lab1, ID `TC-<MODULE>-<NNN>` và bảng biên chung; TV2 là trưởng test rà soát; ưu tiên test tự động bằng Playwright và chạy lại qua GitHub Actions |
+| Bốn người cùng viết test case và chạy test, chia theo module | Cách ghi test case, ID và dữ liệu có thể lệch giữa các module | Dùng chung mẫu Lab1, ID `TC-<MODULE>-<NNN>` và bảng biên chung; TV2 là trưởng test rà soát; ưu tiên test tự động bằng Playwright và đưa việc chạy lại lên GitHub Actions (task A84) |
 | Chưa có hạn cuối kỳ | Không đặt được ngày kết thúc cho test execution, evaluation | Ghi "Chưa xác định" ở §5; cập nhật Test Plan khi có hạn |
 
 ## 2 Yêu cầu cần kiểm thử
@@ -378,7 +378,7 @@ Giá trị biên của BR-06 (giới hạn 3 lần): đơn giao không thành c�
 
 **Mục tiêu:** Bảo đảm thay đổi mới (sửa lỗi, tích hợp thêm) không làm hỏng chỗ đã chạy đúng.
 
-**Kỹ thuật:** Toàn bộ bộ test Playwright chạy lại trên GitHub Actions ở mỗi PR vào `main` và một lần trước buổi demo (task A84). TV2 (trưởng test) so kết quả với lần chạy trước và với cột Result của test case; ca nào trước đó `Pass` nay `Fail` thì mở Issue mới, gắn nhãn `bug`, ghi số vào cột Note (`Bug #n`).
+**Kỹ thuật:** Toàn bộ bộ test Playwright sẽ chạy lại trên GitHub Actions ở mỗi PR vào `main` và một lần trước buổi demo (task A84; workflow hiện mới chạy build và unit test). TV2 (trưởng test) so kết quả với lần chạy trước và với cột Result của test case; ca nào trước đó `Pass` nay `Fail` thì mở Issue mới, gắn nhãn `bug`, ghi số vào cột Note (`Bug #n`).
 
 **Tiêu chí hoàn thành:** Không có ca nào trước đó `Pass` chuyển sang `Fail` ở lần chạy cuối trước demo.
 
@@ -407,7 +407,7 @@ Xếp theo các nhóm công cụ của slide.
 | Unit test | Vitest 2.1.9, môi trường jsdom, Testing Library cho component (`vitest.config.ts`, chạy bằng `npm test`) |
 | Function test | Playwright (`playwright.config.ts`, `tests/e2e/`) |
 | Real-time | Playwright, nhiều browser context (phiên Customer, phiên Shipper hoặc Admin đổi trạng thái, phiên Bảng điều khiển Admin, thêm phiên Customer khác); server đẩy cập nhật qua SSE ở `/api/v1/events` |
-| Chạy lại bộ test | GitHub Actions (chưa có workflow trên `main`, 18/12/2026) |
+| Chạy lại bộ test | GitHub Actions (workflow hiện chạy build và unit test; Playwright thêm ở task A84) |
 | Load / Performance test | Không dùng (lý do ở §1.4) |
 | Sinh dữ liệu test | Dữ liệu seed của server (`src/server/seedData.ts`) |
 | Giả lỗi | Header `X-Simulate-Failure` của server (`src/server/failureInjection.ts`) |
@@ -465,7 +465,7 @@ Danh sách việc test của từng người (test gì, ai test, đã xong chưa
 | Server | Node.js, module `http`, TypeScript, mã ở `src/server/`. Chạy bằng `npm run server` (vite-node), cổng 3000. API REST ở `/api/v1`, cập nhật real-time qua SSE ở `/api/v1/events`. Mật khẩu băm bằng scrypt (SEC-10) |
 | Client | React 18, Vite 5, TypeScript 5, Tailwind CSS 3 (theo `package.json`). Trình duyệt: Chrome cho máy tính, bản ổn định mới nhất (OE-2) |
 | Database server | Không có. Server giữ dữ liệu trong bộ nhớ và nạp lại từ dữ liệu seed khi khởi động; nhóm chốt cách lưu này cho phiên bản 1.0 (§1.5, §1.6) |
-| Môi trường CI | GitHub Actions, chạy lại bộ test (§3.3); chưa có workflow trên `main` (18/12/2026) |
+| Môi trường CI | GitHub Actions: workflow `ci.yml` chạy build và unit test; chạy lại bộ Playwright (§3.3) thêm ở task A84 |
 
 ## 5 Mốc kiểm thử và ước lượng
 
