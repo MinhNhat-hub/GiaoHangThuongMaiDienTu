@@ -4,7 +4,7 @@
 !byline Phiên bản 1.0.2
 !byline Soạn bởi TV1
 !byline Nhóm 10 – SE113 Kiểm chứng phần mềm
-!byline 16/11/2026
+!byline 22/12/2026
 !pagebreak
 !toc
 !heading Lịch sử sửa đổi
@@ -17,6 +17,6 @@
 | TV1 | 10/11/2026 | Chốt C-1 đến C-14: điền các chỗ TBD; thêm CO-2, ngoại lệ 5.0.E4 của UC-05; thêm phần tử dữ liệu email, mật khẩu, số điện thoại, mô tả lý do; thêm mục 2.6 Tài liệu người dùng, mục 3.5 Tài khoản, SEC-10, SEC-11; chốt độ dài và định dạng ngày giờ ở §4.2; thêm thuật ngữ Tài khoản, giả định AS-5; thêm tài liệu tham khảo S6–S13 | 1.0 nháp 4 |
 | TV1 | 13/11/2026 | Thêm DI-2 (từ chối chuỗi vượt độ dài ở 4.2); xuất lại Hình 1, Hình 2 và SRS.docx; bản chính thức | 1.0 |
 | TV1 | 16/11/2026 | Liệt kê ở Phụ lục C các vấn đề C-16 đến C-37 tìm ra khi viết Test Specification và khi review; chưa sửa yêu cầu nào; xuất lại SRS.docx | 1.0.1 |
-| TV1 | 21/12/2026 | Ghi rõ ở 5.0.E1 của UC-05: giao diện không hiển thị lựa chọn gửi yêu cầu hoàn hàng với đơn "Đã hoàn về người bán", "Hư hỏng", "Thất lạc", hệ thống vẫn từ chối nếu yêu cầu được gửi | 1.0.2 |
+| TV1 | 22/12/2026 | Ghi rõ ở 5.0.E1 của UC-05: giao diện không hiển thị lựa chọn gửi yêu cầu hoàn hàng với đơn "Đã hoàn về người bán", "Hư hỏng", "Thất lạc"; yêu cầu gửi thẳng tới hệ thống vẫn bị từ chối | 1.0.2 |
 
 !pagebreak
