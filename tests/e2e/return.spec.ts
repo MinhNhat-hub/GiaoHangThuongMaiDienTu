@@ -22,6 +22,7 @@ import {
   expectReturnRequestRefused,
   expectReturnSubmitTime,
   expectReviewStatus,
+  holdRealtimeUpdates,
   myReturnRows,
   openMyReturns,
   openReturnForm,
@@ -647,6 +648,7 @@ test.describe('Request no longer pending', () => {
     const { code } = await world.orderWithReturn(RETURN_REASON.DEFECTIVE);
     const first = await world.admin();
     const second = await world.secondAdmin();
+    await holdRealtimeUpdates(second);
     const firstRow = await openReview(first, code);
     const secondRow = await openReview(second, code);
     await pressApprove(firstRow);
@@ -663,6 +665,7 @@ test.describe('Request no longer pending', () => {
     const { code } = await world.orderWithReturn(RETURN_REASON.OTHER, 'A');
     const first = await world.admin();
     const second = await world.secondAdmin();
+    await holdRealtimeUpdates(second);
     const firstRow = await openReview(first, code);
     const secondRow = await openReview(second, code);
     await pressApprove(firstRow);
@@ -676,6 +679,7 @@ test.describe('Request no longer pending', () => {
     const { customer, code } = await world.orderWithReturn(RETURN_REASON.DEFECTIVE);
     const first = await world.admin();
     const second = await world.secondAdmin();
+    await holdRealtimeUpdates(second);
     const firstRow = await openReview(first, code);
     const secondRow = await openReview(second, code);
     await submitRejection(first, firstRow, 'A');
