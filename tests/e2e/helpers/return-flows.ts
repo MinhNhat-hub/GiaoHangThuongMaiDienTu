@@ -180,7 +180,7 @@ export async function openReview(page: Page, code: string): Promise<Locator> {
 }
 
 /**
- * Holds every new real-time stream of the page and reloads it, so the page keeps showing what it loaded until it reloads again.
+ * Holds every new real-time stream of the page and reloads it, so the page keeps showing what it loaded until it reloads or an admin tab is opened again.
  */
 export async function holdRealtimeUpdates(page: Page): Promise<void> {
   await page.route(`**${APP_CONFIG.EVENTS_URL}`, () => undefined);
