@@ -58,7 +58,12 @@ async function expectAdminOrderControls(admin: Page, code: string, allowed: Allo
   await expectNoElements(admin, [ABSENCE_IDS.STATUS_CHANGE_CONTROL, ...SHIPPER_ACTION_IDS]);
 }
 
+/**
+ * Reloads the shipper screen, then checks that the order card on the assigned list offers no shipper action.
+ * The shipper screen is not required to show status changes made by others without a reload, so it is reloaded first.
+ */
 async function expectNoShipperChoices(shipper: Page, code: string): Promise<void> {
+  await shipper.reload();
   await openAssignedList(shipper);
   const card = shipmentCardByCode(shipper, code);
   for (const testId of SHIPPER_ACTION_IDS) {
