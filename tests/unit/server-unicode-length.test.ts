@@ -1,5 +1,6 @@
 import http from 'node:http';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { hashPassword, verifyPassword } from '@/server/auth';
 import { closeServer, startServer } from '@/server/index';
 import {
   AppStorage,
@@ -121,6 +122,7 @@ describe('Server Unicode code-point length validation', () => {
       { email: 'pw-emoji-min@example.com', password: EMOJI.repeat(8) },
       { email: 'pw-emoji-max@example.com', password: EMOJI.repeat(64) },
       { email: 'pw-nfd-min@example.com', password: NFD_O_CIRCUMFLEX_DOT.repeat(8) },
+      { email: 'pw-nfd-max@example.com', password: NFD_O_CIRCUMFLEX_DOT.repeat(64) },
     ];
 
     for (const testCase of acceptedPasswords) {
@@ -133,12 +135,25 @@ describe('Server Unicode code-point length validation', () => {
       expect(status).toBe(201);
     }
 
+    const loginNfdMinWithNfc = await postJson('/auth/login', {
+      email: 'pw-nfd-min@example.com',
+      password: NFC_O_CIRCUMFLEX_DOT.repeat(8),
+    });
+    expect(loginNfdMinWithNfc.status).toBe(200);
+
+    const loginNfdMaxWithNfc = await postJson('/auth/login', {
+      email: 'pw-nfd-max@example.com',
+      password: NFC_O_CIRCUMFLEX_DOT.repeat(64),
+    });
+    expect(loginNfdMaxWithNfc.status).toBe(200);
+
     const rejectedPasswords = [
       { email: 'pw-spaces-short@example.com', password: '  abc  ' },
       { email: 'pw-spaces-only@example.com', password: '        ' },
       { email: 'pw-emoji-short@example.com', password: EMOJI.repeat(7) },
       { email: 'pw-emoji-long@example.com', password: EMOJI.repeat(65) },
       { email: 'pw-nfd-short@example.com', password: NFD_O_CIRCUMFLEX_DOT.repeat(7) },
+      { email: 'pw-nfd-long@example.com', password: NFD_O_CIRCUMFLEX_DOT.repeat(65) },
       { email: 'pw-spaces-overflow@example.com', password: `  ${'a'.repeat(63)}` },
     ];
 
@@ -152,6 +167,24 @@ describe('Server Unicode code-point length validation', () => {
       expect(status).toBe(400);
       expect(json.error.code).toBe('VALIDATION_FAILED');
     }
+  });
+
+  it('normalizes passwords to NFC when hashing and verifying across NFC and NFD forms', () => {
+    const nfcPassword = 'M\u1eadtkh\u1ea9u123';
+    const nfdPassword = 'Ma\u0302\u0323tkha\u0302\u0309u123';
+    expect(nfcPassword).not.toBe(nfdPassword);
+
+    const hashFromNfc = hashPassword(nfcPassword);
+    expect(verifyPassword(nfcPassword, hashFromNfc)).toBe(true);
+    expect(verifyPassword(nfdPassword, hashFromNfc)).toBe(true);
+    expect(verifyPassword('WrongPassword1', hashFromNfc)).toBe(false);
+
+    const hashFromNfd = hashPassword(nfdPassword);
+    expect(verifyPassword(nfdPassword, hashFromNfd)).toBe(true);
+    expect(verifyPassword(nfcPassword, hashFromNfd)).toBe(true);
+
+    expect(verifyPassword(null as unknown as string, hashFromNfc)).toBe(false);
+    expect(verifyPassword(12345 as unknown as string, hashFromNfc)).toBe(false);
   });
 
   it('validates order recipientName and deliveryAddress by trimmed NFC code points via HTTP', async () => {
