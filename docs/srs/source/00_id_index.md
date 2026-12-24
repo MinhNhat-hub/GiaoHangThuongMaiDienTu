@@ -311,7 +311,7 @@ Dòng cuối §6: các thuộc tính chất lượng khác (hiệu năng, khả 
 
 ## 9. Phụ lục C — vấn đề đã chốt và vấn đề mở
 
-Nhóm chốt C-1 đến C-14 ngày 10/11/2026 (mã PL-C ở mục 0). C-15 (ngày ghi ở cột Nguồn của BR) đã đóng ở bản 1.0 nháp 3 với "Quyết định nhóm ngày 31/10/2026". SRS 1.0.1 thêm C-16 đến C-37 vào Phụ lục C (bảng thứ hai bên dưới); SRS 1.0.3 chốt C-34 đến C-37 ngày 24/12/2026.
+Nhóm chốt C-1 đến C-14 ngày 10/11/2026 (mã PL-C ở mục 0). C-15 (ngày ghi ở cột Nguồn của BR) đã đóng ở bản 1.0 nháp 3 với "Quyết định nhóm ngày 31/10/2026". SRS 1.0.1 thêm C-16 đến C-37 vào Phụ lục C (bảng thứ hai bên dưới); SRS 1.0.3 chốt C-34 đến C-37 ngày 24/12/2026; SRS 1.0.4 ghi rõ cách chuẩn hóa mật khẩu ở C-36.
 
 | ID | Vấn đề | Kết quả | Nguồn tham khảo |
 |---|---|---|---|
