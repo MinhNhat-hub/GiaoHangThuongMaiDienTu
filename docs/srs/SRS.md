@@ -1,12 +1,12 @@
 # Đặc tả yêu cầu phần mềm cho Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử, phiên bản 1.0
 
-Phiên bản 1.0.2
+Phiên bản 1.0.3
 
 Soạn bởi TV1
 
 Nhóm 10 – SE113 Kiểm chứng phần mềm
 
-22/12/2026
+24/12/2026
 
 ## Lịch sử sửa đổi
 
@@ -19,6 +19,7 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 | TV1 | 13/11/2026 | Thêm DI-2 (từ chối chuỗi vượt độ dài ở 4.2); xuất lại Hình 1, Hình 2 và SRS.docx; bản chính thức | 1.0 |
 | TV1 | 16/11/2026 | Liệt kê ở Phụ lục C các vấn đề C-16 đến C-37 tìm ra khi viết Test Specification và khi review; chưa sửa yêu cầu nào; xuất lại SRS.docx | 1.0.1 |
 | TV1 | 22/12/2026 | Ghi rõ ở 5.0.E1 của UC-05: giao diện không hiển thị lựa chọn gửi yêu cầu hoàn hàng với đơn "Đã hoàn về người bán", "Hư hỏng", "Thất lạc"; yêu cầu gửi thẳng tới hệ thống vẫn bị từ chối | 1.0.2 |
+| TV1 | 24/12/2026 | Chốt hướng xử lý C-34 đến C-37 ở Phụ lục C; chưa sửa yêu cầu nào | 1.0.3 |
 
 ## 1 Giới thiệu
 
@@ -658,7 +659,7 @@ Các vấn đề dưới đây được tìm ra ngày 13/11/2026, khi viết Tes
 | C-31 | DI-1 áp cho kênh nào | DI-1 | Mọi kênh: giao diện không có chức năng sửa, xóa; server từ chối request sửa, xóa | Đã chốt 13/11/2026, ghi vào bản 1.1 |
 | C-32 | Nhiều trường cùng vượt độ dài thì sao | DI-2 | Chỉ ra tất cả, giống C-17 | Đã chốt 13/11/2026, ghi vào bản 1.1 |
 | C-33 | Request tạo đơn có kèm trạng thái đích | BR-01, Track.Update.Valid | Bỏ qua, đơn luôn bắt đầu ở "Chờ xác nhận" | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-34 | Số điện thoại vừa sai định dạng vừa dài hơn độ dài ở §4.2 (ví dụ 11 chữ số) thì báo lỗi định dạng hay lỗi vượt độ dài | Order.Create.Phone, Account.Register.Phone, DI-2, §4.2 | Phương án đã nêu: DI-2 không áp cho trường có quy tắc định dạng với độ dài cố định, hoặc báo lỗi nào trong hai lỗi cũng đạt | Chưa chốt |
-| C-35 | Order.Done.Success (hiển thị thông báo thành công) là một bước của giao dịch Order.Done nhưng chạy sau khi đơn đã lưu; lỗi ở bước này có phải hoàn tác đơn không | Order.Done.Success, Order.Done.Failure | Chưa có phương án | Chưa chốt |
-| C-36 | Độ dài ở §4.2 đếm theo đơn vị nào (ký tự, code point hay byte), và đếm trước hay sau khi bỏ khoảng trắng hai đầu | §4.2, DI-2, Account.Register.Password, SEC-10 | Phương án đã nêu: đếm số ký tự Unicode sau khi chuẩn hóa NFC; ghi rõ có bỏ khoảng trắng hai đầu trước khi đếm không | Chưa chốt |
-| C-37 | Request gửi yêu cầu hoàn hàng kèm trạng thái đích khác "Chờ duyệt" thì hệ thống từ chối hay bỏ qua trạng thái đó | BR-01, Return.Request.Store, Return.Review.Valid | Chưa có phương án; C-33 chỉ chốt cho đơn hàng | Chưa chốt |
+| C-34 | Số điện thoại vừa sai định dạng vừa dài hơn độ dài ở §4.2 (ví dụ 11 chữ số) thì báo lỗi định dạng hay lỗi vượt độ dài | Order.Create.Phone, Account.Register.Phone, DI-2, §4.2 | Báo lỗi định dạng; DI-2 không áp cho số điện thoại vì quy tắc định dạng đã cố định độ dài | Đã chốt 24/12/2026, ghi vào bản 1.1 |
+| C-35 | Order.Done.Success (hiển thị thông báo thành công) là một bước của giao dịch Order.Done nhưng chạy sau khi đơn đã lưu; lỗi ở bước này có phải hoàn tác đơn không | Order.Done.Success, Order.Done.Failure | Hoàn tác khi lỗi xảy ra trước lúc server trả kết quả; đơn đã lưu mà trình duyệt không hiển thị được thông báo thì giữ đơn | Đã chốt 24/12/2026, ghi vào bản 1.1 |
+| C-36 | Độ dài ở §4.2 đếm theo đơn vị nào (ký tự, code point hay byte), và đếm trước hay sau khi bỏ khoảng trắng hai đầu | §4.2, DI-2, Account.Register.Password, SEC-10 | Đếm số ký tự Unicode (code point) sau khi bỏ khoảng trắng hai đầu và chuẩn hóa NFC; riêng mật khẩu giữ nguyên khoảng trắng và tính cả khoảng trắng vào độ dài; giao diện và server đếm giống nhau | Đã chốt 24/12/2026, ghi vào bản 1.1 |
+| C-37 | Request gửi yêu cầu hoàn hàng kèm trạng thái đích khác "Chờ duyệt" thì hệ thống từ chối hay bỏ qua trạng thái đó | BR-01, Return.Request.Store, Return.Review.Valid | Bỏ qua trạng thái gửi kèm, giống C-33; yêu cầu luôn bắt đầu ở "Chờ duyệt" | Đã chốt 24/12/2026, ghi vào bản 1.1 |

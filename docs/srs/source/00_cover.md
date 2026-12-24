@@ -1,10 +1,10 @@
 !title Đặc tả yêu cầu phần mềm
 !title cho
 !title Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử, phiên bản 1.0
-!byline Phiên bản 1.0.2
+!byline Phiên bản 1.0.3
 !byline Soạn bởi TV1
 !byline Nhóm 10 – SE113 Kiểm chứng phần mềm
-!byline 22/12/2026
+!byline 24/12/2026
 !pagebreak
 !toc
 !heading Lịch sử sửa đổi
@@ -18,5 +18,6 @@
 | TV1 | 13/11/2026 | Thêm DI-2 (từ chối chuỗi vượt độ dài ở 4.2); xuất lại Hình 1, Hình 2 và SRS.docx; bản chính thức | 1.0 |
 | TV1 | 16/11/2026 | Liệt kê ở Phụ lục C các vấn đề C-16 đến C-37 tìm ra khi viết Test Specification và khi review; chưa sửa yêu cầu nào; xuất lại SRS.docx | 1.0.1 |
 | TV1 | 22/12/2026 | Ghi rõ ở 5.0.E1 của UC-05: giao diện không hiển thị lựa chọn gửi yêu cầu hoàn hàng với đơn "Đã hoàn về người bán", "Hư hỏng", "Thất lạc"; yêu cầu gửi thẳng tới hệ thống vẫn bị từ chối | 1.0.2 |
+| TV1 | 24/12/2026 | Chốt hướng xử lý C-34 đến C-37 ở Phụ lục C; chưa sửa yêu cầu nào | 1.0.3 |
 
 !pagebreak
