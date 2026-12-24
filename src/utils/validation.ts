@@ -46,9 +46,9 @@ export interface OrderRecipientErrors {
   deliveryAddress?: string;
 }
 
-// Computes normalized Unicode character length after NFC normalization.
+// Computes normalized Unicode code-point length after NFC normalization.
 export function getNormalizedLength(value: string): number {
-  return value.normalize('NFC').length;
+  return [...value.normalize('NFC')].length;
 }
 
 // Validates required email and password fields on login without exposing format hints.
