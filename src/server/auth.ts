@@ -1,9 +1,10 @@
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 
-// Hashes a plain password using scrypt with a random 16-byte salt
+// Hashes a plain password using scrypt with a random 16-byte salt after NFC normalization
 export function hashPassword(password: string): string {
+  const normalizedPassword = password.normalize('NFC');
   const salt = randomBytes(16).toString('hex');
-  const derivedKey = scryptSync(password, salt, 64);
+  const derivedKey = scryptSync(normalizedPassword, salt, 64);
   return `${salt}:${derivedKey.toString('hex')}`;
 }
 
@@ -14,7 +15,8 @@ export function verifyPassword(password: string, storedHash: string): boolean {
     if (!salt || !key) {
       return false;
     }
-    const derivedKey = scryptSync(password, salt, 64);
+    const normalizedPassword = password.normalize('NFC');
+    const derivedKey = scryptSync(normalizedPassword, salt, 64);
     const storedBuffer = Buffer.from(key, 'hex');
     if (derivedKey.length !== storedBuffer.length) {
       return false;

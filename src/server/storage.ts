@@ -33,6 +33,11 @@ import {
   getInitialSeedData,
 } from './seedData';
 
+// Counts Unicode code points after NFC normalization.
+export function getNormalizedCodePointLength(value: string): number {
+  return [...value.normalize('NFC')].length;
+}
+
 // Signals an authorization violation for ownership or role checks.
 export class ForbiddenError extends Error {}
 
@@ -169,13 +174,19 @@ export class AppStorage {
     const recipientPhone = payload.recipientPhone.trim();
     const deliveryAddress = payload.deliveryAddress.trim();
 
-    if (!recipientName || recipientName.length > APP_CONFIG.VALIDATION.RECIPIENT_NAME_MAX_LENGTH) {
+    if (
+      !recipientName ||
+      getNormalizedCodePointLength(recipientName) > APP_CONFIG.VALIDATION.RECIPIENT_NAME_MAX_LENGTH
+    ) {
       throw new Error('Tên người nhận không hợp lệ hoặc vượt quá độ dài');
     }
     if (!APP_CONFIG.VALIDATION.PHONE_REGEX.test(recipientPhone)) {
       throw new Error('Số điện thoại người nhận không hợp lệ');
     }
-    if (!deliveryAddress || deliveryAddress.length > APP_CONFIG.VALIDATION.ADDRESS_MAX_LENGTH) {
+    if (
+      !deliveryAddress ||
+      getNormalizedCodePointLength(deliveryAddress) > APP_CONFIG.VALIDATION.ADDRESS_MAX_LENGTH
+    ) {
       throw new Error('Địa chỉ giao hàng không hợp lệ hoặc vượt quá độ dài');
     }
     if (!payload.items || payload.items.length === 0) {
@@ -607,7 +618,7 @@ export class AppStorage {
     if (!notes) {
       throw new Error('Nội dung xử lý sự cố (resolutionNotes) không được để trống');
     }
-    if (notes.length > APP_CONFIG.VALIDATION.FREE_TEXT_MAX_LENGTH) {
+    if (getNormalizedCodePointLength(notes) > APP_CONFIG.VALIDATION.FREE_TEXT_MAX_LENGTH) {
       throw new Error('Nội dung xử lý sự cố vượt quá độ dài tối đa cho phép');
     }
 
@@ -652,7 +663,7 @@ export class AppStorage {
     if (payload.reason === 'OTHER' && !notes) {
       throw new Error('Lý do khác yêu cầu phải nhập phần mô tả chi tiết');
     }
-    if (notes && notes.length > APP_CONFIG.VALIDATION.FREE_TEXT_MAX_LENGTH) {
+    if (notes && getNormalizedCodePointLength(notes) > APP_CONFIG.VALIDATION.FREE_TEXT_MAX_LENGTH) {
       throw new Error(`Ghi chú không được vượt quá ${APP_CONFIG.VALIDATION.FREE_TEXT_MAX_LENGTH} ký tự`);
     }
 
@@ -744,7 +755,7 @@ export class AppStorage {
       if (!reason) {
         throw new Error('Lý do từ chối yêu cầu hoàn hàng không được để trống');
       }
-      if (reason.length > APP_CONFIG.VALIDATION.FREE_TEXT_MAX_LENGTH) {
+      if (getNormalizedCodePointLength(reason) > APP_CONFIG.VALIDATION.FREE_TEXT_MAX_LENGTH) {
         throw new Error(`Lý do từ chối không được vượt quá ${APP_CONFIG.VALIDATION.FREE_TEXT_MAX_LENGTH} ký tự`);
       }
       request.status = 'REJECTED';
