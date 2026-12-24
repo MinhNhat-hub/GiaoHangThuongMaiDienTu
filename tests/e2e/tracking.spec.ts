@@ -161,7 +161,7 @@ test.describe('Order assignment to a shipper', () => {
     const admin = await world.admin();
     await openAssignmentList(admin);
     const dialog = await chooseShipperForOrder(admin, code);
-    await admin.keyboard.press('Escape');
+    await dialog.getByTestId(TEST_IDS.ADMIN.CANCEL_ASSIGN_BUTTON).click();
     await expect(dialog).toBeHidden();
     await openAssignmentList(admin);
     await expect(assignmentRow(admin, code).getByTestId(TEST_IDS.COMMON.STATUS_BADGE)).toHaveText(ORDER_STATUS.PENDING);
