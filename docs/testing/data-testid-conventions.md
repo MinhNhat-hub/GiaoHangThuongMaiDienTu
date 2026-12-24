@@ -122,6 +122,7 @@ Tài liệu này chuẩn hóa toàn bộ các thuộc tính `data-testid` trên 
 | `admin-assign-shipper-dialog` | Hộp thoại chọn Shipper để phân công |
 | `admin-shipper-select` | Dropdown chọn Shipper |
 | `admin-confirm-assign-btn` | Nút xác nhận phân công vận đơn |
+| `admin-cancel-assign-btn` | Nút hủy phân công, đóng hộp thoại mà không lưu |
 | `admin-confirm-lost-btn` | Nút xác nhận kiện hàng thất lạc trên chi tiết đơn |
 | `admin-confirm-returned-btn` | Nút xác nhận đã nhận lại hàng hoàn trên chi tiết đơn |
 | `admin-issues-tab` | Tab xem danh sách sự cố chưa giải quyết |

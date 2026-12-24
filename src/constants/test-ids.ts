@@ -103,6 +103,7 @@ export const TEST_IDS = {
     ASSIGN_SHIPPER_DIALOG: 'admin-assign-shipper-dialog',
     SHIPPER_SELECT: 'admin-shipper-select',
     CONFIRM_ASSIGN_BUTTON: 'admin-confirm-assign-btn',
+    CANCEL_ASSIGN_BUTTON: 'admin-cancel-assign-btn',
     CONFIRM_LOST_BUTTON: 'admin-confirm-lost-btn',
     CONFIRM_RETURNED_BUTTON: 'admin-confirm-returned-btn',
     ISSUES_TAB: 'admin-issues-tab',

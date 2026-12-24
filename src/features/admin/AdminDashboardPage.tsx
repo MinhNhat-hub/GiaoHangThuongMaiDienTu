@@ -1014,6 +1014,7 @@ export const AdminDashboardPage: React.FC = () => {
             <div className="flex justify-end gap-3 pt-2">
               <button
                 type="button"
+                data-testid={TEST_IDS.ADMIN.CANCEL_ASSIGN_BUTTON}
                 disabled={assigningSubmitting}
                 onClick={() => {
                   setAssigningOrder(null);
