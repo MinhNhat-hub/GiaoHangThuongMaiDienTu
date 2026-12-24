@@ -311,7 +311,7 @@ Dòng cuối §6: các thuộc tính chất lượng khác (hiệu năng, khả 
 
 ## 9. Phụ lục C — vấn đề đã chốt và vấn đề mở
 
-Nhóm chốt C-1 đến C-14 ngày 10/11/2026 (mã PL-C ở mục 0). C-15 (ngày ghi ở cột Nguồn của BR) đã đóng ở bản 1.0 nháp 3 với "Quyết định nhóm ngày 31/10/2026". SRS 1.0.1 thêm C-16 đến C-37 vào Phụ lục C (bảng thứ hai bên dưới).
+Nhóm chốt C-1 đến C-14 ngày 10/11/2026 (mã PL-C ở mục 0). C-15 (ngày ghi ở cột Nguồn của BR) đã đóng ở bản 1.0 nháp 3 với "Quyết định nhóm ngày 31/10/2026". SRS 1.0.1 thêm C-16 đến C-37 vào Phụ lục C (bảng thứ hai bên dưới); SRS 1.0.3 chốt C-34 đến C-37 ngày 24/12/2026.
 
 | ID | Vấn đề | Kết quả | Nguồn tham khảo |
 |---|---|---|---|
@@ -352,10 +352,10 @@ C-16 đến C-37 được tìm ra ngày 13/11/2026, khi viết Test Specificatio
 | C-31 | DI-1 áp cho kênh nào | Đã chốt 13/11/2026, ghi vào bản 1.1 |
 | C-32 | Nhiều trường cùng vượt độ dài thì sao | Đã chốt 13/11/2026, ghi vào bản 1.1 |
 | C-33 | Request tạo đơn có kèm trạng thái đích | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-34 | Số điện thoại vừa sai định dạng vừa dài hơn độ dài ở §4.2 (ví dụ 11 chữ số) thì báo lỗi định dạng hay lỗi vượt độ dài | Chưa chốt |
-| C-35 | Order.Done.Success (hiển thị thông báo thành công) là một bước của giao dịch Order.Done nhưng chạy sau khi đơn đã lưu; lỗi ở bước này có phải hoàn tác đơn không | Chưa chốt |
-| C-36 | Độ dài ở §4.2 đếm theo đơn vị nào (ký tự, code point hay byte), và đếm trước hay sau khi bỏ khoảng trắng hai đầu | Chưa chốt |
-| C-37 | Request gửi yêu cầu hoàn hàng kèm trạng thái đích khác "Chờ duyệt" thì hệ thống từ chối hay bỏ qua trạng thái đó | Chưa chốt |
+| C-34 | Số điện thoại vừa sai định dạng vừa dài hơn độ dài ở §4.2 (ví dụ 11 chữ số) thì báo lỗi định dạng hay lỗi vượt độ dài | Đã chốt 24/12/2026, ghi vào bản 1.1 |
+| C-35 | Order.Done.Success (hiển thị thông báo thành công) là một bước của giao dịch Order.Done nhưng chạy sau khi đơn đã lưu; lỗi ở bước này có phải hoàn tác đơn không | Đã chốt 24/12/2026, ghi vào bản 1.1 |
+| C-36 | Độ dài ở §4.2 đếm theo đơn vị nào (ký tự, code point hay byte), và đếm trước hay sau khi bỏ khoảng trắng hai đầu | Đã chốt 24/12/2026, ghi vào bản 1.1 |
+| C-37 | Request gửi yêu cầu hoàn hàng kèm trạng thái đích khác "Chờ duyệt" thì hệ thống từ chối hay bỏ qua trạng thái đó | Đã chốt 24/12/2026, ghi vào bản 1.1 |
 
 ## 10. Thuật ngữ (Phụ lục B) — cột: Thuật ngữ / Tiếng Anh / Từ Shopee tương ứng / Định nghĩa
 
