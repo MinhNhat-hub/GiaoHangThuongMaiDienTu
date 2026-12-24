@@ -115,6 +115,8 @@ TC-ACC-049  So sánh thông báo của 3 lần đăng nhập thất bại
             hay sai mật khẩu, hay tài khoản có tồn tại hay không.
   Ghi chú: lần chạy 20/11/2026 ra Fail (Defect ID 1): dòng "Email hoặc mật khẩu không đúng."
            giống nhau, nhưng dòng "Mã truy vết" khác nhau mỗi lần.
+           Chạy lại 24/12/2026 trên ứng dụng ở nhánh main: Pass, Defect ID 1 đã đóng.
+           Gói này giữ bản build 20/11/2026 nên test bằng gói vẫn ra Fail.
 
 TC-ACC-050  Sau khi đăng nhập thất bại, mở thẳng màn hình cần đăng nhập
   Bước: Đăng nhập khong.ton.tai@example.com / Matkhau123 (thất bại).
