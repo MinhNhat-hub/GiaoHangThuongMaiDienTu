@@ -24,6 +24,14 @@ interface LineDraft {
 
 type CreationStep = 'product' | 'recipient' | 'confirm' | 'success';
 
+const UNCERTAIN_ORDER_RESULT_CODES = new Set([
+  'NETWORK_DISCONNECTED',
+  'INVALID_RESPONSE_FORMAT',
+]);
+
+const UNCERTAIN_ORDER_RESULT_MESSAGE =
+  'Chưa xác nhận được kết quả. Vui lòng kiểm tra danh sách đơn trước khi đặt lại.';
+
 // Guides a customer through the three-step order creation workflow.
 export const CreateOrderPage: React.FC = () => {
   const navigate = useNavigate();
@@ -37,9 +45,12 @@ export const CreateOrderPage: React.FC = () => {
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [lineErrors, setLineErrors] = useState<OrderLineErrors>({});
   const [recipientErrors, setRecipientErrors] = useState<OrderRecipientErrors>({});
-  const [apiError, setApiError] = useState<{ message: string; code?: string; traceId?: string } | null>(
-    null
-  );
+  const [apiError, setApiError] = useState<{
+    message: string;
+    code?: string;
+    traceId?: string;
+    showOrderListLink?: boolean;
+  } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [createdOrder, setCreatedOrder] = useState<Order | null>(null);
 
@@ -134,7 +145,16 @@ export const CreateOrderPage: React.FC = () => {
       setStep('success');
     } catch (err) {
       if (err instanceof ApiClientError) {
-        setApiError({ message: err.message, code: err.code, traceId: err.traceId });
+        if (UNCERTAIN_ORDER_RESULT_CODES.has(err.code)) {
+          setApiError({
+            message: UNCERTAIN_ORDER_RESULT_MESSAGE,
+            code: err.code,
+            traceId: err.traceId,
+            showOrderListLink: true,
+          });
+        } else {
+          setApiError({ message: err.message, code: err.code, traceId: err.traceId });
+        }
       } else {
         setApiError({ message: getMessage(MESSAGES.ORDER.CREATE_FAILED) });
       }
@@ -188,12 +208,24 @@ export const CreateOrderPage: React.FC = () => {
       </div>
 
       {apiError && (
-        <ErrorBanner
-          message={apiError.message}
-          code={apiError.code}
-          traceId={apiError.traceId}
-          onDismiss={() => setApiError(null)}
-        />
+        <div className="space-y-2">
+          <ErrorBanner
+            message={apiError.message}
+            code={apiError.code}
+            traceId={apiError.traceId}
+            onDismiss={() => setApiError(null)}
+          />
+          {apiError.showOrderListLink && (
+            <div className="rounded-md border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-900">
+              <Link
+                to={APP_PATHS.orderList}
+                className="font-semibold text-red-900 underline hover:text-red-700"
+              >
+                Kiểm tra danh sách đơn hàng
+              </Link>
+            </div>
+          )}
+        </div>
       )}
 
       {loadingProducts ? (
