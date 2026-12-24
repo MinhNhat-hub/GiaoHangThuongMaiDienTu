@@ -423,8 +423,21 @@ export async function handleApiRequest(
       const failureHeader = req.headers['x-simulate-failure'] as string | undefined;
       const failurePoint = resolveFailurePointFromHeader(failureHeader);
 
+      let order: Order;
       try {
-        const order = defaultStorage.createOrder(body, user, failurePoint);
+        order = defaultStorage.createOrder(body, user, failurePoint);
+      } catch (err) {
+        if (err instanceof StorageError) {
+          sendError(res, 'ORDER_STORAGE_FAILED', err.message, 500, traceId);
+          return;
+        }
+        sendError(res, 'ORDER_CREATION_FAILED', (err as Error).message, 400, traceId);
+        return;
+      }
+
+      sendSuccess(res, order, 201, traceId);
+
+      try {
         sseManager.broadcast('order.created', {
           orderId: order.id,
           orderCode: order.code,
@@ -432,13 +445,12 @@ export async function handleApiRequest(
           totalItems: order.items.reduce((acc, it) => acc + it.quantity, 0),
           createdAt: order.createdAt,
         }, { adminOnly: true });
-        sendSuccess(res, order, 201, traceId);
       } catch (err) {
-        if (err instanceof StorageError) {
-          sendError(res, 'ORDER_STORAGE_FAILED', err.message, 500, traceId);
-          return;
-        }
-        sendError(res, 'ORDER_CREATION_FAILED', (err as Error).message, 400, traceId);
+        console.error('[server/router] Failed to broadcast order.created event:', {
+          orderId: order.id,
+          traceId,
+          error: err,
+        });
       }
       return;
     }
