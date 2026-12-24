@@ -65,6 +65,7 @@ async function expectAdminOrderControls(admin: Page, code: string, allowed: Allo
 async function expectNoShipperChoices(shipper: Page, code: string): Promise<void> {
   await openAssignedList(shipper);
   const card = shipmentCardByCode(shipper, code);
+  await expect(card).toBeVisible();
   for (const testId of SHIPPER_ACTION_IDS) {
     await expect(card.getByTestId(testId)).toHaveCount(0);
   }

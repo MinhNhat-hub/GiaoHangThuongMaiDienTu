@@ -107,9 +107,7 @@ async function expectHiddenAndRefusedFor(world: World, status: OrderStatusName):
   const { customer, code } = await world.orderAt(status);
   await openOrderByCode(customer.page, code);
   await expect(customer.page.getByTestId(TEST_IDS.ORDER.REQUEST_RETURN_BUTTON)).toHaveCount(0);
-  const responseStatus = await submitReturnThroughApi(customer.page, customer, code);
-  expect(responseStatus).toBeGreaterThanOrEqual(400);
-  expect(responseStatus).toBeLessThan(500);
+  expect(await submitReturnThroughApi(customer.page, customer, code)).toBe(400);
   await expectNoReturnRequest(customer.page, code);
 }
 
