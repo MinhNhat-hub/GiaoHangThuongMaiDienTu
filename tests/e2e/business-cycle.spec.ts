@@ -59,11 +59,10 @@ async function expectAdminOrderControls(admin: Page, code: string, allowed: Allo
 }
 
 /**
- * Reloads the shipper screen, then checks that the order card on the assigned list offers no shipper action.
- * The shipper screen is not required to show status changes made by others without a reload, so it is reloaded first.
+ * Checks that the order card on the assigned list offers no shipper action.
+ * The shipper screen is not required to show status changes made by others without a reload, so reload it first when an admin made the last change.
  */
 async function expectNoShipperChoices(shipper: Page, code: string): Promise<void> {
-  await shipper.reload();
   await openAssignedList(shipper);
   const card = shipmentCardByCode(shipper, code);
   for (const testId of SHIPPER_ACTION_IDS) {
@@ -161,11 +160,15 @@ test.describe('Order status transition matrix', () => {
   test('offers only receipt confirmation for a returning order', async ({ world }) => {
     const { code } = await world.orderAt(ORDER_STATUS.RETURNING);
     await expectAdminOrderControls(await world.admin(), code, { confirmReturned: true });
-    await expectNoShipperChoices(await world.shipperA(), code);
+    const shipper = await world.shipperA();
+    await shipper.reload();
+    await expectNoShipperChoices(shipper, code);
   });
 
   test('offers no status change for an order returned to the seller', async ({ world }) => {
     const { customer, code } = await world.orderAt(ORDER_STATUS.RETURNED_TO_SELLER);
+    const shipper = await world.shipperA();
+    await shipper.reload();
     await expectNoStatusChangeForAnyRole(world, customer, code);
   });
 
@@ -265,7 +268,9 @@ test.describe('Order and return request lifecycles', () => {
     await runUntilDelivering(world, customer, code, steps);
     const admin = await world.admin();
     await advance(customer, code, steps, step(ORDER_STATUS.DELIVERING, ORDER_STATUS.LOST, 'Admin'), () => adminConfirmLost(admin, code));
-    await expectNoShipperChoices(await world.shipperA(), code);
+    const shipper = await world.shipperA();
+    await shipper.reload();
+    await expectNoShipperChoices(shipper, code);
     await expectAdminOrderControls(admin, code, {});
   });
 
