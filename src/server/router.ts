@@ -9,7 +9,12 @@ import {
   resolveFailurePointFromHeader,
   StorageError,
 } from './failureInjection';
-import { defaultStorage, ForbiddenError, ShipmentTransitionError } from './storage';
+import {
+  defaultStorage,
+  ForbiddenError,
+  getNormalizedCodePointLength,
+  ShipmentTransitionError,
+} from './storage';
 
 const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
 
@@ -275,13 +280,25 @@ export async function handleApiRequest(
       const phoneNumber = body.phoneNumber?.trim() || '';
       const validationErrors: Array<{ field: string; message: string }> = [];
 
-      if (!fullName || fullName.length > APP_CONFIG.VALIDATION.FULL_NAME_MAX_LENGTH) {
+      if (
+        !fullName ||
+        getNormalizedCodePointLength(fullName) > APP_CONFIG.VALIDATION.FULL_NAME_MAX_LENGTH
+      ) {
         validationErrors.push({ field: 'fullName', message: 'Họ tên không được rỗng và tối đa 100 ký tự' });
       }
-      if (!email || !APP_CONFIG.VALIDATION.HTML_EMAIL_REGEX.test(email) || email.length > APP_CONFIG.VALIDATION.EMAIL_MAX_LENGTH) {
+      if (
+        !email ||
+        !APP_CONFIG.VALIDATION.HTML_EMAIL_REGEX.test(email) ||
+        getNormalizedCodePointLength(email) > APP_CONFIG.VALIDATION.EMAIL_MAX_LENGTH
+      ) {
         validationErrors.push({ field: 'email', message: 'Địa chỉ email không đúng định dạng hoặc vượt quá độ dài' });
       }
-      if (password.length < APP_CONFIG.VALIDATION.PASSWORD_MIN_LENGTH || password.length > APP_CONFIG.VALIDATION.PASSWORD_MAX_LENGTH || !password.trim()) {
+      const passwordLength = getNormalizedCodePointLength(password);
+      if (
+        passwordLength < APP_CONFIG.VALIDATION.PASSWORD_MIN_LENGTH ||
+        passwordLength > APP_CONFIG.VALIDATION.PASSWORD_MAX_LENGTH ||
+        !password.trim()
+      ) {
         validationErrors.push({ field: 'password', message: 'Mật khẩu phải từ 8 đến 64 ký tự và không chỉ chứa khoảng trắng' });
       }
       if (!APP_CONFIG.VALIDATION.PHONE_REGEX.test(phoneNumber)) {
@@ -402,13 +419,19 @@ export async function handleApiRequest(
       const items = body.items;
 
       const orderErrors: Array<{ field: string; message: string }> = [];
-      if (!recipientName || recipientName.length > APP_CONFIG.VALIDATION.RECIPIENT_NAME_MAX_LENGTH) {
+      if (
+        !recipientName ||
+        getNormalizedCodePointLength(recipientName) > APP_CONFIG.VALIDATION.RECIPIENT_NAME_MAX_LENGTH
+      ) {
         orderErrors.push({ field: 'recipientName', message: 'Tên người nhận không hợp lệ hoặc quá dài' });
       }
       if (!APP_CONFIG.VALIDATION.PHONE_REGEX.test(recipientPhone)) {
         orderErrors.push({ field: 'recipientPhone', message: 'Số điện thoại người nhận không đúng định dạng' });
       }
-      if (!deliveryAddress || deliveryAddress.length > APP_CONFIG.VALIDATION.ADDRESS_MAX_LENGTH) {
+      if (
+        !deliveryAddress ||
+        getNormalizedCodePointLength(deliveryAddress) > APP_CONFIG.VALIDATION.ADDRESS_MAX_LENGTH
+      ) {
         orderErrors.push({ field: 'deliveryAddress', message: 'Địa chỉ giao hàng không hợp lệ hoặc quá dài' });
       }
       if (!Array.isArray(items) || items.length === 0) {
