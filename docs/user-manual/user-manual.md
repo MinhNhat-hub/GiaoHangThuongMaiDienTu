@@ -182,7 +182,7 @@ Hình 13. Danh sách mọi đơn hàng
 
 ### 4.3 Xử lý sự cố giao hàng
 
-Mục "Sự cố giao hàng" hiện các sự cố chưa có kết quả. Nhập kết quả xử lý rồi bấm "Lưu kết quả". Sự cố rời khỏi danh sách sau khi lưu, và mỗi sự cố chỉ ghi kết quả được một lần.
+Mục "Sự cố giao hàng" hiện các sự cố chưa có kết quả. Nhập kết quả xử lý rồi bấm "Lưu kết quả". Lưu xong, app hiện "Kết quả xử lý" ngay ở sự cố đó. Lần sau mở lại mục này, sự cố không còn trong danh sách. Mỗi sự cố chỉ ghi kết quả được một lần.
 
 ![Ghi kết quả hoặc chuyển hoàn hàng](images/admin-issue.png)
 
