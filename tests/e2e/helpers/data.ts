@@ -2,14 +2,17 @@ import { randomBytes } from 'node:crypto';
 
 const LOWERCASE = 'abcdefghijklmnopqrstuvwxyz';
 const MIXED = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+const ACCENTED = 'ạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữự';
 
-export type PasswordKind = 'mixed' | 'lowercase';
+const ALPHABETS = { mixed: MIXED, lowercase: LOWERCASE, accented: ACCENTED };
+
+export type PasswordKind = 'mixed' | 'lowercase' | 'accented';
 
 /**
  * Builds a random password of the exact length so that no secret is stored in the repository.
  */
 export function generatePassword(length: number, kind: PasswordKind = 'mixed'): string {
-  const alphabet = kind === 'lowercase' ? LOWERCASE : MIXED;
+  const alphabet = ALPHABETS[kind];
   const bytes = randomBytes(length);
   let result = '';
   for (let index = 0; index < length; index += 1) {

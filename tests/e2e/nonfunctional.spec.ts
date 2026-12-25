@@ -389,10 +389,12 @@ test.describe('Access control, sign-out and passwords', () => {
     await expectSignedOutAfterLogout(await world.admin(), TEST_IDS.ADMIN.DASHBOARD_TABLE);
   });
 
-  test('refuses login with the password cut by one character', async ({ world }) => {
+  test('refuses login when only the last character of a longest accented password differs', async ({ world }) => {
     const page = await world.newPage();
-    const customer = await registerCustomer(page, { password: generatePassword(MAX_PASSWORD_LENGTH) });
-    await expectLoginRejected(page, customer.email, customer.password.slice(0, MAX_PASSWORD_LENGTH - 1));
+    const customer = await registerCustomer(page, { password: generatePassword(MAX_PASSWORD_LENGTH, 'accented') });
+    const sharedPart = customer.password.slice(0, MAX_PASSWORD_LENGTH - 1);
+    const otherLastCharacter = customer.password.endsWith('ạ') ? 'ả' : 'ạ';
+    await expectLoginRejected(page, customer.email, sharedPart + otherLastCharacter);
   });
 });
 
