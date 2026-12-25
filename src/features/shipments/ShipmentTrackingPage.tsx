@@ -10,6 +10,7 @@ import { StatusBadge } from '@/components/common/StatusBadge';
 import { APP_PATHS, SCREEN_NAMES } from '@/constants/routes';
 import { TEST_IDS } from '@/constants/test-ids';
 import { realtimeClient } from '@/realtime/event-client';
+import { useAuthSession } from '@/routes/guards';
 import type { Order } from '@/types/api';
 import { formatDateTimeVi } from '@/utils/date';
 import { getOrderCode, rememberOrder } from '@/utils/order';
@@ -17,6 +18,7 @@ import { getOrderCode, rememberOrder } from '@/utils/order';
 // Displays real-time shipment progress and immutable status history for an order.
 export const ShipmentTrackingPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const { user } = useAuthSession();
   const [searchCode, setSearchCode] = useState('');
   const [activeTrackingCode, setActiveTrackingCode] = useState<string | null>(null);
   const [order, setOrder] = useState<Order | null>(null);
@@ -244,7 +246,10 @@ export const ShipmentTrackingPage: React.FC = () => {
 
           <div className="space-y-3">
             <h2 className="text-sm font-bold text-mint-primary">Lịch sử cập nhật vận chuyển</h2>
-            <OrderStatusTimeline entries={order.history} />
+            <OrderStatusTimeline
+              entries={order.history}
+              hideActor={user?.role === 'Customer'}
+            />
           </div>
         </section>
       )}

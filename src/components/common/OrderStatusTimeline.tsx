@@ -8,12 +8,14 @@ import { sortStatusHistoryAsc } from '@/utils/order';
 
 interface OrderStatusTimelineProps {
   entries?: StatusHistoryEntry[];
+  hideActor?: boolean;
   className?: string;
 }
 
 // Displays an immutable, chronologically sorted timeline of order status transitions.
 export const OrderStatusTimeline: React.FC<OrderStatusTimelineProps> = ({
   entries = [],
+  hideActor = false,
   className = '',
 }) => {
   const sortedEntries = sortStatusHistoryAsc(entries);
@@ -70,10 +72,12 @@ export const OrderStatusTimeline: React.FC<OrderStatusTimelineProps> = ({
                   </div>
                 </div>
 
-                <div className="mt-1 flex items-center gap-1.5 text-xs text-neutral-600">
-                  <User className="w-3.5 h-3.5 flex-shrink-0" />
-                  <span data-testid={TEST_IDS.ORDER.TIMELINE_ENTRY_ACTOR}>{actorText}</span>
-                </div>
+                {!hideActor && actorText ? (
+                  <div className="mt-1 flex items-center gap-1.5 text-xs text-neutral-600">
+                    <User className="w-3.5 h-3.5 flex-shrink-0" />
+                    <span data-testid={TEST_IDS.ORDER.TIMELINE_ENTRY_ACTOR}>{actorText}</span>
+                  </div>
+                ) : null}
 
                 {entry.notes && (
                   <p className="mt-1.5 text-xs text-neutral-700 bg-neutral-50 border-l-2 border-neutral-300 px-2.5 py-1">
