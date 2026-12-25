@@ -475,7 +475,7 @@ export interface HistoryEntryExpectation {
 }
 
 /**
- * Asserts the content of one history entry: actor, time format, old status and new status.
+ * Asserts the content of one history entry: time format, old status, new status and, when given, the actor.
  */
 export async function expectHistoryEntry(entry: Locator, expected: HistoryEntryExpectation): Promise<void> {
   const fields = TEST_IDS.ORDER;
@@ -485,6 +485,14 @@ export async function expectHistoryEntry(entry: Locator, expected: HistoryEntryE
   await expect(entry.getByTestId(fields.TIMELINE_ENTRY_TIME)).toHaveText(TIMESTAMP_FORMAT);
   await expect(entry.getByTestId(fields.TIMELINE_ENTRY_OLD_STATUS)).toHaveText(expected.oldStatus);
   await expect(entry.getByTestId(fields.TIMELINE_ENTRY_NEW_STATUS)).toHaveText(expected.newStatus);
+}
+
+/**
+ * Asserts that the open screen shows a status history without who made the changes.
+ */
+export async function expectNoHistoryActors(page: Page): Promise<void> {
+  await expect(historyEntries(page)).not.toHaveCount(0);
+  await expect(historyEntries(page).getByTestId(TEST_IDS.ORDER.TIMELINE_ENTRY_ACTOR)).toHaveCount(0);
 }
 
 /**

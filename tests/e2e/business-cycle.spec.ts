@@ -41,7 +41,7 @@ import {
 } from './helpers/constants';
 import { ABSENCE_IDS } from './helpers/absence-ids';
 import { expectNoElements, expectNoMoneyHandling } from './helpers/nfr-flows';
-import { type Actor, advance, expectLifecycle, type LifecycleStep } from './helpers/lifecycle';
+import { type Actor, advance, expectLifecycle, expectLifecycleActors, type LifecycleStep } from './helpers/lifecycle';
 import { type Customer, expect, test, World } from './helpers/world';
 
 test.describe.configure({ timeout: LONG_SCENARIO_TIMEOUT_MS });
@@ -115,7 +115,9 @@ test.describe('Order status transition matrix', () => {
     await expectNoElements(customer.page, [ABSENCE_IDS.ORDER_STATUS_SELECT]);
     await customer.page.goto(APP_PATHS.customerHome);
     const code = await createOrder(customer.page);
-    await expectLifecycle(customer, code, [step('', ORDER_STATUS.PENDING, 'Customer')]);
+    const steps = [step('', ORDER_STATUS.PENDING, 'Customer')];
+    await expectLifecycle(customer, code, steps);
+    await expectLifecycleActors(await world.admin(), customer, code, steps);
   });
 
   test('offers the admin only assignment for an order waiting for confirmation', async ({ world }) => {
@@ -202,6 +204,7 @@ test.describe('Order and return request lifecycles', () => {
     await runUntilDelivering(world, customer, code, steps);
     await advance(customer, code, steps, step(ORDER_STATUS.DELIVERING, ORDER_STATUS.DELIVERED, 'Shipper'), () => world.deliver(code));
     await expectNoMoneyHandling(await world.admin());
+    await expectLifecycleActors(await world.admin(), customer, code, steps);
   });
 
   test('follows the redelivery lifecycle that ends delivered', async ({ world }) => {
@@ -214,6 +217,7 @@ test.describe('Order and return request lifecycles', () => {
     await runRedelivery(world, customer, code, steps);
     await advance(customer, code, steps, step(ORDER_STATUS.DELIVERING, ORDER_STATUS.DELIVERED, 'Shipper'), () => world.deliver(code));
     await expectNoMoneyHandling(await world.admin());
+    await expectLifecycleActors(await world.admin(), customer, code, steps);
   });
 
   test('follows the lifecycle that ends returned to the seller', async ({ world }) => {
@@ -237,6 +241,7 @@ test.describe('Order and return request lifecycles', () => {
       adminConfirmReturnedGoods(admin, code),
     );
     await expectNoMoneyHandling(admin);
+    await expectLifecycleActors(admin, customer, code, steps);
   });
 
   test('follows the lifecycle that ends damaged by a shipper report', async ({ world }) => {
@@ -249,6 +254,7 @@ test.describe('Order and return request lifecycles', () => {
     await expectNoShipperChoices(await world.shipperA(), code);
     await expectIncidentReportUnavailable(await world.shipperA(), code);
     await expectAdminOrderControls(await world.admin(), code, {});
+    await expectLifecycleActors(await world.admin(), customer, code, steps);
   });
 
   test('follows the lifecycle that ends lost by a shipper report', async ({ world }) => {
@@ -261,6 +267,7 @@ test.describe('Order and return request lifecycles', () => {
     await expectNoShipperChoices(await world.shipperA(), code);
     await expectIncidentReportUnavailable(await world.shipperA(), code);
     await expectAdminOrderControls(await world.admin(), code, {});
+    await expectLifecycleActors(await world.admin(), customer, code, steps);
   });
 
   test('follows the lifecycle that ends lost by an admin confirmation', async ({ world }) => {
@@ -273,6 +280,7 @@ test.describe('Order and return request lifecycles', () => {
     await shipper.reload();
     await expectNoShipperChoices(shipper, code);
     await expectAdminOrderControls(admin, code, {});
+    await expectLifecycleActors(admin, customer, code, steps);
   });
 
   test('follows the return lifecycle for the defective reason', async ({ world }) => {
@@ -288,6 +296,7 @@ test.describe('Order and return request lifecycles', () => {
     await advance(customer, code, steps, null, () => completeReturn(admin, code));
     await expectMyReturn(customer.page, code, { status: RETURN_STATUS.COMPLETED });
     await expectNoMoneyHandling(admin);
+    await expectLifecycleActors(admin, customer, code, steps);
   });
 
   test('follows the return lifecycle for the not-received reason', async ({ world }) => {
@@ -303,6 +312,7 @@ test.describe('Order and return request lifecycles', () => {
     await advance(customer, code, steps, null, () => completeReturn(admin, code));
     await expectMyReturn(customer.page, code, { status: RETURN_STATUS.COMPLETED });
     await expectNoMoneyHandling(admin);
+    await expectLifecycleActors(admin, customer, code, steps);
   });
 
   test('follows the return lifecycle that ends with a rejected request', async ({ world }) => {
@@ -315,5 +325,6 @@ test.describe('Order and return request lifecycles', () => {
     await expectMyReturn(customer.page, code, { status: RETURN_STATUS.PENDING });
     await advance(customer, code, steps, null, () => rejectReturn(admin, code, SHORT_TEXT));
     await expectMyReturn(customer.page, code, { status: RETURN_STATUS.REJECTED, rejectReason: SHORT_TEXT });
+    await expectLifecycleActors(admin, customer, code, steps);
   });
 });
