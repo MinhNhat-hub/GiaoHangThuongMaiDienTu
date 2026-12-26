@@ -196,7 +196,7 @@ Customer đã đăng nhập chọn sản phẩm từ danh sách sản phẩm c�
 - **.Prompt:** Hệ thống phải yêu cầu Customer chọn xác nhận đơn, sửa đơn (xem luồng 1.1 của UC-01) hoặc hủy thao tác tạo đơn.
 
 **Order.Done: Khi Customer xác nhận đơn, hệ thống phải làm các bước sau như 1 giao dịch.**
-- **.Store:** Hệ thống phải gán mã đơn hàng duy nhất và lưu đơn với trạng thái "Chờ xác nhận" (xem Hình A.2).
+- **.Store:** Hệ thống phải gán mã đơn hàng duy nhất và lưu đơn với trạng thái "Chờ xác nhận" (T1, xem Hình A.2). Nếu request tạo đơn gửi kèm trạng thái đích, hệ thống phải bỏ qua trạng thái đó.
 - **.History:** Hệ thống phải ghi bản ghi đầu tiên vào lịch sử trạng thái của đơn (xem Track.Update.History).
 - **.Success:** Hệ thống phải hiển thị thông báo tạo đơn thành công kèm mã đơn hàng. Nếu đơn đã lưu mà trình duyệt không hiển thị được thông báo, hệ thống phải giữ đơn.
 - **.Failure:** Hệ thống phải hoàn tác (rollback) giao dịch nếu một bước bất kỳ của Order.Done lỗi trước khi server trả kết quả.
@@ -270,7 +270,7 @@ Admin tạo vận đơn và phân công đơn ở trạng thái "Chờ xác nh�
 - **.Next:** Hệ thống phải chỉ cho Shipper chọn trạng thái kế tiếp của đơn theo các bước chuyển T3, T4, T6 trên Hình A.2 (xem BR-01, BR-06).
 - **.Confirm:** Hệ thống phải yêu cầu Shipper xác nhận trước khi lưu trạng thái mới. Nếu Shipper không đồng ý ở bước xác nhận, hệ thống phải giữ nguyên trạng thái đơn và không lưu gì.
 - **.Status:** Hệ thống phải chuyển đơn sang trạng thái Shipper đã chọn (T3, T4, T6, xem Hình A.2) khi Shipper xác nhận.
-- **.Valid:** Hệ thống phải từ chối mọi thao tác chuyển trạng thái đơn hàng không có trên Hình A.2 và báo lý do (xem BR-01). Nếu request tạo đơn gửi kèm trạng thái đích, hệ thống phải bỏ qua trạng thái đó; đơn luôn bắt đầu ở "Chờ xác nhận" (T1, xem Hình A.2).
+- **.Valid:** Hệ thống phải từ chối mọi thao tác chuyển trạng thái đơn hàng không có trên Hình A.2 và báo lý do (xem BR-01).
 - **.History:** Hệ thống phải lưu người đổi, thời điểm, trạng thái cũ và trạng thái mới mỗi khi trạng thái đơn thay đổi, bất kể ai thay đổi.
 
 **Track.View: Customer theo dõi đơn hàng (UC-04)**
@@ -327,7 +327,7 @@ Mục này mô tả chức năng "Hoàn hàng" theo Phụ lục B, khác với "
 **Return.Request: Customer gửi yêu cầu hoàn hàng (UC-05; quyền: xem SEC-3)**
 - **.Eligible:** Hệ thống phải chỉ cho Customer gửi yêu cầu hoàn hàng với đơn đang ở trạng thái "Đã giao" (xem BR-02) và chưa có yêu cầu hoàn hàng nào.
 - **.Window:** Hệ thống phải chỉ cho Customer gửi yêu cầu hoàn hàng khi còn trong thời hạn yêu cầu hoàn hàng (xem BR-03).
-- **.Reason:** Hệ thống phải bắt buộc Customer chọn một lý do hoàn hàng từ danh sách ở BR-04, và nhập mô tả lý do khi chọn lý do "Khác", trước khi gửi yêu cầu. Với lý do khác "Khác", mô tả lý do không bắt buộc; nếu Customer có nhập, hệ thống phải lưu mô tả đó.
+- **.Reason:** Hệ thống phải bắt buộc Customer chọn một lý do hoàn hàng từ danh sách ở BR-04, và nhập mô tả lý do khi chọn lý do "Khác", trước khi gửi yêu cầu. Với lý do không phải "Khác", mô tả lý do không bắt buộc; nếu Customer có nhập, hệ thống phải lưu mô tả đó.
 - **.Store:** Hệ thống phải lưu yêu cầu hoàn hàng với trạng thái "Chờ duyệt" và thời điểm gửi (R1, xem Hình A.2). Nếu request gửi yêu cầu kèm trạng thái đích, hệ thống phải bỏ qua trạng thái đó.
 
 **Return.View: Customer xem yêu cầu hoàn hàng (UC-05, luồng 5.1)**
@@ -640,6 +640,6 @@ Sự cố chỉ báo được khi đơn ở trạng thái "Đang giao" (T5, T9, 
 
 ## Phụ lục C Danh sách vấn đề mở
 
-Nhóm đã chốt C-1 đến C-14 ngày 10/11/2026 (C-15 đã đóng ở bản 1.0 nháp 3), C-16 đến C-33 ngày 13/11/2026, C-34 đến C-37 ngày 24/12/2026, C-38 và C-39 ngày 26/12/2026; kết quả đã ghi vào các mục liên quan (xem Lịch sử sửa đổi).
+Nhóm đã chốt C-1 đến C-14 ngày 10/11/2026 (C-15 đã đóng ở bản 1.0 nháp 3), C-16 đến C-33 ngày 13/11/2026, C-34 đến C-37 ngày 24/12/2026. C-38 và C-39 do TV1 quyết định ngày 26/12/2026, nhóm xác nhận qua review PR. Kết quả đã ghi vào các mục liên quan (xem Lịch sử sửa đổi).
 
 Phiên bản này không còn vấn đề mở.
