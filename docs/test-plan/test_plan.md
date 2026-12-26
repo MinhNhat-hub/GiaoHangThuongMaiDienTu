@@ -194,7 +194,7 @@ Yêu cầu ở SRS mục 3.5; đăng ký và đăng nhập không thuộc 4 tín
 | `Account.Register.Email` | Kiểm định dạng email | Function Testing | Phân vùng tương đương + giá trị biên (đúng dạng WHATWG, 254 ký tự; 255 ký tự; thiếu @; chỉ khoảng trắng; email hợp lệ có khoảng trắng hai đầu) | Trung bình | Theo định nghĩa "valid e-mail address" của chuẩn HTML, sau khi bỏ khoảng trắng hai đầu |
 | `Account.Register.Unique` | Từ chối email đã có tài khoản | Function Testing, Security and Access Control Testing | Phân vùng tương đương (email mới; email đã có; `"  An@Gmail.com "` trùng `an@gmail.com`) | Trung bình | So khớp sau khi bỏ khoảng trắng hai đầu, không phân biệt chữ hoa, chữ thường |
 | `Account.Register.Password` | Kiểm độ dài mật khẩu | Function Testing | Giá trị biên (7, 8, 64, 65 ký tự; 8 ký tự tính cả khoảng trắng hai đầu) | Trung bình | Từ 8 đến 64 ký tự, tính cả khoảng trắng |
-| `Account.Register.Phone` | Kiểm số điện thoại | Function Testing | Phân vùng tương đương + giá trị biên (như Order.Create.Phone) | Trung bình | 10 chữ số, bắt đầu bằng 0 |
+| `Account.Register.Phone` | Kiểm số điện thoại | Function Testing | Phân vùng tương đương + giá trị biên (như Order.Create.Phone) | Trung bình | 10 chữ số, bắt đầu bằng 0, sau khi bỏ khoảng trắng hai đầu |
 | `Account.Register.Role` | Gán vai trò Customer cho tài khoản đăng ký | Function Testing | Phân vùng tương đương (tài khoản tạo qua đăng ký có vai trò Customer); gửi request kèm trường vai trò | Đơn giản | Bỏ qua trường vai trò gửi kèm |
 | `Account.Login.Credentials` | Đăng nhập bằng email và mật khẩu | Function Testing | Phân vùng tương đương + giá trị biên (email đúng; email khác chữ hoa, chữ thường hoặc thừa khoảng trắng hai đầu; mật khẩu 8 và 64 ký tự; mật khẩu khác chữ hoa, chữ thường) | Trung bình | Email so khớp như Account.Register.Unique; mật khẩu phân biệt chữ hoa, chữ thường |
 | `Account.Login.Fail` | Báo đăng nhập không thành công | Function Testing, Security and Access Control Testing | Phân vùng tương đương (sai email; sai mật khẩu; tài khoản không tồn tại; để trống email; để trống mật khẩu) | Trung bình | Cùng một thông báo (SEC-11); để trống thì chỉ ra trường còn thiếu |
@@ -499,7 +499,7 @@ Các mốc (slide 33):
 | Test execution | 40,35 (bằng dòng Cộng ở bảng lượt chạy) | 27/11/2026 | Chưa xác định |
 | Test evaluation (Test Report) | 1 | Chưa xác định | Chưa xác định |
 
-Test design kết thúc 27/11/2026, ngày 423 TC lên `main`; Test execution bắt đầu cùng ngày. Chưa có hạn cuối kỳ, nên ngày kết thúc của Test execution và Test evaluation chưa xác định. Khi có hạn, Test Plan cập nhật tiếp.
+Test design kết thúc 27/11/2026, ngày 423 TC lên `main`; Test execution bắt đầu cùng ngày. Trong 69 person-day của Test design có 0,25 person-day cho `Track.View.Shipper`, thêm ngày 26/12/2026. Chưa có hạn cuối kỳ, nên ngày kết thúc của Test execution và Test evaluation chưa xác định. Khi có hạn, Test Plan cập nhật tiếp.
 
 ## 6 Sản phẩm bàn giao
 

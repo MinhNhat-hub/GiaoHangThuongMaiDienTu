@@ -11,7 +11,7 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 | **Tên** | **Ngày** | **Lý do thay đổi** | **Phiên bản** |
 |---|---|---|---|
 | TV1 | 13/11/2026 | Bản đầu tiên | 1.0 |
-| TV1 | 26/12/2026 | Cập nhật theo SRS 1.1 (94 ID): sửa kết quả mong đợi của 26 TC, thêm 20 TC, viết lại mục 5 | 1.1 |
+| TV1 | 26/12/2026 | Cập nhật theo SRS 1.1 (94 ID): sửa 27 TC, thêm 20 TC, viết lại mục 5 | 1.1 |
 
 ## 1 Giới thiệu
 
@@ -624,7 +624,7 @@ BCT kiểm quy tắc nghiệp vụ BR-01 đến BR-07 trên toàn vòng đời �
 | TC-BCT-029 | `Issue.Report.Status` | Vòng đời 4a (hỏng khi giao, do Shipper): T1, T2, T3; Shipper A báo sự cố loại "Hàng hỏng" (T9); Admin 1 xem lịch sử rồi thử đổi trạng thái tiếp (BR-01, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A | Đơn kết thúc ở "Hư hỏng"; lịch sử có đúng bốn bản ghi (T1, T2, T3, T9) với đúng người đổi, trạng thái cũ và mới; không còn bước chuyển nào từ "Hư hỏng"; không có thao tác hay trường nào xử lý tiền | Vòng đời |
 | TC-BCT-030 | `Issue.Report.Status` | Vòng đời 4b (thất lạc khi giao, do Shipper): T1, T2, T3; Shipper A báo sự cố loại "Thất lạc" (T10); Admin 1 xem lịch sử rồi thử đổi trạng thái tiếp (BR-01, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A | Đơn kết thúc ở "Thất lạc"; lịch sử có đúng bốn bản ghi (T1, T2, T3, T10), người đổi bản ghi cuối là Shipper A; không còn bước chuyển nào từ "Thất lạc"; không có thao tác hay trường nào xử lý tiền | Vòng đời |
 | TC-BCT-031 | `Issue.Resolve.LostStatus` | Vòng đời 4c (thất lạc khi giao, do Admin xác nhận): T1, T2, T3; Admin 1 xác nhận thất lạc ở luồng 7.1 (T10); Admin 1 xem lịch sử rồi thử đổi trạng thái tiếp (BR-01, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A | Đơn kết thúc ở "Thất lạc"; lịch sử có đúng bốn bản ghi (T1, T2, T3, T10), người đổi bản ghi cuối là Admin 1 (khác vòng đời 4b); không còn bước chuyển nào từ "Thất lạc"; không có thao tác hay trường nào xử lý tiền | Vòng đời |
-| TC-BCT-032 | `Return.Review.OrderStatus` | Vòng đời 5a (hoàn hàng, lý do "Hàng lỗi / hư hỏng"): đơn đi tới "Đã giao" (T1 đến T4); Customer A gửi yêu cầu (R1); Admin 1 chấp nhận (R2) và đơn sang "Hư hỏng" (T11); Admin 1 ghi nhận hoàn tất (R4); sau mỗi bước xem lịch sử đơn và trạng thái yêu cầu (BR-01, BR-05, BR-07) | Đơn cơ sở đã giao; Customer A; Admin 1; Shipper A; mốc hạn hoàn hàng: xem bảng «Dòng đã phủ» | Yêu cầu đi "Chờ duyệt", "Đã chấp nhận", "Hoàn tất"; đơn kết thúc ở "Hư hỏng"; lịch sử đơn có đúng năm bản ghi (T1, T2, T3, T4, T11), bản ghi cuối do Admin 1; không có thao tác hay trường nào xử lý tiền | Vòng đời |
+| TC-BCT-032 | `Return.Review.OrderStatus` | Vòng đời 5a (hoàn hàng, lý do "Hàng lỗi / hư hỏng"): đơn đi tới "Đã giao" (T1 đến T4); Customer A gửi yêu cầu (R1); Admin 1 chấp nhận (R2) và đơn sang "Hư hỏng" (T11); Admin 1 ghi nhận hoàn tất (R4); sau mỗi bước Admin 1 xem lịch sử đơn và trạng thái yêu cầu (BR-01, BR-05, BR-07) | Đơn cơ sở đã giao; Customer A; Admin 1; Shipper A; mốc hạn hoàn hàng: xem bảng «Dòng đã phủ» | Yêu cầu đi "Chờ duyệt", "Đã chấp nhận", "Hoàn tất"; đơn kết thúc ở "Hư hỏng"; lịch sử đơn có đúng năm bản ghi (T1, T2, T3, T4, T11), bản ghi cuối do Admin 1; không có thao tác hay trường nào xử lý tiền | Vòng đời |
 | TC-BCT-033 | `Return.Review.OrderStatus` | Vòng đời 5b (hoàn hàng, lý do "Chưa nhận được hàng"): đơn đi tới "Đã giao"; Customer A gửi yêu cầu (R1); Admin 1 chấp nhận (R2) và đơn sang "Thất lạc" (T12); Admin 1 ghi nhận hoàn tất (R4); sau mỗi bước xem lịch sử (BR-01, BR-05, BR-07) | Đơn cơ sở đã giao; Customer A; Admin 1; Shipper A | Yêu cầu đi "Chờ duyệt", "Đã chấp nhận", "Hoàn tất"; đơn kết thúc ở "Thất lạc"; lịch sử đơn có đúng năm bản ghi (T1, T2, T3, T4, T12); không có thao tác hay trường nào xử lý tiền | Vòng đời |
 | TC-BCT-034 | `Return.Review.Reject` | Vòng đời 5c (hoàn hàng bị từ chối): đơn đi tới "Đã giao"; Customer A gửi yêu cầu (R1); Admin 1 từ chối kèm lý do từ chối (R3); Customer A xem yêu cầu (BR-01, BR-05) | Đơn cơ sở đã giao; Customer A; Admin 1; Shipper A | Yêu cầu đi "Chờ duyệt", "Bị từ chối" kèm lý do từ chối; đơn vẫn ở "Đã giao"; lịch sử đơn chỉ có bốn bản ghi (T1 đến T4), không có bản ghi mới | Vòng đời |
 
@@ -806,7 +806,7 @@ Nhóm đã chốt C-16 đến C-39 và SRS 1.1 đã ghi kết quả vào các m�
 | C-16 | TC-ORD-004 |
 | C-17 | TC-ORD-056, TC-ACC-051 |
 | C-18 | TC-TRK-049 |
-| C-19 | TC-ORD-040, TC-ORD-041, TC-TRK-038 đến TC-TRK-040, TC-ISS-052, TC-BCT-026 đến TC-BCT-031 |
+| C-19 | TC-ORD-040, TC-ORD-041, TC-TRK-038 đến TC-TRK-040, TC-ISS-052, TC-BCT-026 đến TC-BCT-032 |
 | C-20 | TC-TRK-020, TC-ISS-016, TC-ISS-022, TC-ISS-026, TC-ISS-039 |
 | C-21 | TC-TRK-046 đến TC-TRK-048, TC-NFR-036, TC-NFR-037 |
 | C-22 | TC-ACC-012 |
