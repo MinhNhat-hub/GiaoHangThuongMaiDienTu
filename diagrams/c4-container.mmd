@@ -1,9 +1,9 @@
 C4Container
-  title Delivery management system
+  title Delivery management system (local dev)
 
   Person(customer, "Customer", "Creates orders, tracks delivery, requests returns")
-  Person(admin, "Admin", "Assigns shippers, reviews returns, resolves issues")
-  Person(shipper, "Shipper", "Delivers orders, reports issues")
+  Person(admin, "Admin", "Creates shipments, assigns shippers, reviews returns, resolves issues")
+  Person(shipper, "Shipper", "Picks up and delivers orders, updates status, reports issues")
   Container(web, "Web client", "React, TypeScript", "Runs in Google Chrome")
   Container(api, "API server", "Node.js http, port 3000", "Access control, business rules, status events, in-memory data")
   Container(vite, "Vite dev server", "Vite, port 5173", "Serves the web client, forwards /api")
