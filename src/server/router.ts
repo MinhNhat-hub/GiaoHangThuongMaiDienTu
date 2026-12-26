@@ -108,6 +108,20 @@ function authenticateEventStreamRequest(req: IncomingMessage): { token: string; 
   return undefined;
 }
 
+// Redacts actor identity fields from order status history before returning orders to Customer callers.
+function sanitizeOrderForCustomer(order: Order): Order {
+  if (!order.history) {
+    return order;
+  }
+  return {
+    ...order,
+    history: order.history.map((entry) => {
+      const { changedBy: _changedBy, changedByName: _changedByName, changedByEmail: _changedByEmail, ...rest } = entry;
+      return rest as Order['history'] extends Array<infer Item> ? Item : never;
+    }),
+  };
+}
+
 // Publishes a stored order change to its Customer and the Admin dashboard.
 function broadcastOrderStatusChange(order: Order, actor: UserProfile): void {
   const history = order.history?.[order.history.length - 1];
@@ -458,7 +472,7 @@ export async function handleApiRequest(
         return;
       }
 
-      sendSuccess(res, order, 201, traceId);
+      sendSuccess(res, sanitizeOrderForCustomer(order), 201, traceId);
 
       try {
         sseManager.broadcast('order.created', {
@@ -497,7 +511,8 @@ export async function handleApiRequest(
 
       const customerId = user.role === 'Customer' ? user.id : undefined;
       const { items } = defaultStorage.listOrders({ customerId, status, all, page, limit });
-      sendSuccess(res, items, 200, traceId);
+      const responseItems = user.role === 'Customer' ? items.map(sanitizeOrderForCustomer) : items;
+      sendSuccess(res, responseItems, 200, traceId);
       return;
     }
 
@@ -525,7 +540,8 @@ export async function handleApiRequest(
         return;
       }
 
-      sendSuccess(res, order, 200, traceId);
+      const responseOrder = user.role === 'Customer' ? sanitizeOrderForCustomer(order) : order;
+      sendSuccess(res, responseOrder, 200, traceId);
       return;
     }
 
@@ -655,7 +671,8 @@ export async function handleApiRequest(
         return;
       }
 
-      sendSuccess(res, order, 200, traceId);
+      const responseOrder = user.role === 'Customer' ? sanitizeOrderForCustomer(order) : order;
+      sendSuccess(res, responseOrder, 200, traceId);
       return;
     }
 
