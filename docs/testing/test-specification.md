@@ -37,6 +37,7 @@ Mỗi module ở mục 3 là một bảng sáu cột `| TC | Mã SRS | Điều k
 - **Mã SRS:** đúng một ID SRS cho mỗi dòng. Nếu một điều kiện chạm hai ID, dòng ghi ID chính và nêu ID còn lại trong cột Điều kiện test, dạng "(cũng thuộc DI-2)". Chọn ID chính theo quy tắc sau:
   - giá trị để trống hoặc chỉ gồm khoảng trắng: `*.Required` của tính năng;
   - giá trị sai định dạng: `*.Format`, hoặc ID định dạng của trường (ví dụ `Account.Register.Email`);
+  - số điện thoại sai số chữ số, kể cả dài hơn độ dài ở mục 4.2 (ví dụ 11 chữ số): xếp vào sai định dạng, không ghi DI-2 (C-34);
   - giá trị vượt độ dài ở mục 4.2: ID của trường, kèm "(cũng thuộc DI-2)";
   - giá trị hợp lệ: ID của trường.
 - **Điều kiện test:** việc cần làm. Dòng bắt đầu bằng `[Âm]` là test case âm (đầu vào hoặc thao tác mà SRS yêu cầu từ chối). Mỗi ngoại lệ có ít nhất một dòng `[Âm]`.
