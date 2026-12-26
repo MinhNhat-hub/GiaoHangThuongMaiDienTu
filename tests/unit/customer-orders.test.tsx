@@ -260,7 +260,10 @@ describe('customer order list, creation, and details workflows', () => {
 
     await user.click(screen.getByTestId(TEST_IDS.ORDER.TAB_TRACKING));
     expect(screen.getByTestId(TEST_IDS.SHIPMENT.CODE)).toHaveTextContent('VD-2026-0001');
-    expect(screen.getByTestId(TEST_IDS.SHIPMENT.SHIPPER)).toHaveTextContent('shipper@example.com');
+    expect(screen.getByTestId(TEST_IDS.SHIPMENT.SHIPPER)).toHaveTextContent('Le Van Shipper');
+    expect(screen.getByTestId(TEST_IDS.SHIPMENT.SHIPPER)).not.toHaveTextContent(
+      'shipper@example.com'
+    );
     expect(screen.getByTestId(TEST_IDS.SHIPMENT.CREATED_AT)).toHaveTextContent('10/06/2026 10:00');
     customerView.unmount();
 

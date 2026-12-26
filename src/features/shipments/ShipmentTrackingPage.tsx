@@ -221,11 +221,13 @@ export const ShipmentTrackingPage: React.FC = () => {
                   data-testid={TEST_IDS.SHIPMENT.SHIPPER}
                   className="font-medium text-mint-primary"
                 >
-                  {order.shipment.shipperName && order.shipment.shipperEmail
-                    ? `${order.shipment.shipperName} (${order.shipment.shipperEmail})`
-                    : order.shipment.shipperEmail ||
-                      order.shipment.shipperName ||
-                      order.shipment.shipperId}
+                  {user?.role === 'Customer'
+                    ? order.shipment.shipperName || order.shipment.shipperId
+                    : order.shipment.shipperName && order.shipment.shipperEmail
+                      ? `${order.shipment.shipperName} (${order.shipment.shipperEmail})`
+                      : order.shipment.shipperEmail ||
+                        order.shipment.shipperName ||
+                        order.shipment.shipperId}
                 </div>
               </div>
               <div>
