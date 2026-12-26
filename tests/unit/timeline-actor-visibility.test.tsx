@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { apiClient } from '@/api/client';
@@ -80,6 +81,7 @@ describe('Order status timeline actor visibility by role', () => {
   });
 
   it('hides actor details in OrderDetailPage timeline for Customer but keeps them for Admin', async () => {
+    const user = userEvent.setup();
     vi.spyOn(apiClient, 'getOrderDetail').mockResolvedValue(SAMPLE_ORDER);
     apiClient.setUser({
       id: 'cust_1',
@@ -97,6 +99,11 @@ describe('Order status timeline actor visibility by role', () => {
     );
 
     await screen.findByTestId(TEST_IDS.ORDER.ORDER_DETAILS_CONTAINER);
+    expect(screen.getAllByTestId(TEST_IDS.ORDER.TIMELINE_ENTRY)).toHaveLength(3);
+    expect(screen.queryAllByTestId(TEST_IDS.ORDER.TIMELINE_ENTRY_ACTOR)).toHaveLength(0);
+
+    await user.click(screen.getByTestId(TEST_IDS.ORDER.TAB_TRACKING));
+    await screen.findByTestId(TEST_IDS.SHIPMENT.TIMELINE_CONTAINER);
     expect(screen.getAllByTestId(TEST_IDS.ORDER.TIMELINE_ENTRY)).toHaveLength(3);
     expect(screen.queryAllByTestId(TEST_IDS.ORDER.TIMELINE_ENTRY_ACTOR)).toHaveLength(0);
     customerView.unmount();
