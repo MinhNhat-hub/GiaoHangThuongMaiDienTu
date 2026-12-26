@@ -1,0 +1,23 @@
+C4Container
+  title Delivery management system (local dev)
+
+  Person(customer, "Customer", "Creates orders, tracks delivery, requests returns")
+  Person(admin, "Admin", "Creates shipments, assigns shippers, reviews returns, resolves issues")
+  Person(shipper, "Shipper", "Picks up and delivers orders, updates status, reports issues")
+  Container(web, "Web client", "React, TypeScript", "Runs in Google Chrome")
+  Container(api, "API server", "Node.js http, port 3000", "Access control, business rules, status events, in-memory data")
+  Container(vite, "Vite dev server", "Vite, port 5173", "Serves the web client, forwards /api")
+
+  Rel(customer, web, "Uses")
+  Rel(admin, web, "Uses")
+  Rel(shipper, web, "Uses")
+  Rel(web, vite, "REST, SSE")
+  Rel(vite, api, "Forwards /api")
+
+  UpdateRelStyle(customer, web, $offsetX="-50", $offsetY="10")
+  UpdateRelStyle(admin, web, $offsetX="15", $offsetY="0")
+  UpdateRelStyle(shipper, web, $offsetX="-15", $offsetY="-20")
+  UpdateRelStyle(web, vite, $offsetX="15", $offsetY="0")
+  UpdateRelStyle(vite, api, $offsetX="-40", $offsetY="-20")
+
+  UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
