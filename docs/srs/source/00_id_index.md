@@ -1,4 +1,4 @@
-# Khung ID của SRS (cập nhật 22/12/2026)
+# Khung ID của SRS (cập nhật 25/12/2026)
 
 `docs/srs/SRS.md` là bản gốc của SRS. File này ghi **nguồn** của từng ID, trạng thái, BR và vấn đề mở trong SRS.md. Thêm, đổi hay bỏ ID trong SRS.md thì sửa file này và chương tương ứng trong `source/` trong cùng PR. Không tự thêm ID, trạng thái, BR hay con số khi chưa có nguồn. Bản đầu của file này là **danh sách ID gửi TV2** (mốc M1 31/10, kế hoạch mục 4).
 
@@ -17,7 +17,7 @@
 
 Cột "Nguồn" của BR ghi đúng luật 01 §1: "Đề bài", hoặc "Quyết định nhóm ngày …", kèm mã S nếu lấy ý từ Shopee/SPX.
 
-**TBD** = nhóm chưa chốt, không có nguồn. Mỗi TBD trỏ tới 1 dòng ở Phụ lục C (mục 9 bên dưới). Không được thay TBD bằng con số hay lựa chọn tự đặt. Từ 10/11/2026 không còn TBD; mục 9 ghi kết quả chốt.
+**TBD** = nhóm chưa chốt, không có nguồn. Mỗi TBD trỏ tới 1 dòng ở Phụ lục C (mục 9 bên dưới). Không được thay TBD bằng con số hay lựa chọn tự đặt. Từ 10/11/2026 không còn TBD; mục 9 ghi kết quả chốt và vấn đề mở.
 
 ---
 
