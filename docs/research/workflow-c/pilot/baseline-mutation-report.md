@@ -1,6 +1,6 @@
 # Baseline Coverage & Mutation Report (Existing Repository Reference Suite)
 
-**Repository & Commit:** `origin/main` (`ae6fe95`), evaluated on branch `docs/research-workflow-c-draft` (no production or baseline test files modified)  
+**Repository & Commit:** `origin/main` (`ae6fe95`), no production or baseline test files modified. The results depend on this commit, not on a branch.  
 **Date:** 2026-11-21  
 **Tooling Versions:** Node.js `v26.4.0` · TypeScript `5.9.3` · Vitest `2.1.9` · `@vitest/coverage-v8` `2.1.9` · `@stryker-mutator/core` & `@stryker-mutator/vitest-runner` `10.1.1`
 

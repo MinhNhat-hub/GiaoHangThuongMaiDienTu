@@ -1,4 +1,3 @@
-// Rebuilt from the "config" field of pilot/stryker-react-component.json. Only the output path differs.
 export default {
   "packageManager": "npm",
   "testRunner": "vitest",

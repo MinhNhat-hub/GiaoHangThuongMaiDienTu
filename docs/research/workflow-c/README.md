@@ -31,4 +31,5 @@ node -e "for (const f of ['pure-functions','react-component']) { const r = requi
 
 - The pilot ran on 21 November 2026 at commit `ae6fe95`. Results on a later commit can differ.
 - Only the local folder path was removed from the raw reports. The measurements are unchanged.
-- The original StrykerJS config files are no longer available. The two files here are rebuilt from the `config` field of each report and write to `reports/mutation/`, so a new run does not overwrite `pilot/`.
+- The original StrykerJS config files are no longer available. The two files here are rebuilt from the `config` field of each report and write to `reports/mutation/`, so a new run does not overwrite `pilot/`. StrykerJS has not been rerun with them.
+- The task packet and commit `ae6fe95` measure length with `.normalize('NFC').length`, which counts UTF-16 code units. SRS issue C-36, settled on 24 December 2026, counts Unicode code points. The two differ only for characters outside the Basic Multilingual Plane, such as most emoji. The packet keeps the pilot convention because it quotes SRS 1.0.1.
