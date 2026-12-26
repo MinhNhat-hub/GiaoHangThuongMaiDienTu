@@ -219,15 +219,12 @@ export async function readOptionLabels(select: Locator): Promise<string[]> {
 }
 
 /**
- * Selects the option of a native select whose label contains the given text.
+ * Waits for an option of a native select whose label contains the given text, then selects it.
  */
 export async function selectOptionContaining(select: Locator, text: string): Promise<void> {
-  const labels = await readOptionLabels(select);
-  const label = labels.find((candidate) => candidate.includes(text));
-  if (label === undefined) {
-    throw new Error(`No option contains ${text}`);
-  }
-  await select.selectOption({ label });
+  const findLabel = async () => (await readOptionLabels(select)).find((label) => label.includes(text));
+  await expect.poll(findLabel, `An option contains ${text}`).toBeDefined();
+  await select.selectOption({ label: await findLabel() });
 }
 
 /**
