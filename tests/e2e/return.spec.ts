@@ -18,7 +18,6 @@ import {
   expectMyReturn,
   expectMyReturnCount,
   expectNoReturnRequest,
-  submitReturnThroughApi,
   expectReturnRequestRefused,
   expectReturnSubmitTime,
   expectReviewStatus,
@@ -36,6 +35,7 @@ import {
   reviewRow,
   submitRejection,
   submitReturnForm,
+  submitReturnThroughApi,
 } from './helpers/return-flows';
 import { emailOf, loginWithCredentials } from './helpers/session';
 import { repeatChar } from './helpers/data';
@@ -58,7 +58,7 @@ test.describe.configure({ timeout: LONG_SCENARIO_TIMEOUT_MS });
  * Returns the description a return request needs: the reason Other requires one, the other reasons take none.
  */
 function notesFor(reason: string): string | null {
-  return reason === RETURN_REASON.OTHER ? 'A' : null;
+  return reason === RETURN_REASON.OTHER ? SHORT_TEXT : null;
 }
 
 async function requestAndApprove(world: World, reason: string, notes: string | null = null): Promise<{ customer: Customer; code: string }> {
@@ -87,7 +87,7 @@ async function returnsInEveryStatus(world: World): Promise<{ customer: Customer;
   }
   const admin = await world.admin();
   await approveReturn(admin, codes.approved);
-  await rejectReturn(admin, codes.rejected, 'A');
+  await rejectReturn(admin, codes.rejected, SHORT_TEXT);
   await approveReturn(admin, codes.completed);
   await completeReturn(admin, codes.completed);
   return { customer, codes };
@@ -107,7 +107,7 @@ async function expectHiddenAndRefusedFor(world: World, status: OrderStatusName):
   const { customer, code } = await world.orderAt(status);
   await openOrderByCode(customer.page, code);
   await expect(customer.page.getByTestId(TEST_IDS.ORDER.REQUEST_RETURN_BUTTON)).toHaveCount(0);
-  expect(await submitReturnThroughApi(customer.page, customer, code)).toBe(400);
+  expect(await submitReturnThroughApi(customer.page, customer, code)).toEqual({ status: 400, errorCode: 'RETURN_REQUEST_FAILED' });
   await expectNoReturnRequest(customer.page, code);
 }
 
@@ -126,7 +126,7 @@ async function expectInvalidNotes(world: World, reason: string, notes: string | 
 }
 
 async function expectInvalidRejection(world: World, rejectReason: string): Promise<void> {
-  const { code } = await world.orderWithReturn(RETURN_REASON.OTHER, 'A');
+  const { code } = await world.orderWithReturn(RETURN_REASON.OTHER, SHORT_TEXT);
   const admin = await world.admin();
   await submitRejection(admin, await openReview(admin, code), rejectReason);
   await expect(admin.getByTestId(TEST_IDS.ADMIN.REJECT_REASON_ERROR)).toBeVisible();
@@ -134,8 +134,8 @@ async function expectInvalidRejection(world: World, rejectReason: string): Promi
 }
 
 async function expectRejectionKeepsOrderDelivered(world: World, reason: string): Promise<void> {
-  const { customer, code } = await requestAndReject(world, reason, notesFor(reason), 'A');
-  await expectMyReturn(customer.page, code, { status: RETURN_STATUS.REJECTED, rejectReason: 'A' });
+  const { customer, code } = await requestAndReject(world, reason, notesFor(reason), SHORT_TEXT);
+  await expectMyReturn(customer.page, code, { status: RETURN_STATUS.REJECTED, rejectReason: SHORT_TEXT });
   await expectAdminOrderStatus(await world.admin(), code, ORDER_STATUS.DELIVERED);
 }
 
@@ -185,8 +185,8 @@ test.describe('Customer return requests', () => {
   });
 
   test('accepts the other reason with a one-character description', async ({ world }) => {
-    const { customer, code } = await world.orderWithReturn(RETURN_REASON.OTHER, 'A');
-    await expectMyReturn(customer.page, code, { status: RETURN_STATUS.PENDING, reason: RETURN_REASON.OTHER, notes: 'A' });
+    const { customer, code } = await world.orderWithReturn(RETURN_REASON.OTHER, SHORT_TEXT);
+    await expectMyReturn(customer.page, code, { status: RETURN_STATUS.PENDING, reason: RETURN_REASON.OTHER, notes: SHORT_TEXT });
   });
 
   test('accepts the other reason with a description of 500 characters', async ({ world }) => {
@@ -235,23 +235,23 @@ test.describe('Customer view of return requests', () => {
   });
 
   test('shows an approved return request status to its customer', async ({ world }) => {
-    const { customer, code } = await requestAndApprove(world, RETURN_REASON.OTHER, 'A');
+    const { customer, code } = await requestAndApprove(world, RETURN_REASON.OTHER, SHORT_TEXT);
     await expectMyReturn(customer.page, code, { status: RETURN_STATUS.APPROVED });
   });
 
   test('shows a completed return request status to its customer', async ({ world }) => {
-    const { customer, code } = await requestApproveAndComplete(world, RETURN_REASON.OTHER, 'A');
+    const { customer, code } = await requestApproveAndComplete(world, RETURN_REASON.OTHER, SHORT_TEXT);
     await expectMyReturn(customer.page, code, { status: RETURN_STATUS.COMPLETED });
   });
 
   test('shows a rejected return request with the rejection reason', async ({ world }) => {
-    const { customer, code } = await requestAndReject(world, RETURN_REASON.OTHER, 'A', 'A');
-    await expectMyReturn(customer.page, code, { status: RETURN_STATUS.REJECTED, rejectReason: 'A' });
+    const { customer, code } = await requestAndReject(world, RETURN_REASON.OTHER, SHORT_TEXT, SHORT_TEXT);
+    await expectMyReturn(customer.page, code, { status: RETURN_STATUS.REJECTED, rejectReason: SHORT_TEXT });
   });
 
   test('shows a rejected return request with a rejection reason of 500 characters', async ({ world }) => {
     const rejectReason = repeatChar('a', MAX_FREE_TEXT_LENGTH);
-    const { customer, code } = await requestAndReject(world, RETURN_REASON.OTHER, 'A', rejectReason);
+    const { customer, code } = await requestAndReject(world, RETURN_REASON.OTHER, SHORT_TEXT, rejectReason);
     await expectMyReturn(customer.page, code, { status: RETURN_STATUS.REJECTED, rejectReason });
   });
 
@@ -260,7 +260,7 @@ test.describe('Customer view of return requests', () => {
     const { customer, codes } = await returnsInEveryStatus(world);
     await expectMyReturn(customer.page, codes.pending, { status: RETURN_STATUS.PENDING });
     await expectMyReturn(customer.page, codes.approved, { status: RETURN_STATUS.APPROVED });
-    await expectMyReturn(customer.page, codes.rejected, { status: RETURN_STATUS.REJECTED, rejectReason: 'A' });
+    await expectMyReturn(customer.page, codes.rejected, { status: RETURN_STATUS.REJECTED, rejectReason: SHORT_TEXT });
     await expectMyReturn(customer.page, codes.completed, { status: RETURN_STATUS.COMPLETED });
     for (const key of ['pending', 'approved', 'completed']) {
       await expect(myReturnRows(customer.page, codes[key]).getByTestId(TEST_IDS.RETURN.ITEM_REJECT_REASON)).toHaveCount(0);
@@ -281,7 +281,7 @@ test.describe('Customer view of return requests', () => {
   });
 
   test('shows the approved status when the customer views the request again after approval', async ({ world }) => {
-    const { customer, code } = await world.orderWithReturn(RETURN_REASON.OTHER, 'A');
+    const { customer, code } = await world.orderWithReturn(RETURN_REASON.OTHER, SHORT_TEXT);
     await expectMyReturn(customer.page, code, { status: RETURN_STATUS.PENDING });
     await approveReturn(await world.admin(), code);
     await expectMyReturn(customer.page, code, { status: RETURN_STATUS.APPROVED });
@@ -304,7 +304,7 @@ test.describe('Admin review of return requests', () => {
     const placed = [
       { ...(await world.orderWithReturn(RETURN_REASON.DEFECTIVE)), reason: RETURN_REASON.DEFECTIVE },
       { ...(await world.orderWithReturn(RETURN_REASON.NOT_RECEIVED)), reason: RETURN_REASON.NOT_RECEIVED },
-      { ...(await world.orderWithReturn(RETURN_REASON.OTHER, 'A')), reason: RETURN_REASON.OTHER },
+      { ...(await world.orderWithReturn(RETURN_REASON.OTHER, SHORT_TEXT)), reason: RETURN_REASON.OTHER },
     ];
     const admin = await world.admin();
     await openReturnReviewList(admin);
@@ -331,19 +331,19 @@ test.describe('Admin review of return requests', () => {
   });
 
   test('keeps an approved request in the admin list', async ({ world }) => {
-    const { code } = await requestAndApprove(world, RETURN_REASON.OTHER, 'A');
+    const { code } = await requestAndApprove(world, RETURN_REASON.OTHER, SHORT_TEXT);
     await expectReviewStatus(await world.admin(), code, RETURN_STATUS.APPROVED);
   });
 
   test('removes a rejected request from the admin list', async ({ world }) => {
-    const { code } = await requestAndReject(world, RETURN_REASON.OTHER, 'A', 'A');
+    const { code } = await requestAndReject(world, RETURN_REASON.OTHER, SHORT_TEXT, SHORT_TEXT);
     const admin = await world.admin();
     await openReturnReviewList(admin);
     await expect(reviewRow(admin, code)).toHaveCount(0);
   });
 
   test('removes a completed request from the admin list', async ({ world }) => {
-    const { code } = await requestApproveAndComplete(world, RETURN_REASON.OTHER, 'A');
+    const { code } = await requestApproveAndComplete(world, RETURN_REASON.OTHER, SHORT_TEXT);
     const admin = await world.admin();
     await openReturnReviewList(admin);
     await expect(reviewRow(admin, code)).toHaveCount(0);
@@ -351,7 +351,7 @@ test.describe('Admin review of return requests', () => {
 
   test('shows an empty return list to the admin when nothing is pending or approved', { tag: ISOLATED_TAG }, async ({ world }) => {
     const admin = await world.admin();
-    await clearReturnReviewList(admin, 'A');
+    await clearReturnReviewList(admin, SHORT_TEXT);
     await openReturnReviewList(admin);
     await expect(admin.getByTestId(TEST_IDS.ADMIN.RETURNS_LIST).getByTestId(TEST_IDS.ADMIN.RETURN_ITEM)).toHaveCount(0);
   });
@@ -374,7 +374,7 @@ test.describe('Admin review of return requests', () => {
 
   test('rejects a pending request with a 500-character rejection reason', async ({ world }) => {
     const rejectReason = repeatChar('a', MAX_FREE_TEXT_LENGTH);
-    const { customer, code } = await requestAndReject(world, RETURN_REASON.OTHER, 'A', rejectReason);
+    const { customer, code } = await requestAndReject(world, RETURN_REASON.OTHER, SHORT_TEXT, rejectReason);
     await expectMyReturn(customer.page, code, { status: RETURN_STATUS.REJECTED, rejectReason });
     await expectAdminOrderStatus(await world.admin(), code, ORDER_STATUS.DELIVERED);
   });
@@ -408,7 +408,7 @@ test.describe('Admin review of return requests', () => {
   });
 
   test('keeps the order delivered when an other-reason request is approved', async ({ world }) => {
-    const { code } = await world.orderWithReturn(RETURN_REASON.OTHER, 'A');
+    const { code } = await world.orderWithReturn(RETURN_REASON.OTHER, SHORT_TEXT);
     const admin = await world.admin();
     await openAdminOrder(admin, code);
     const before = await countHistoryEntries(admin);
@@ -445,7 +445,7 @@ test.describe('Admin review of return requests', () => {
   });
 
   test('offers only completion on the completion screen', async ({ world }) => {
-    const { customer, code } = await requestAndApprove(world, RETURN_REASON.OTHER, 'A');
+    const { customer, code } = await requestAndApprove(world, RETURN_REASON.OTHER, SHORT_TEXT);
     const admin = await world.admin();
     const row = await openReview(admin, code);
     await expect(row.getByTestId(TEST_IDS.ADMIN.RETURN_COMPLETE_FORM)).toBeVisible();
@@ -455,7 +455,7 @@ test.describe('Admin review of return requests', () => {
   });
 
   test('offers only approve and reject on a pending request', async ({ world }) => {
-    const { code } = await world.orderWithReturn(RETURN_REASON.OTHER, 'A');
+    const { code } = await world.orderWithReturn(RETURN_REASON.OTHER, SHORT_TEXT);
     const row = await openReview(await world.admin(), code);
     await expect(row.getByTestId(TEST_IDS.ADMIN.APPROVE_RETURN_BUTTON)).toHaveCount(1);
     await expect(row.getByTestId(TEST_IDS.ADMIN.REJECT_RETURN_BUTTON)).toHaveCount(1);
@@ -463,7 +463,7 @@ test.describe('Admin review of return requests', () => {
   });
 
   test('offers only completion on an approved request', async ({ world }) => {
-    const { code } = await requestAndApprove(world, RETURN_REASON.OTHER, 'A');
+    const { code } = await requestAndApprove(world, RETURN_REASON.OTHER, SHORT_TEXT);
     const row = await openReview(await world.admin(), code);
     await expect(row.getByTestId(TEST_IDS.ADMIN.RETURN_COMPLETE_BUTTON)).toHaveCount(1);
     await expect(row.getByTestId(TEST_IDS.ADMIN.APPROVE_RETURN_BUTTON)).toHaveCount(0);
@@ -471,14 +471,14 @@ test.describe('Admin review of return requests', () => {
   });
 
   test('does not list rejected requests for admin action', async ({ world }) => {
-    const { code } = await requestAndReject(world, RETURN_REASON.OTHER, 'A', 'A');
+    const { code } = await requestAndReject(world, RETURN_REASON.OTHER, SHORT_TEXT, SHORT_TEXT);
     const admin = await world.admin();
     await openReturnReviewList(admin);
     await expect(reviewRow(admin, code)).toHaveCount(0);
   });
 
   test('does not list completed requests for admin action', async ({ world }) => {
-    const { code } = await requestApproveAndComplete(world, RETURN_REASON.OTHER, 'A');
+    const { code } = await requestApproveAndComplete(world, RETURN_REASON.OTHER, SHORT_TEXT);
     const admin = await world.admin();
     await openReturnReviewList(admin);
     await expect(reviewRow(admin, code)).toHaveCount(0);
@@ -557,7 +557,7 @@ test.describe('Reason missing or description missing', () => {
     await openReturnForm(customer.page, code);
     await submitReturnForm(customer.page, RETURN_REASON.OTHER, '');
     await expect(customer.page.getByTestId(TEST_IDS.RETURN.NOTES_ERROR)).toBeVisible();
-    await submitReturnForm(customer.page, null, 'A');
+    await submitReturnForm(customer.page, null, SHORT_TEXT);
     await expect(customer.page.getByTestId(TEST_IDS.RETURN.SUCCESS_MESSAGE)).toBeVisible();
     await expectMyReturn(customer.page, code, { status: RETURN_STATUS.PENDING });
   });
@@ -584,22 +584,22 @@ test.describe('Reason missing or description missing', () => {
 
 test.describe('Order already has a return request', () => {
   test('refuses a second request for an order that already has a pending request', async ({ world }) => {
-    const { customer, code } = await world.orderWithReturn(RETURN_REASON.OTHER, 'A');
+    const { customer, code } = await world.orderWithReturn(RETURN_REASON.OTHER, SHORT_TEXT);
     await expectSecondRequestRefused(customer.page, code);
   });
 
   test('refuses a second request for an order whose request was rejected', async ({ world }) => {
-    const { customer, code } = await requestAndReject(world, RETURN_REASON.OTHER, 'A', 'A');
+    const { customer, code } = await requestAndReject(world, RETURN_REASON.OTHER, SHORT_TEXT, SHORT_TEXT);
     await expectSecondRequestRefused(customer.page, code);
   });
 
   test('refuses a second request for an order whose request was approved', async ({ world }) => {
-    const { customer, code } = await requestAndApprove(world, RETURN_REASON.OTHER, 'A');
+    const { customer, code } = await requestAndApprove(world, RETURN_REASON.OTHER, SHORT_TEXT);
     await expectSecondRequestRefused(customer.page, code);
   });
 
   test('refuses a second request for an order whose request was completed', async ({ world }) => {
-    const { customer, code } = await requestApproveAndComplete(world, RETURN_REASON.OTHER, 'A');
+    const { customer, code } = await requestApproveAndComplete(world, RETURN_REASON.OTHER, SHORT_TEXT);
     await expectSecondRequestRefused(customer.page, code);
   });
 
@@ -660,7 +660,7 @@ test.describe('Request no longer pending', () => {
   });
 
   test('refuses the second admin who rejects an already approved request', async ({ world }) => {
-    const { code } = await world.orderWithReturn(RETURN_REASON.OTHER, 'A');
+    const { code } = await world.orderWithReturn(RETURN_REASON.OTHER, SHORT_TEXT);
     const first = await world.admin();
     const second = await world.secondAdmin();
     await holdRealtimeUpdates(second);
@@ -668,7 +668,7 @@ test.describe('Request no longer pending', () => {
     const secondRow = await openReview(second, code);
     await pressApprove(firstRow);
     await expect(firstRow.getByTestId(TEST_IDS.COMMON.STATUS_BADGE)).toHaveText(RETURN_STATUS.APPROVED);
-    await submitRejection(second, secondRow, 'A');
+    await submitRejection(second, secondRow, SHORT_TEXT);
     await expect(second.getByTestId(TEST_IDS.COMMON.ERROR_BANNER)).toBeVisible();
     await expectReviewStatus(first, code, RETURN_STATUS.APPROVED);
   });
@@ -680,7 +680,7 @@ test.describe('Request no longer pending', () => {
     await holdRealtimeUpdates(second);
     const firstRow = await openReview(first, code);
     const secondRow = await openReview(second, code);
-    await submitRejection(first, firstRow, 'A');
+    await submitRejection(first, firstRow, SHORT_TEXT);
     await expect(reviewRow(first, code)).toHaveCount(0);
     await pressApprove(secondRow);
     await expect(second.getByTestId(TEST_IDS.COMMON.ERROR_BANNER)).toBeVisible();

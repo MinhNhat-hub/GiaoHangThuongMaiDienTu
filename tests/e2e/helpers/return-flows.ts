@@ -18,14 +18,14 @@ export async function openReturnRequest(page: Page, code: string): Promise<void>
 
 /**
  * Signs in through the API as the given account and sends a return request for the order, bypassing the screens.
- * Returns the HTTP status of the request.
+ * Returns the HTTP status and, when the request is refused, the error code.
  */
 export async function submitReturnThroughApi(
   page: Page,
   account: { email: string; password: string },
   code: string,
   reason: ReturnReasonCode = 'DAMAGED_OR_DEFECTIVE',
-): Promise<number> {
+): Promise<{ status: number; errorCode?: string }> {
   const api = APP_CONFIG.API_BASE_URL;
   const login = await page.request.post(`${api}/auth/login`, { data: { email: account.email, password: account.password } });
   expect(login.ok()).toBe(true);
@@ -36,7 +36,7 @@ export async function submitReturnThroughApi(
     headers,
     data: { orderId: (await order.json()).data.id, reason },
   });
-  return response.status();
+  return { status: response.status(), errorCode: (await response.json()).error?.code };
 }
 
 /**
