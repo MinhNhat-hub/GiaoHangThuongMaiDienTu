@@ -1,4 +1,4 @@
-# Khung ID của SRS (cập nhật 25/12/2026)
+# Khung ID của SRS (cập nhật 26/12/2026)
 
 `docs/srs/SRS.md` là bản gốc của SRS. File này ghi **nguồn** của từng ID, trạng thái, BR và vấn đề mở trong SRS.md. Thêm, đổi hay bỏ ID trong SRS.md thì sửa file này và chương tương ứng trong `source/` trong cùng PR. Không tự thêm ID, trạng thái, BR hay con số khi chưa có nguồn. Bản đầu của file này là **danh sách ID gửi TV2** (mốc M1 31/10, kế hoạch mục 4).
 
@@ -134,7 +134,7 @@ Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung ph�
 | .Product | Cho Customer chọn một hoặc nhiều sản phẩm từ danh sách sản phẩm của cửa hàng (AS-3), mỗi sản phẩm một dòng, không trùng | 01 §4.1; PL-C (C-7) |
 | .Quantity | Cho nhập số lượng cho mỗi sản phẩm đã chọn: số nguyên ≥ 1 | 01 §4.1; PL-C (C-1) |
 | .Receiver | Cho nhập tên người nhận | 01 §4.1 |
-| .Phone | Cho nhập số điện thoại người nhận: đúng 10 chữ số, bắt đầu bằng 0 | 01 §4.1; PL-C (C-1), S8 |
+| .Phone | Cho nhập số điện thoại người nhận: đúng 10 chữ số, bắt đầu bằng 0, sau khi bỏ khoảng trắng hai đầu | 01 §4.1; PL-C (C-1, C-39), S8 |
 | .Address | Cho nhập địa chỉ giao: chuỗi tự do | 01 §4.1; PL-C (C-1) |
 | .Required | Kiểm tra đủ các trường bắt buộc (ít nhất một dòng sản phẩm, số lượng, tên và số điện thoại người nhận, địa chỉ giao) và chỉ ra trường còn thiếu | 01 §4.1; PL-C (C-1) |
 | .Format | Kiểm tra định dạng số lượng và số điện thoại người nhận (theo .Quantity, .Phone) và chỉ ra trường sai | 01 §4.1; PL-C (C-1) |
@@ -168,6 +168,7 @@ Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung ph�
 | .List | Hiển thị cho Customer danh sách đơn của chính Customer đó | A24 |
 | .Current | Hiển thị trạng thái hiện tại của đơn được chọn | A52 |
 | .History | Hiển thị lịch sử trạng thái của đơn được chọn theo thứ tự thời gian, từ cũ đến mới | A39; PL-C (C-13) |
+| .Shipper | Hiển thị họ tên Shipper được phân công; không cung cấp email của Shipper cho Customer | PL-C (C-38) |
 | Track.Admin | Admin theo dõi đơn hàng (dùng ở UC-07 luồng 7.1, 7.2; RT-2) | A10, KH 1.2 |
 | .List | Hiển thị cho Admin danh sách đơn hàng ở mọi trạng thái, kèm trạng thái hiện tại của mỗi đơn | A10 (danh sách đơn cho Admin), 03 §3.4 |
 
@@ -311,7 +312,7 @@ Dòng cuối §6: các thuộc tính chất lượng khác (hiệu năng, khả 
 
 ## 9. Phụ lục C — vấn đề đã chốt và vấn đề mở
 
-Nhóm chốt C-1 đến C-14 ngày 10/11/2026 (mã PL-C ở mục 0). C-15 (ngày ghi ở cột Nguồn của BR) đã đóng ở bản 1.0 nháp 3 với "Quyết định nhóm ngày 31/10/2026". SRS 1.0.1 thêm C-16 đến C-37 vào Phụ lục C (bảng thứ hai bên dưới); SRS 1.0.3 chốt C-34 đến C-37 ngày 24/12/2026; SRS 1.0.4 ghi rõ cách chuẩn hóa mật khẩu ở C-36.
+Nhóm chốt C-1 đến C-14 ngày 10/11/2026 (mã PL-C ở mục 0). C-15 (ngày ghi ở cột Nguồn của BR) đã đóng ở bản 1.0 nháp 3 với "Quyết định nhóm ngày 31/10/2026". SRS 1.0.1 thêm C-16 đến C-37 vào Phụ lục C (bảng thứ hai bên dưới); SRS 1.0.3 chốt C-34 đến C-37 ngày 24/12/2026; SRS 1.0.4 ghi rõ cách chuẩn hóa mật khẩu ở C-36; SRS 1.1 ghi C-16 đến C-37 vào các mục liên quan, thêm Track.View.Shipper theo C-38, ghi C-39 vào Order.Create.Phone (TV1 chốt 26/12/2026) và không còn vấn đề mở.
 
 | ID | Vấn đề | Kết quả | Nguồn tham khảo |
 |---|---|---|---|
@@ -330,32 +331,34 @@ Nhóm chốt C-1 đến C-14 ngày 10/11/2026 (mã PL-C ở mục 0). C-15 (ngà
 | C-13 | Thứ tự lịch sử trạng thái | Cũ → mới (Track.View.History) | — |
 | C-14 | Kết quả xử lý sự cố có bắt buộc không | Bắt buộc, không rỗng (Issue.Resolve.Result) | UC-07 bước 1 và 5 |
 
-C-16 đến C-37 được tìm ra ngày 13/11/2026, khi viết Test Specification và khi review SRS 1.0 và Test Specification. Nguồn: SRS 1.0.1, Phụ lục C; cột "Ảnh hưởng tới" và "Hướng xử lý" xem ở đó. Vấn đề "Đã chốt" sẽ được ghi vào các mục liên quan ở bản 1.1.
+C-16 đến C-37 được tìm ra ngày 13/11/2026, khi viết Test Specification và khi review SRS 1.0 và Test Specification. Nguồn: SRS 1.0.4, Phụ lục C; cột "Ảnh hưởng tới" và "Hướng xử lý" xem ở đó.
 
 | ID | Vấn đề | Trạng thái |
 |---|---|---|
-| C-16 | Đơn có hai dòng cùng một sản phẩm thì hệ thống xử lý thế nào | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-17 | Thiếu nhiều trường bắt buộc cùng lúc thì chỉ ra một trường hay tất cả | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-18 | Admin lưu phân công khi chưa chọn Shipper | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-19 | Customer thấy những trường nào của một bản ghi lịch sử trạng thái | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-20 | Người dùng không đồng ý ở bước xác nhận thì sao | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-21 | Sau khi kết nối lại, màn hình có tự cập nhật không, lịch sử trạng thái có cập nhật không | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-22 | Mật khẩu chỉ gồm khoảng trắng, trong khi §4.2 cho phép mọi ký tự | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-23 | Email có được bỏ khoảng trắng hai đầu trước khi kiểm định dạng không | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-24 | Mật khẩu có phân biệt chữ hoa, chữ thường không; đăng nhập khi để trống email hoặc mật khẩu thì sao | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-25 | Gửi yêu cầu hoàn hàng sai nhiều điều kiện cùng lúc thì báo lỗi nào | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-26 | Có mô tả kèm một lý do khác "Khác" thì sao | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-27 | Mốc 15 ngày tính chính xác tới phút hay tới giây | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-28 | Đơn đã có 3 sự cố "Giao không thành công": ghi kết quả cho sự cố thứ 1, thứ 2 có bị chặn không; một sự cố có được ghi kết quả hai lần không | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-29 | Request đăng ký gửi kèm trường vai trò | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-30 | Request đăng nhập sai gửi thẳng tới server: phản hồi có phải giống nhau cả ở mã trạng thái không | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-31 | DI-1 áp cho kênh nào | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-32 | Nhiều trường cùng vượt độ dài thì sao | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-33 | Request tạo đơn có kèm trạng thái đích | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-34 | Số điện thoại vừa sai định dạng vừa dài hơn độ dài ở §4.2 (ví dụ 11 chữ số) thì báo lỗi định dạng hay lỗi vượt độ dài | Đã chốt 24/12/2026, ghi vào bản 1.1 |
-| C-35 | Order.Done.Success (hiển thị thông báo thành công) là một bước của giao dịch Order.Done nhưng chạy sau khi đơn đã lưu; lỗi ở bước này có phải hoàn tác đơn không | Đã chốt 24/12/2026, ghi vào bản 1.1 |
-| C-36 | Độ dài ở §4.2 đếm theo đơn vị nào (ký tự, code point hay byte), và đếm trước hay sau khi bỏ khoảng trắng hai đầu | Đã chốt 24/12/2026, ghi vào bản 1.1 |
-| C-37 | Request gửi yêu cầu hoàn hàng kèm trạng thái đích khác "Chờ duyệt" thì hệ thống từ chối hay bỏ qua trạng thái đó | Đã chốt 24/12/2026, ghi vào bản 1.1 |
+| C-16 | Đơn có hai dòng cùng một sản phẩm thì hệ thống xử lý thế nào | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-17 | Thiếu nhiều trường bắt buộc cùng lúc thì chỉ ra một trường hay tất cả | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-18 | Admin lưu phân công khi chưa chọn Shipper | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-19 | Customer thấy những trường nào của một bản ghi lịch sử trạng thái | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-20 | Người dùng không đồng ý ở bước xác nhận thì sao | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-21 | Sau khi kết nối lại, màn hình có tự cập nhật không, lịch sử trạng thái có cập nhật không | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-22 | Mật khẩu chỉ gồm khoảng trắng, trong khi §4.2 cho phép mọi ký tự | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-23 | Email có được bỏ khoảng trắng hai đầu trước khi kiểm định dạng không | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-24 | Mật khẩu có phân biệt chữ hoa, chữ thường không; đăng nhập khi để trống email hoặc mật khẩu thì sao | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-25 | Gửi yêu cầu hoàn hàng sai nhiều điều kiện cùng lúc thì báo lỗi nào | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-26 | Có mô tả kèm một lý do khác "Khác" thì sao | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-27 | Mốc 15 ngày tính chính xác tới phút hay tới giây | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-28 | Đơn đã có 3 sự cố "Giao không thành công": ghi kết quả cho sự cố thứ 1, thứ 2 có bị chặn không; một sự cố có được ghi kết quả hai lần không | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-29 | Request đăng ký gửi kèm trường vai trò | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-30 | Request đăng nhập sai gửi thẳng tới server: phản hồi có phải giống nhau cả ở mã trạng thái không | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-31 | DI-1 áp cho kênh nào | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-32 | Nhiều trường cùng vượt độ dài thì sao | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-33 | Request tạo đơn có kèm trạng thái đích | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
+| C-34 | Số điện thoại vừa sai định dạng vừa dài hơn độ dài ở §4.2 (ví dụ 11 chữ số) thì báo lỗi định dạng hay lỗi vượt độ dài | Đã chốt 24/12/2026, đã ghi vào bản 1.1 |
+| C-35 | Order.Done.Success (hiển thị thông báo thành công) là một bước của giao dịch Order.Done nhưng chạy sau khi đơn đã lưu; lỗi ở bước này có phải hoàn tác đơn không | Đã chốt 24/12/2026, đã ghi vào bản 1.1 |
+| C-36 | Độ dài ở §4.2 đếm theo đơn vị nào (ký tự, code point hay byte), và đếm trước hay sau khi bỏ khoảng trắng hai đầu | Đã chốt 24/12/2026, đã ghi vào bản 1.1 |
+| C-37 | Request gửi yêu cầu hoàn hàng kèm trạng thái đích khác "Chờ duyệt" thì hệ thống từ chối hay bỏ qua trạng thái đó | Đã chốt 24/12/2026, đã ghi vào bản 1.1 |
+| C-38 | Customer thấy thông tin nào của Shipper được phân công (câu hỏi khi review #120, #121) | Đã chốt 26/12/2026, đã ghi vào bản 1.1 |
+| C-39 | Số điện thoại có được bỏ khoảng trắng hai đầu trước khi kiểm định dạng không (câu hỏi khi review #101) | Đã chốt 26/12/2026, đã ghi vào bản 1.1 |
 
 ## 10. Thuật ngữ (Phụ lục B) — cột: Thuật ngữ / Tiếng Anh / Từ Shopee tương ứng / Định nghĩa
 
