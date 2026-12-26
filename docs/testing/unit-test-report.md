@@ -4,7 +4,7 @@
 **Người thực hiện**: TV3 (`@binss-AUG` - Frontend) & TV4 (`@prime-2k12` - Backend)  
 **Phạm vi**: Mã nguồn giao diện (Frontend), ma trận quy tắc dùng chung và máy chủ (Backend) theo `Test Plan §6`  
 **Framework**: Vitest v2.1.9 | Node.js v20+ | TypeScript 5.6  
-**Mốc đo gần nhất**: 26/12/2026 trên `main` (`cd541ec`)  
+**Mốc đo gần nhất**: 26/12/2026 trên `main` (`deeaf23`)  
 
 ---
 
@@ -21,20 +21,20 @@ Báo cáo này tổng hợp kết quả thực thi bộ kiểm thử đơn vị 
 
 ## 2. Thống kê Tổng quan Kết quả Thực thi
 
-### 2.1. Tổng hợp chạy Vitest trên `main` (`cd541ec`, 26/12/2026)
+### 2.1. Tổng hợp chạy Vitest trên `main` (`deeaf23`, 26/12/2026)
 
 | Tổng số tệp kiểm thử | Tổng số Test Cases | Số lượng Đạt (Passed) | Số lượng Lỗi (Failed) | Tỷ lệ Đạt (%) | Thời gian thực thi |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **44 tệp** | **231 tests** | **231** | **0** | **100%** | **118,47 giây** |
+| **46 tệp** | **237 tests** | **237** | **0** | **100%** | **125,71 giây** |
 
 | Nhóm kiểm thử | Phụ trách | Số tệp | Chi tiết tệp | Số ca (Passed / Tổng) | Tỷ lệ Đạt |
 | :--- | :---: | :---: | :--- | :---: | :---: |
-| Frontend (màn hình, thành phần, API client, validation, realtime) | TV3 | 24 | 17 tệp `.tsx`, 7 tệp `.ts` | 111 / 111 | 100% |
+| Frontend (màn hình, thành phần, API client, validation, realtime) | TV3 | 25 | 18 tệp `.tsx`, 7 tệp `.ts` | 114 / 114 | 100% |
 | Ma trận quy tắc nghiệp vụ dùng chung (`domain-rules-matrix.test.ts`) | TV3 & TV4 | 1 | 1 tệp `.ts` | 20 / 20 | 100% |
-| Backend (HTTP router, storage, auth, SSE, seed, giả lỗi) | TV4 | 19 | 19 tệp `server-*.test.ts` | 100 / 100 | 100% |
-| **Tổng cộng** | **TV3 & TV4** | **44** | **17 `.tsx`, 27 `.ts`** | **231 / 231** | **100%** |
+| Backend (HTTP router, storage, auth, SSE, seed, giả lỗi) | TV4 | 20 | 20 tệp `server-*.test.ts` | 103 / 103 | 100% |
+| **Tổng cộng** | **TV3 & TV4** | **46** | **18 `.tsx`, 28 `.ts`** | **237 / 237** | **100%** |
 
-*(Số liệu đo ngày 26/12/2026 trên `main` `cd541ec` bằng `npm run build` (exit 0) và `npx vitest run --no-file-parallelism` (44/44 tệp, 231/231 tests đạt, 118,47 giây). Các lần đo trước gồm mốc 21/12/2026 trên `main` `fa9652b` với 40 tệp / 215 tests; từ mốc đó đến `cd541ec` bổ sung thêm 4 tệp / 16 tests từ các PR `#112` (`validation-unicode-length.test.ts`, 5 ca), `#113` (`server-unicode-length.test.ts`, 6 ca), `#115` (`server-order-broadcast-failure.test.ts`, 2 ca) và `#116` (`create-order-uncertain-error.test.tsx`, 3 ca). Không dùng kết quả unit test để thay kết quả System Test trong `docs/testing/system-test-cases.xlsx`.)*
+*(Số liệu đo ngày 26/12/2026 trên `main` `deeaf23` bằng `npm run build` (exit 0) và `npx vitest run --no-file-parallelism` (46/46 tệp, 237/237 tests đạt, 125,71 giây). Các lần đo trước gồm mốc 21/12/2026 trên `main` `fa9652b` với 40 tệp / 215 tests; từ mốc đó đến `deeaf23` bổ sung thêm 6 tệp / 22 tests từ các PR `#112` (`validation-unicode-length.test.ts`, 5 ca), `#113` (`server-unicode-length.test.ts`, 6 ca), `#115` (`server-order-broadcast-failure.test.ts`, 2 ca), `#116` (`create-order-uncertain-error.test.tsx`, 3 ca), `#120` (`timeline-actor-visibility.test.tsx`, 3 ca) và `#121` (`server-customer-actor-redaction.test.ts`, 3 ca). Không dùng kết quả unit test để thay kết quả System Test trong `docs/testing/system-test-cases.xlsx`.)*
 
 ### 2.2. Đối chiếu Workbook `docs/testing/unit-test-cases.xlsx` (mẫu Lab 2, phiên bản 1.3)
 
@@ -44,7 +44,7 @@ Workbook gồm **20 đơn vị** với tổng **119/119 UTCID Passed** (`0 Faile
 
 ---
 
-## 3. Ma trận Chi tiết Các Bài Kiểm Thử Backend (TV4 Phụ trách — 19 tệp, 100 tests)
+## 3. Ma trận Chi tiết Các Bài Kiểm Thử Backend (TV4 Phụ trách — 20 tệp, 103 tests)
 
 ### 3.1. Phân hệ Xác thực & Quản lý Người dùng (Khớp A73)
 *Tệp kiểm thử: `tests/unit/server-api-endpoints.test.ts`*
@@ -78,7 +78,7 @@ Workbook gồm **20 đơn vị** với tổng **119/119 UTCID Passed** (`0 Faile
 | 13 | `test_rejects_confirming_delivery_when_order_is_not_in_delivering_state` | Chặn cập nhật DELIVERED nếu đơn hàng chưa trong trạng thái DELIVERING | **PASS** |
 | 14 | `test_increments_failed_attempts_counter_when_shipper_reports_failed_delivery` | Shipper báo sự cố không giao được: tăng biến đếm số lần giao thất bại | **PASS** |
 | 15 | `test_allows_restarting_delivery_from_failed_state_when_under_max_attempts` | Cho phép giao lại từ trạng thái FAILED_DELIVERY khi số lần thất bại < 3 | **PASS** |
-| 16 | `test_transitions_returning_order_to_returned_to_seller_on_warehouse_receipt` | Kho xác nhận nhận lại hàng chuyển trạng thái từ RETURNING sang RETURNED_TO_SELLER | **PASS** |
+| 16 | `test_transitions_returning_order_to_returned_to_seller_on_warehouse_receipt` | Kho xác nhận nhận lại hàng chuyển trạng thái từ RETURNING sang RETURNED_TO_SELLER *(ca cũ tự gán trạng thái; bước gọi mã thật `storage.confirmReturnedShipment` và HTTP được kiểm ở `server-return-transitions.test.ts`)* | **PASS** |
 | 17 | `test_executes_shipment_assignment_and_status_transitions` | Kiểm thử tích hợp toàn bộ chu trình phân công, lấy hàng và giao hàng qua REST API | **PASS** |
 
 ### 3.4. Phân hệ Đổi trả Hàng hóa (Khớp A77)
@@ -124,7 +124,7 @@ Workbook gồm **20 đơn vị** với tổng **119/119 UTCID Passed** (`0 Faile
 - `tests/unit/server-sse-session.test.ts` (5 tests): kiểm logout với stream cookie-only và Bearer, giữ phiên khác cùng người dùng, từ chối kết nối lại bằng cookie cũ, đóng stream hết hạn và dọn timer khi ngắt kết nối, đóng toàn bộ hoặc ghi thất bại.
 - Kiểm thử trước sửa: 10/13 test mới thất bại đúng các lỗi cần sửa. Sau sửa và bổ sung test dọn timer: 14/14 test mới đạt; toàn bộ bộ test tại mốc đó đạt 140/140. `npm run build` đạt.
 
-### 3.8. Bảng tổng hợp đủ 19 tệp kiểm thử Backend trên `main` (`cd541ec`)
+### 3.8. Bảng tổng hợp đủ 20 tệp kiểm thử Backend trên `main` (`deeaf23`)
 
 | STT | Tệp kiểm thử | Số ca | Phạm vi kiểm tra chính | Kết quả |
 | :---: | :--- | :---: | :--- | :---: |
@@ -147,11 +147,12 @@ Workbook gồm **20 đơn vị** với tổng **119/119 UTCID Passed** (`0 Faile
 | 17 | `tests/unit/server-sse-session.test.ts` | 5 | Vòng đời phiên SSE, đăng xuất thu hồi cookie/token, dọn timer hết hạn | 5/5 PASS |
 | 18 | `tests/unit/server-tracking-and-return-window.test.ts` | 5 | Sinh mã vận đơn và `shipment.id` không trùng trong cùng mili-giây; mốc biên thời hạn hoàn hàng 15 ngày | 5/5 PASS |
 | 19 | `tests/unit/server-unicode-length.test.ts` | 6 | Đếm độ dài theo Unicode code point sau NFC ở server, chuẩn hóa NFC mật khẩu trong `auth.ts` | 6/6 PASS |
-| **Tổng** | **19 tệp Backend** | **100** | | **100/100 PASS** |
+| 20 | `tests/unit/server-customer-actor-redaction.test.ts` | 3 | Lọc bỏ `changedBy`, `changedByName`, `changedByEmail` khỏi lịch sử đơn ở API (`POST/GET /orders`, `GET /orders/:id`, `GET /shipments/track/:code`) và SSE trả cho Customer | 3/3 PASS |
+| **Tổng** | **20 tệp Backend** | **103** | | **103/103 PASS** |
 
 ---
 
-## 4. Ma trận Chi tiết Các Bài Kiểm Thử Frontend (TV3 Phụ trách — 24 tệp, 111 tests)
+## 4. Ma trận Chi tiết Các Bài Kiểm Thử Frontend (TV3 Phụ trách — 25 tệp, 114 tests)
 
 ### 4.1. Xác thực, Đăng ký và Phiên làm việc (Khớp A73)
 
@@ -196,7 +197,8 @@ Workbook gồm **20 đơn vị** với tổng **119/119 UTCID Passed** (`0 Faile
 | 22 | `tests/unit/textarea-resize.test.ts` | 5 | Tự co giãn chiều cao textarea theo `scrollHeight`, tính viền `border-box`, giới hạn chiều cao tối đa và thu gọn lại | 5/5 PASS |
 | 23 | `tests/unit/validation-and-date.test.ts` | 7 | Định dạng ngày giờ `dd/mm/yyyy HH:mm` (UTC+7), biên 15 ngày hoàn hàng, kiểm tra đăng nhập/đăng ký, dòng sản phẩm, người nhận và văn bản 500 ký tự | 7/7 PASS |
 | 24 | `tests/unit/validation-unicode-length.test.ts` | 5 | Đếm độ dài theo Unicode code point sau NFC (gồm NFD và emoji `\u{1F600}`), bỏ khoảng trắng hai đầu ở trường thường và giữ khoảng trắng ở mật khẩu | 5/5 PASS |
-| **Tổng** | **24 tệp Frontend** | **111** | **17 tệp `.tsx` + 7 tệp `.ts`** | **111/111 PASS** |
+| 25 | `tests/unit/timeline-actor-visibility.test.tsx` | 3 | Ẩn dòng người đổi trên `OrderStatusTimeline` khi người xem là Customer ở cả hai tab `OrderDetailPage` và `ShipmentTrackingPage`; giữ nguyên cho Admin | 3/3 PASS |
+| **Tổng** | **25 tệp Frontend** | **114** | **18 tệp `.tsx` + 7 tệp `.ts`** | **114/114 PASS** |
 
 ---
 
@@ -206,7 +208,7 @@ Workbook gồm **20 đơn vị** với tổng **119/119 UTCID Passed** (`0 Faile
    - Toàn bộ mã nguồn và tên test viết bằng tiếng Anh, mô tả rõ hành vi kiểm tra.
    - Không chứa ID SRS (`UC-`, `FR-`, `BR-`, `NFR-`, `TC-`) trong mã nguồn hay tên test; đối chiếu yêu cầu ghi trong tài liệu và workbook `docs/testing/unit-test-cases.xlsx`.
 2. **Độ bao phủ Unit Test và kiểm soát hồi quy**:
-   - Trên `main` (`cd541ec`), toàn bộ **44/44 tệp** và **231/231 ca** Vitest (gồm 111 ca Frontend của TV3, 20 ca ma trận quy tắc dùng chung và 100 ca Backend của TV4) đều đạt, `npm run build` đạt exit 0.
+   - Trên `main` (`deeaf23`), toàn bộ **46/46 tệp** và **237/237 ca** Vitest (gồm 114 ca Frontend của TV3, 20 ca ma trận quy tắc dùng chung và 103 ca Backend của TV4) đều đạt, `npm run build` đạt exit 0.
    - Workbook `docs/testing/unit-test-cases.xlsx` (phiên bản 1.3) ghi nhận đủ **119/119 UTCID Passed** cho cả 20 đơn vị (TV3 thực thi 9 đơn vị / 45 UTCID, TV4 thực thi 11 đơn vị / 74 UTCID).
 3. **Liên kết với Kiểm thử Hệ thống (System Test)**:
-   - Kết quả Unit Test không thay thế kết quả System Test; kết quả 423 System Test Cases (trên `main` `cd541ec`: 420/423 Pass, 3 Fail ở module RET đang chờ gộp kết quả chạy lại sau `#97` ở PR `#104`) được theo dõi riêng ở `docs/testing/system-test-cases.xlsx` và `docs/testing/system-test-report-ret-iss.md`.
+   - Kết quả Unit Test không thay thế kết quả System Test; kết quả **423/423 System Test Cases Pass** trên `main` (`deeaf23`, sau khi gộp `#104`) được theo dõi riêng ở `docs/testing/system-test-cases.xlsx` và `docs/testing/system-test-report-ret-iss.md`.
