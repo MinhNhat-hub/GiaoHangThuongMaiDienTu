@@ -65,7 +65,7 @@ class SseEventManager {
     return this.clients.size;
   }
 
-  // Redacts actor identity fields from order status change events sent to Customer subscribers.
+  // Redacts actor identity and shipper email fields from order status change events sent to Customer subscribers.
   private formatPayloadForClient(eventName: string, payload: unknown, client: SseClient): unknown {
     if (
       eventName === 'order.status_changed' &&
@@ -77,6 +77,11 @@ class SseEventManager {
       delete sanitized.changedBy;
       delete sanitized.changedByName;
       delete sanitized.changedByEmail;
+      if (sanitized.shipment && typeof sanitized.shipment === 'object') {
+        const sanitizedShipment = { ...(sanitized.shipment as Record<string, unknown>) };
+        delete sanitizedShipment.shipperEmail;
+        sanitized.shipment = sanitizedShipment;
+      }
       return sanitized;
     }
     return payload;

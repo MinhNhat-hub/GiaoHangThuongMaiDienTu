@@ -108,17 +108,24 @@ function authenticateEventStreamRequest(req: IncomingMessage): { token: string; 
   return undefined;
 }
 
-// Redacts actor identity fields from order status history before returning orders to Customer callers.
+// Redacts actor identity and shipper email fields before returning orders to Customer callers.
 function sanitizeOrderForCustomer(order: Order): Order {
-  if (!order.history) {
-    return order;
-  }
+  const sanitizedHistory = order.history
+    ? order.history.map((entry) => {
+        const { changedBy: _changedBy, changedByName: _changedByName, changedByEmail: _changedByEmail, ...rest } = entry;
+        return rest as Order['history'] extends Array<infer Item> ? Item : never;
+      })
+    : order.history;
+  const sanitizedShipment = order.shipment
+    ? (() => {
+        const { shipperEmail: _shipperEmail, ...restShipment } = order.shipment;
+        return restShipment;
+      })()
+    : order.shipment;
   return {
     ...order,
-    history: order.history.map((entry) => {
-      const { changedBy: _changedBy, changedByName: _changedByName, changedByEmail: _changedByEmail, ...rest } = entry;
-      return rest as Order['history'] extends Array<infer Item> ? Item : never;
-    }),
+    shipment: sanitizedShipment,
+    history: sanitizedHistory,
   };
 }
 
