@@ -65,6 +65,23 @@ class SseEventManager {
     return this.clients.size;
   }
 
+  // Redacts actor identity fields from order status change events sent to Customer subscribers.
+  private formatPayloadForClient(eventName: string, payload: unknown, client: SseClient): unknown {
+    if (
+      eventName === 'order.status_changed' &&
+      client.user?.role === 'Customer' &&
+      payload &&
+      typeof payload === 'object'
+    ) {
+      const sanitized = { ...(payload as Record<string, unknown>) };
+      delete sanitized.changedBy;
+      delete sanitized.changedByName;
+      delete sanitized.changedByEmail;
+      return sanitized;
+    }
+    return payload;
+  }
+
   // Dispatches an event to targeted user, role, or broadcasts to subscribers
   broadcast(
     eventName: string,
@@ -73,7 +90,6 @@ class SseEventManager {
   ): void {
     const targetUserId = typeof options === 'string' ? options : options?.targetUserId;
     const adminOnly = typeof options === 'object' ? Boolean(options?.adminOnly) : false;
-    const rawData = `event: ${eventName}\ndata: ${JSON.stringify(payload)}\n\n`;
 
     for (const client of this.clients) {
       if (client.res.writableEnded) {
@@ -95,6 +111,9 @@ class SseEventManager {
           continue;
         }
       }
+
+      const clientPayload = this.formatPayloadForClient(eventName, payload, client);
+      const rawData = `event: ${eventName}\ndata: ${JSON.stringify(clientPayload)}\n\n`;
 
       try {
         client.res.write(rawData);
