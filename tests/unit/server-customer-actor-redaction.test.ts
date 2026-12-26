@@ -118,6 +118,20 @@ describe('Customer order history and SSE actor redaction', () => {
       expect(entry.changedByEmail).toBeUndefined();
     }
 
+    const trackingNumber = custOrd1Json.data.shipment?.trackingNumber as string;
+    expect(trackingNumber).toBeTruthy();
+    const custTrackRes = await fetch(`${baseUrl}/shipments/track/${trackingNumber}`, {
+      headers: { Authorization: `Bearer ${customerToken}` },
+    });
+    expect(custTrackRes.status).toBe(200);
+    const custTrackJson = await custTrackRes.json();
+    expect((custTrackJson.data.history as StatusHistoryEntry[]).length).toBeGreaterThanOrEqual(2);
+    for (const entry of custTrackJson.data.history as StatusHistoryEntry[]) {
+      expect(entry.changedBy).toBeUndefined();
+      expect(entry.changedByName).toBeUndefined();
+      expect(entry.changedByEmail).toBeUndefined();
+    }
+
     const adminOrd1Res = await fetch(`${baseUrl}/orders/ord_1`, {
       headers: { Authorization: `Bearer ${adminToken}` },
     });
