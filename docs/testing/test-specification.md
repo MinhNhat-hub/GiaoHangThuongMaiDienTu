@@ -4,13 +4,14 @@ Soạn bởi TV1
 
 Nhóm 10 – SE113 Kiểm chứng phần mềm
 
-13/11/2026
+26/12/2026
 
 ## Lịch sử sửa đổi
 
 | **Tên** | **Ngày** | **Lý do thay đổi** | **Phiên bản** |
 |---|---|---|---|
 | TV1 | 13/11/2026 | Bản đầu tiên | 1.0 |
+| TV1 | 26/12/2026 | Cập nhật theo SRS 1.1 (94 ID): sửa kết quả mong đợi của 26 TC, thêm 20 TC, viết lại mục 5 | 1.1 |
 
 ## 1 Giới thiệu
 
@@ -22,12 +23,12 @@ Người đọc gồm các thành viên nhóm (TV1 đến TV4) và giảng viên
 
 ### 1.2 Phạm vi
 
-Tài liệu phủ 93 ID của SRS 1.0: 58 yêu cầu chức năng, 13 ngoại lệ và 22 yêu cầu phi chức năng hoặc ràng buộc, đúng danh sách ở mục 2 của Test Plan. Mọi điều kiện, dữ liệu và kết quả mong đợi lấy từ SRS, không lấy từ mã nguồn. Khi SRS không nêu một kết quả, dòng test chỉ ghi phần SRS đã nêu và không đặt thêm quy tắc. Các chỗ đó và TC bị ảnh hưởng: xem mục 5.
+Tài liệu phủ 94 ID của SRS 1.1: 59 yêu cầu chức năng, 13 ngoại lệ và 22 yêu cầu phi chức năng hoặc ràng buộc, đúng danh sách ở mục 2 của Test Plan. Mọi điều kiện, dữ liệu và kết quả mong đợi lấy từ SRS, không lấy từ mã nguồn. Khi SRS không nêu một kết quả, dòng test chỉ ghi phần SRS đã nêu và không đặt thêm quy tắc. TC kiểm các quyết định C-16 đến C-39 của nhóm: xem mục 5.
 
 ### 1.3 Tài liệu tham chiếu
 
-1. Nhóm 10. Đặc tả yêu cầu phần mềm (SRS) phiên bản 1.0.1, `docs/srs/SRS.md`. Nguồn của ID, tên trạng thái (Hình A.2), quy tắc BR-01 đến BR-07, độ dài ở mục 4.2 và các chỗ SRS chưa rõ ở Phụ lục C.
-2. Nhóm 10. Kế hoạch kiểm thử (Test Plan) phiên bản 1.1, `docs/test-plan/test_plan.md`. Nguồn của danh sách yêu cầu (mục 2), ma trận và bảng quyết định (mục 3.1.2), ma trận vai trò (mục 3.1.5), mã module và định dạng mã TC (mục 3.4).
+1. Nhóm 10. Đặc tả yêu cầu phần mềm (SRS) phiên bản 1.1, `docs/srs/SRS.md`. Nguồn của ID, tên trạng thái (Hình A.2), quy tắc BR-01 đến BR-07 và độ dài ở mục 4.2.
+2. Nhóm 10. Kế hoạch kiểm thử (Test Plan) phiên bản 1.2, `docs/test-plan/test_plan.md`. Nguồn của danh sách yêu cầu (mục 2), ma trận và bảng quyết định (mục 3.1.2), ma trận vai trò (mục 3.1.5), mã module và định dạng mã TC (mục 3.4).
 
 ### 1.4 Cách đọc
 
@@ -73,7 +74,7 @@ Bảng dưới đây là nguồn duy nhất của giá trị biên.
 | so khớp email | `"  An@Gmail.com "` trùng `an@gmail.com` | | Account.Register.Unique, Account.Login.Credentials |
 | mật khẩu | 8 và 64 ký tự | 7 và 65 ký tự | Account.Register.Password |
 | họ tên, tên người nhận | 1 và 100 ký tự | rỗng; chỉ khoảng trắng; 101 ký tự | Account.Register.Required, Order.Create.Required, DI-2 |
-| số điện thoại (cả hai loại) | `0123456789`, `0912345678` | 9 chữ số; 11 chữ số; `1912345678`; `09123a5678`; rỗng | Order.Create.Phone, Account.Register.Phone |
+| số điện thoại (cả hai loại) | `0123456789`; `0912345678`; `"  0912345678  "` | 9 chữ số; 11 chữ số; `1912345678`; `09123a5678`; rỗng | Order.Create.Phone, Account.Register.Phone |
 | địa chỉ giao | 1 và 255 ký tự | rỗng; chỉ khoảng trắng; 256 ký tự | Order.Create.Address, Order.Create.Required, DI-2 |
 | số lượng | 1; 2; 1000 | 0; -1; 1.5; chữ; rỗng | Order.Create.Quantity |
 | dòng sản phẩm | 1 dòng; 2 dòng khác sản phẩm | 0 dòng; 2 dòng cùng sản phẩm | Order.Create.Product, Order.Create.Required |
@@ -105,7 +106,7 @@ Phạm vi: 16 ID ở Test Plan mục 2.1.1 (`Order.*`, `1.0.E1`, `1.0.E2`).
 | TC-ORD-001 | `Order.Create.Product` | Customer A mở màn hình Tạo đơn hàng và xem danh sách sản phẩm | Dữ liệu mẫu sản phẩm (AS-3) | Hệ thống hiển thị danh sách sản phẩm của cửa hàng; Customer chọn được sản phẩm từ danh sách này | Phân vùng tương đương |
 | TC-ORD-002 | `Order.Create.Product` | Đơn một dòng sản phẩm; các trường khác như đơn cơ sở | Biên «dòng sản phẩm» · hợp lệ #1 | Hệ thống chấp nhận dòng sản phẩm: bước kiểm tra (bước 6) qua và hệ thống hiển thị lại đơn (bước 7) | Giá trị biên |
 | TC-ORD-003 | `Order.Create.Product` | Đơn hai dòng, hai sản phẩm khác nhau; các trường khác như đơn cơ sở | Biên «dòng sản phẩm» · hợp lệ #2 | Hệ thống chấp nhận cả hai dòng, mỗi sản phẩm một dòng; bước 6 qua và hệ thống hiển thị lại đơn gồm hai dòng | Giá trị biên |
-| TC-ORD-004 | `Order.Create.Product` | [Âm] Đơn hai dòng cùng một sản phẩm; các trường khác như đơn cơ sở | Biên «dòng sản phẩm» · không hợp lệ #2 | Hệ thống không cho đơn có hai dòng cùng một sản phẩm; đơn chưa được lưu | Giá trị biên |
+| TC-ORD-004 | `Order.Create.Product` | [Âm] Đơn hai dòng cùng một sản phẩm; các trường khác như đơn cơ sở | Biên «dòng sản phẩm» · không hợp lệ #2 | Hệ thống không cho đơn có hai dòng cùng một sản phẩm và chỉ ra dòng trùng; đơn chưa được lưu | Giá trị biên |
 | TC-ORD-005 | `Order.Create.Quantity` | Nhập số lượng cho dòng sản phẩm; các trường khác như đơn cơ sở | Biên «số lượng» · hợp lệ #1 | Hệ thống chấp nhận số lượng là số nguyên lớn hơn hoặc bằng 1; hiển thị lại đơn với số lượng đã nhập | Giá trị biên |
 | TC-ORD-006 | `Order.Create.Quantity` | Nhập số lượng cho dòng sản phẩm; các trường khác như đơn cơ sở | Biên «số lượng» · hợp lệ #2 | Hệ thống chấp nhận số lượng; hiển thị lại đơn với số lượng đã nhập | Giá trị biên |
 | TC-ORD-007 | `Order.Create.Quantity` | Nhập số lượng cho dòng sản phẩm, không có giới hạn trên; các trường khác như đơn cơ sở | Biên «số lượng» · hợp lệ #3 | Hệ thống chấp nhận số lượng; hiển thị lại đơn với số lượng đã nhập | Giá trị biên |
@@ -141,12 +142,12 @@ Phạm vi: 16 ID ở Test Plan mục 2.1.1 (`Order.*`, `1.0.E1`, `1.0.E2`).
 | TC-ORD-037 | `Order.Done.Store` | Customer xác nhận đơn cơ sở | Đơn cơ sở | Hệ thống gán mã đơn hàng duy nhất và lưu đơn với trạng thái "Chờ xác nhận" (T1) | Chuyển trạng thái |
 | TC-ORD-038 | `Order.Done.Store` | Customer xác nhận đơn hai dòng | Biên «dòng sản phẩm» · hợp lệ #2; các trường khác như đơn cơ sở | Hệ thống lưu đơn gồm hai dòng sản phẩm, người nhận và địa chỉ giao, với trạng thái "Chờ xác nhận" (T1) | Chuyển trạng thái |
 | TC-ORD-039 | `Order.Done.Store` | Customer A xác nhận hai đơn cơ sở liên tiếp | Hai đơn cơ sở | Hai đơn có hai mã đơn hàng khác nhau | Phân vùng tương đương |
-| TC-ORD-040 | `Order.Done.History` | Customer A xác nhận đơn cơ sở, rồi xem lịch sử trạng thái của đơn | Đơn cơ sở | Lịch sử có đúng một bản ghi: người đổi là Customer A, thời điểm dạng dd/MM/yyyy HH:mm giờ UTC+7, trạng thái cũ để trống, trạng thái mới "Chờ xác nhận" | Chuyển trạng thái |
-| TC-ORD-041 | `Order.Done.History` | Customer B xác nhận đơn cơ sở, rồi xem lịch sử trạng thái của đơn | Đơn cơ sở | Bản ghi đầu tiên có người đổi là Customer B, trạng thái cũ để trống, trạng thái mới "Chờ xác nhận" | Phân vùng tương đương |
+| TC-ORD-040 | `Order.Done.History` | Customer A xác nhận đơn cơ sở, rồi Admin 1 xem lịch sử trạng thái của đơn | Đơn cơ sở; Admin 1 | Lịch sử có đúng một bản ghi: người đổi là Customer A, thời điểm dạng dd/MM/yyyy HH:mm giờ UTC+7, trạng thái cũ để trống, trạng thái mới "Chờ xác nhận" | Chuyển trạng thái |
+| TC-ORD-041 | `Order.Done.History` | Customer B xác nhận đơn cơ sở, rồi Admin 1 xem lịch sử trạng thái của đơn | Đơn cơ sở; Admin 1 | Bản ghi đầu tiên có người đổi là Customer B, trạng thái cũ để trống, trạng thái mới "Chờ xác nhận" | Phân vùng tương đương |
 | TC-ORD-042 | `Order.Done.Success` | Customer xác nhận đơn cơ sở | Đơn cơ sở | Hệ thống hiển thị thông báo tạo đơn thành công kèm mã đơn hàng; mã này trùng mã của đơn vừa lưu | Phân vùng tương đương |
 | TC-ORD-043 | `Order.Done.Failure` | [Âm] Customer xác nhận đơn cơ sở; giả lỗi ở bước lưu đơn (Order.Done.Store) | Đơn cơ sở; giả lỗi do TV4 cung cấp | Hệ thống hoàn tác (rollback) giao dịch: không có bản ghi đơn và không có bản ghi lịch sử trạng thái | Giả lỗi lưu |
 | TC-ORD-044 | `Order.Done.Failure` | [Âm] Customer xác nhận đơn cơ sở; giả lỗi ở bước ghi lịch sử (Order.Done.History) sau khi lưu đơn | Đơn cơ sở; giả lỗi do TV4 cung cấp | Hệ thống hoàn tác giao dịch: không còn bản ghi đơn và không có bản ghi lịch sử trạng thái | Giả lỗi lưu |
-| TC-ORD-045 | `Order.Done.Failure` | [Âm] Customer xác nhận đơn cơ sở; giả lỗi ở bước hiển thị thông báo thành công (Order.Done.Success) | Đơn cơ sở; giả lỗi do TV4 cung cấp | Hệ thống hoàn tác giao dịch vì một bước của Order.Done lỗi: không còn bản ghi đơn và không có bản ghi lịch sử trạng thái | Giả lỗi lưu |
+| TC-ORD-045 | `Order.Done.Failure` | [Âm] Customer xác nhận đơn cơ sở; giả lỗi ở bước hiển thị thông báo thành công (Order.Done.Success), trước khi server trả kết quả | Đơn cơ sở; giả lỗi do TV4 cung cấp | Hệ thống hoàn tác giao dịch vì một bước của Order.Done lỗi trước khi server trả kết quả: không còn bản ghi đơn và không có bản ghi lịch sử trạng thái | Giả lỗi lưu |
 | TC-ORD-046 | `Order.Done.Reason` | [Âm] Customer xác nhận đơn cơ sở; giả lỗi ở bước lưu đơn | Đơn cơ sở; giả lỗi do TV4 cung cấp | Hệ thống báo Customer tạo đơn không thành công kèm lý do | Giả lỗi lưu |
 | TC-ORD-047 | `Order.Done.Reason` | [Âm] Customer xác nhận đơn cơ sở; giả lỗi ở bước ghi lịch sử | Đơn cơ sở; giả lỗi do TV4 cung cấp | Hệ thống báo Customer tạo đơn không thành công kèm lý do | Giả lỗi lưu |
 | TC-ORD-048 | `1.0.E1` | [Âm] Thiếu trường bắt buộc: để trống tên người nhận (bước 1) | Biên «họ tên, tên người nhận» · không hợp lệ #1; các trường khác như đơn cơ sở | Hệ thống chỉ ra trường bắt buộc còn thiếu: tên người nhận | Phân vùng tương đương |
@@ -157,10 +158,13 @@ Phạm vi: 16 ID ở Test Plan mục 2.1.1 (`Order.*`, `1.0.E1`, `1.0.E2`).
 | TC-ORD-053 | `1.0.E1` | [Âm] Sau khi hệ thống báo lỗi, Customer hủy thao tác tạo đơn (bước 2b) | Biên «họ tên, tên người nhận» · không hợp lệ #1; các trường khác như đơn cơ sở | Hệ thống kết thúc UC; đơn không được lưu | Chuyển trạng thái |
 | TC-ORD-054 | `1.0.E2` | [Âm] Lưu đơn thất bại ở bước lưu đơn | Đơn cơ sở; giả lỗi do TV4 cung cấp | Hệ thống hoàn tác mọi bước đã làm, báo Customer tạo đơn không thành công kèm lý do và kết thúc UC; đơn không được lưu | Giả lỗi lưu |
 | TC-ORD-055 | `1.0.E2` | [Âm] Lưu đơn thất bại ở bước ghi lịch sử, sau khi lưu đơn | Đơn cơ sở; giả lỗi do TV4 cung cấp | Hệ thống hoàn tác mọi bước đã làm, báo Customer tạo đơn không thành công kèm lý do và kết thúc UC; đơn không được lưu, không có trong danh sách đơn của Customer A | Giả lỗi lưu |
+| TC-ORD-056 | `Order.Create.Required` | [Âm] Để trống cùng lúc tên người nhận, số điện thoại người nhận và địa chỉ giao; dòng sản phẩm như đơn cơ sở | Biên «họ tên, tên người nhận» · không hợp lệ #1; Biên «số điện thoại (cả hai loại)» · không hợp lệ #5; Biên «địa chỉ giao» · không hợp lệ #1 | Hệ thống chỉ ra cả ba trường còn thiếu trong cùng một lần kiểm; đơn chưa được lưu | Phân vùng tương đương |
+| TC-ORD-057 | `Order.Create.Phone` | Nhập số điện thoại người nhận có khoảng trắng hai đầu; các trường khác như đơn cơ sở | Biên «số điện thoại (cả hai loại)» · hợp lệ #3 | Hệ thống chấp nhận số điện thoại, vì quy tắc được kiểm sau khi bỏ khoảng trắng hai đầu; hiển thị lại đơn | Phân vùng tương đương |
+| TC-ORD-058 | `Order.Done.Success` | Customer A xác nhận đơn cơ sở; server đã lưu đơn nhưng trình duyệt không hiển thị được thông báo thành công; Customer A mở lại danh sách đơn | Đơn cơ sở; chặn phản hồi ở trình duyệt sau khi server đã xử lý request | Hệ thống giữ đơn: danh sách của Customer A có đơn đó ở "Chờ xác nhận"; lịch sử trạng thái có một bản ghi | Chặn phản hồi ở trình duyệt |
 
 ### 3.2 TRK – Theo dõi tình trạng vận chuyển (FE-2)
 
-Phạm vi: 16 ID ở Test Plan mục 2.1.2 (`Track.*`, `2.0.E1`, `4.0.E1`).
+Phạm vi: 17 ID ở Test Plan mục 2.1.2 (`Track.*`, `2.0.E1`, `4.0.E1`).
 
 | TC | Mã SRS | Điều kiện test | Dữ liệu | Kết quả mong đợi | Kỹ thuật |
 |---|---|---|---|---|---|
@@ -201,17 +205,20 @@ Phạm vi: 16 ID ở Test Plan mục 2.1.2 (`Track.*`, `2.0.E1`, `4.0.E1`).
 | TC-TRK-035 | `Track.View.List` | Customer C vừa đăng ký, chưa tạo đơn, mở danh sách | Customer C | Danh sách đơn của Customer C không có đơn nào | Phân vùng tương đương |
 | TC-TRK-036 | `Track.View.Current` | Customer A chọn đơn vừa tạo | D1 "Chờ xác nhận" | Hệ thống hiển thị trạng thái hiện tại "Chờ xác nhận" | Chuyển trạng thái |
 | TC-TRK-037 | `Track.View.Current` | Customer A chọn đơn đã đi qua T2, T3, T4 | D1 "Đã giao" | Hệ thống hiển thị trạng thái hiện tại "Đã giao", không phải trạng thái cũ | Chuyển trạng thái |
-| TC-TRK-038 | `Track.View.History` | Customer A chọn đơn mới tạo, chưa đổi trạng thái | D1 "Chờ xác nhận" | Lịch sử có một bản ghi, trạng thái cũ để trống, trạng thái mới "Chờ xác nhận" | Giá trị biên |
-| TC-TRK-039 | `Track.View.History` | Customer A chọn đơn đã đi qua T2, T3, T4 | D1 "Đã giao" | Lịch sử theo thứ tự thời gian từ cũ đến mới: "Chờ xác nhận", "Chờ lấy hàng", "Đang giao", "Đã giao"; mỗi bản ghi có thời điểm dạng dd/MM/yyyy HH:mm giờ UTC+7 | Phân vùng tương đương |
-| TC-TRK-040 | `Track.View.History` | Customer A chọn đơn có giao không thành công rồi giao lại (T5, T6) | D1 "Đã giao" sau một lần giao không thành công | Lịch sử theo thứ tự từ cũ đến mới, mỗi lần đổi trạng thái là một bản ghi, kể cả khi "Đang giao" xuất hiện hai lần | Phân vùng tương đương |
+| TC-TRK-038 | `Track.View.History` | Customer A chọn đơn mới tạo, chưa đổi trạng thái | D1 "Chờ xác nhận" | Lịch sử có một bản ghi, trạng thái cũ để trống, trạng thái mới "Chờ xác nhận"; không hiển thị người đổi | Giá trị biên |
+| TC-TRK-039 | `Track.View.History` | Customer A chọn đơn đã đi qua T2, T3, T4 | D1 "Đã giao" | Lịch sử theo thứ tự thời gian từ cũ đến mới: "Chờ xác nhận", "Chờ lấy hàng", "Đang giao", "Đã giao"; mỗi bản ghi có thời điểm dạng dd/MM/yyyy HH:mm giờ UTC+7, trạng thái cũ và trạng thái mới, không hiển thị người đổi | Phân vùng tương đương |
+| TC-TRK-040 | `Track.View.History` | Customer A chọn đơn có giao không thành công rồi giao lại (T5, T6) | D1 "Đã giao" sau một lần giao không thành công | Lịch sử theo thứ tự từ cũ đến mới, mỗi lần đổi trạng thái là một bản ghi, kể cả khi "Đang giao" xuất hiện hai lần; không hiển thị người đổi | Phân vùng tương đương |
 | TC-TRK-041 | `Track.Admin.List` | Admin 1 mở danh sách đơn hàng; có đơn của nhiều Customer ở đủ 9 trạng thái | Dữ liệu seed: đơn ở 9 trạng thái | Danh sách gồm đơn ở mọi trạng thái, mỗi đơn kèm trạng thái hiện tại | Phân vùng tương đương |
 | TC-TRK-042 | `Track.Admin.List` | Shipper A chuyển D1 sang "Đang giao"; Admin 1 mở lại danh sách | D1 "Chờ lấy hàng"; Shipper A; Admin 1 | Đơn D1 hiển thị với trạng thái hiện tại "Đang giao" | Chuyển trạng thái |
 | TC-TRK-043 | `2.0.E1` | [Âm] Admin 1 và Admin 2 cùng mở đơn D1; Admin 1 lưu phân công cho Shipper A, sau đó Admin 2 lưu phân công cho Shipper B | D1 "Chờ xác nhận"; Admin 1, Admin 2; Shipper A, Shipper B | Hệ thống từ chối lần lưu của Admin 2 và báo lý do (xem BR-01, Track.Update.Valid); D1 vẫn ở "Chờ lấy hàng" | Hai phiên song song |
 | TC-TRK-044 | `2.0.E1` | [Âm] Admin 1 gửi request trực tiếp phân công đơn đã ở "Chờ lấy hàng" | D1 "Chờ lấy hàng"; Admin 1; Shipper B | Hệ thống từ chối và báo lý do; D1 vẫn ở "Chờ lấy hàng" | Request trực tiếp |
 | TC-TRK-045 | `2.0.E1` | [Âm] Admin 1 gửi request trực tiếp phân công đơn đã ở "Đã giao" | D1 "Đã giao"; Admin 1; Shipper A | Hệ thống từ chối và báo lý do; D1 vẫn ở "Đã giao" | Request trực tiếp |
-| TC-TRK-046 | `4.0.E1` | [Âm] Customer A đang mở màn hình Theo dõi vận chuyển, mất kết nối; trong lúc đó Shipper A chuyển D1 sang "Đang giao"; Customer A kết nối lại (xem ROB-1) | D1 "Chờ lấy hàng"; Customer A; Shipper A | Màn hình hiển thị trạng thái mới nhất "Đang giao" | Ngắt rồi nối lại kết nối |
-| TC-TRK-047 | `4.0.E1` | [Âm] Customer A mất kết nối; trong lúc đó Shipper A đổi D1 hai lần, sang "Đang giao" rồi "Đã giao"; Customer A kết nối lại | D1 "Chờ lấy hàng"; Customer A; Shipper A | Màn hình hiển thị trạng thái mới nhất "Đã giao", kể cả thay đổi xảy ra lúc mất kết nối | Ngắt rồi nối lại kết nối |
-| TC-TRK-048 | `4.0.E1` | [Âm] Customer A mất kết nối rồi kết nối lại, không có thay đổi nào trong lúc mất kết nối | D1 "Đang giao"; Customer A | Màn hình hiển thị trạng thái hiện tại "Đang giao", không đổi | Ngắt rồi nối lại kết nối |
+| TC-TRK-046 | `4.0.E1` | [Âm] Customer A đang mở màn hình Theo dõi vận chuyển, mất kết nối; trong lúc đó Shipper A chuyển D1 sang "Đang giao"; Customer A kết nối lại (xem ROB-1) | D1 "Chờ lấy hàng"; Customer A; Shipper A | Màn hình tự hiển thị trạng thái mới nhất "Đang giao" và lịch sử có bản ghi mới, không cần tải lại trang | Ngắt rồi nối lại kết nối |
+| TC-TRK-047 | `4.0.E1` | [Âm] Customer A mất kết nối; trong lúc đó Shipper A đổi D1 hai lần, sang "Đang giao" rồi "Đã giao"; Customer A kết nối lại | D1 "Chờ lấy hàng"; Customer A; Shipper A | Màn hình tự hiển thị trạng thái mới nhất "Đã giao" và lịch sử có đủ hai bản ghi mới, kể cả thay đổi xảy ra lúc mất kết nối, không cần tải lại trang | Ngắt rồi nối lại kết nối |
+| TC-TRK-048 | `4.0.E1` | [Âm] Customer A mất kết nối rồi kết nối lại, không có thay đổi nào trong lúc mất kết nối | D1 "Đang giao"; Customer A | Màn hình hiển thị trạng thái hiện tại "Đang giao" và lịch sử không đổi, không cần tải lại trang | Ngắt rồi nối lại kết nối |
+| TC-TRK-049 | `Track.Assign.Shipper` | [Âm] Admin 1 chọn đơn D1, không chọn Shipper nào rồi lưu phân công | D1 "Chờ xác nhận"; không chọn Shipper; Admin 1 | Hệ thống từ chối và chỉ ra phải chọn Shipper; D1 vẫn ở "Chờ xác nhận" và chưa có vận đơn | Phân vùng tương đương |
+| TC-TRK-050 | `Track.View.Shipper` | Customer A xem đơn D1 đã được phân công cho Shipper A | D1 "Chờ lấy hàng" phân công cho Shipper A; Customer A | Hệ thống hiển thị họ tên của Shipper A | Phân vùng tương đương |
+| TC-TRK-051 | `Track.View.Shipper` | Customer A xem danh sách đơn, chi tiết và màn hình theo dõi của đơn D1, rồi nhận cập nhật real-time khi Shipper A chuyển D1 sang "Đang giao"; kiểm nội dung hiển thị và dữ liệu server gửi cho Customer A | D1 "Chờ lấy hàng" phân công cho Shipper A; Customer A | Không màn hình, phản hồi hay cập nhật real-time nào gửi cho Customer A chứa email của Shipper A | Kiểm phản hồi của server |
 
 ### 3.3 RET – Hoàn hàng (FE-3)
 
@@ -319,6 +326,9 @@ Phạm vi: 16 ID ở Test Plan mục 2.1.3 (`Return.*`, `5.0.E1` đến `5.0.E4`
 | TC-RET-098 | `6.0.E1` | [Âm] Admin 1 gửi thẳng request chấp nhận yêu cầu đang "Đã chấp nhận" | Yêu cầu "Đã chấp nhận"; Admin 1 | Hệ thống từ chối và báo lý do (xem BR-01, Return.Review.Valid); yêu cầu vẫn ở "Đã chấp nhận" | Request trực tiếp |
 | TC-RET-099 | `6.0.E1` | [Âm] Admin 1 gửi thẳng request từ chối yêu cầu đang "Hoàn tất", kèm lý do từ chối hợp lệ | Yêu cầu "Hoàn tất"; lý do từ chối Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · hợp lệ #1; Admin 1 | Hệ thống từ chối và báo lý do; yêu cầu vẫn ở "Hoàn tất" | Request trực tiếp |
 | TC-RET-100 | `6.0.E1` | [Âm] Admin 1 gửi thẳng request chấp nhận yêu cầu đang "Bị từ chối" có lý do "Hàng lỗi / hư hỏng" | D1 "Đã giao", yêu cầu "Bị từ chối", lý do "Hàng lỗi / hư hỏng"; Admin 1 | Hệ thống từ chối và báo lý do; yêu cầu vẫn ở "Bị từ chối"; D1 vẫn ở "Đã giao" | Request trực tiếp |
+| TC-RET-101 | `5.0.E1` | [Âm] Customer A gửi yêu cầu cho đơn D1 vừa không ở "Đã giao" vừa đã có yêu cầu hoàn hàng | D1 "Hư hỏng" sau khi Admin 1 chấp nhận yêu cầu có lý do "Hàng lỗi / hư hỏng" (T11); Customer A | Hệ thống chỉ báo lỗi về trạng thái đơn (BR-02), không báo lỗi đã có yêu cầu; không có yêu cầu mới nào được lưu | Bảng quyết định |
+| TC-RET-102 | `5.0.E2` | [Âm] Customer A gửi yêu cầu cho đơn D1 vừa quá thời hạn vừa đã có yêu cầu hoàn hàng | D1 "Đã giao" dựng bằng dữ liệu seed, đã có yêu cầu "Bị từ chối"; Biên «thời hạn hoàn hàng» · không hợp lệ #1; Customer A | Hệ thống chỉ báo đơn đã quá thời hạn (BR-03), không báo lỗi đã có yêu cầu; không có yêu cầu mới nào được lưu | Bảng quyết định |
+| TC-RET-103 | `Return.Request.Reason` | Customer A chọn lý do "Hàng lỗi / hư hỏng", có nhập mô tả, rồi gửi | D1 "Đã giao", còn trong thời hạn; lý do "Hàng lỗi / hư hỏng"; mô tả Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · hợp lệ #1 | Hệ thống lưu yêu cầu với lý do "Hàng lỗi / hư hỏng" kèm mô tả đã nhập | Phân vùng tương đương |
 
 ### 3.4 ISS – Xử lý ngoại lệ (FE-4)
 
@@ -377,7 +387,7 @@ Phạm vi: 14 ID ở Test Plan mục 2.1.4 (`Issue.*`, `3.0.E1` đến `3.0.E3`,
 | TC-ISS-049 | `Issue.Resolve.LostStore` | Admin 2 xác nhận thất lạc một đơn khác | D2 "Đang giao"; Admin 2 | Sự cố "Thất lạc" của D2 có người báo là Admin 2; mã sự cố khác mã sự cố của D1 | Phân vùng tương đương |
 | TC-ISS-050 | `Issue.Resolve.LostStore` | Admin 1 xác nhận thất lạc D1; so với sự cố "Thất lạc" do Shipper A báo cho đơn khác | D1 và D3 "Đang giao"; Admin 1 xác nhận D1, Shipper A báo D3 | Sự cố của D1 có người báo là Admin 1; sự cố của D3 có người báo là Shipper A | Phân vùng tương đương |
 | TC-ISS-051 | `Issue.Resolve.LostStatus` | Admin 1 xác nhận thất lạc đơn D1 "Đang giao" | D1 "Đang giao"; Admin 1 | Hệ thống chuyển D1 từ "Đang giao" sang "Thất lạc" (T10) | Chuyển trạng thái |
-| TC-ISS-052 | `Issue.Resolve.LostStatus` | Admin 1 xác nhận thất lạc đơn D1, rồi Customer A xem trạng thái đơn | D1 "Đang giao"; Admin 1; Customer A | Trạng thái hiện tại của D1 mà Customer A thấy là "Thất lạc"; lịch sử có bản ghi người đổi Admin 1, trạng thái cũ "Đang giao", trạng thái mới "Thất lạc" (cùng nội dung với TC-TRK-031) | Chuyển trạng thái |
+| TC-ISS-052 | `Issue.Resolve.LostStatus` | Admin 1 xác nhận thất lạc đơn D1, rồi Customer A xem trạng thái đơn và Admin 1 xem lịch sử trạng thái | D1 "Đang giao"; Admin 1; Customer A | Trạng thái hiện tại của D1 mà Customer A thấy là "Thất lạc"; lịch sử mà Admin 1 xem có bản ghi người đổi Admin 1, trạng thái cũ "Đang giao", trạng thái mới "Thất lạc" (cùng nội dung với TC-TRK-031) | Chuyển trạng thái |
 | TC-ISS-053 | `Issue.Resolve.Result` | Admin 1 ghi kết quả xử lý cho sự cố "Hàng hỏng" của D1 | D1 "Hư hỏng"; sự cố "Hàng hỏng" chưa có kết quả; kết quả xử lý Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · hợp lệ #1 | Hệ thống lưu kết quả đúng như đã nhập, chỉ ghi nhận, không xử lý tiền (BR-07); sự cố không còn trong danh sách sự cố chưa có kết quả | Giá trị biên |
 | TC-ISS-054 | `Issue.Resolve.Result` | Admin 1 ghi kết quả xử lý cho sự cố "Hàng hỏng" của D1 | D1 "Hư hỏng"; sự cố "Hàng hỏng" chưa có kết quả; kết quả xử lý Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · hợp lệ #2 | Hệ thống lưu toàn bộ kết quả đúng như đã nhập, chỉ ghi nhận, không xử lý tiền (BR-07) | Giá trị biên |
 | TC-ISS-055 | `Issue.Resolve.Result` | [Âm] Admin 1 để trống kết quả xử lý cho sự cố "Hàng hỏng" của D1 | D1 "Hư hỏng"; sự cố "Hàng hỏng" chưa có kết quả; kết quả xử lý Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · không hợp lệ #1 | Hệ thống không lưu kết quả vì kết quả bắt buộc và không được rỗng; sự cố vẫn trong danh sách sự cố chưa có kết quả | Giá trị biên |
@@ -386,8 +396,8 @@ Phạm vi: 14 ID ở Test Plan mục 2.1.4 (`Issue.*`, `3.0.E1` đến `3.0.E3`,
 | TC-ISS-058 | `Issue.Resolve.Result` | [Âm] Admin 1 gửi thẳng request ghi kết quả rỗng cho sự cố "Hàng hỏng" của D1 | D1 "Hư hỏng"; sự cố "Hàng hỏng" chưa có kết quả; kết quả xử lý Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · không hợp lệ #1; Admin 1 | Hệ thống không lưu kết quả; sự cố vẫn chưa có kết quả | Request trực tiếp |
 | TC-ISS-059 | `Issue.Resolve.Result` | Admin 1 ghi kết quả xử lý cho sự cố "Thất lạc" của đơn D1 do Shipper A báo | D1 "Thất lạc"; sự cố "Thất lạc" chưa có kết quả; kết quả xử lý Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · hợp lệ #1 | Hệ thống lưu kết quả (bước 5), không cần chuyển trạng thái đơn trước | Bảng quyết định |
 | TC-ISS-060 | `Issue.Resolve.Result` | Admin 1 ghi kết quả xử lý cho sự cố "Thất lạc" do chính Admin 1 xác nhận (luồng 7.1) | D1 "Thất lạc"; sự cố "Thất lạc" người báo là Admin 1; kết quả xử lý Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · hợp lệ #1 | Hệ thống lưu kết quả; sự cố không còn trong danh sách | Bảng quyết định |
-| TC-ISS-061 | `Issue.Resolve.Result` | [Âm] Admin 1 ghi kết quả cho sự cố "Giao không thành công" của đơn đã đủ số lần nhưng chưa chuyển sang "Đang hoàn hàng" | D1 "Giao không thành công" có 3 sự cố "Giao không thành công"; kết quả xử lý Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · hợp lệ #1; Biên «số lần giao không thành công» · không hợp lệ #1 | Hệ thống từ chối ghi kết quả: Admin phải chuyển D1 sang "Đang hoàn hàng" (T7) trước (BR-06); sự cố vẫn chưa có kết quả | Bảng quyết định |
-| TC-ISS-062 | `Issue.Resolve.Result` | [Âm] Admin 1 gửi thẳng request ghi kết quả cho sự cố "Giao không thành công" của đơn đã đủ số lần nhưng chưa chuyển sang "Đang hoàn hàng" | D1 "Giao không thành công" có 3 sự cố "Giao không thành công"; kết quả xử lý Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · hợp lệ #1; Admin 1; Biên «số lần giao không thành công» · không hợp lệ #1 | Hệ thống từ chối ghi kết quả; sự cố vẫn chưa có kết quả; D1 vẫn ở "Giao không thành công" | Request trực tiếp |
+| TC-ISS-061 | `Issue.Resolve.Result` | [Âm] Admin 1 lần lượt ghi kết quả cho từng sự cố trong ba sự cố "Giao không thành công" của đơn đã đủ số lần nhưng chưa chuyển sang "Đang hoàn hàng" | D1 "Giao không thành công" có 3 sự cố "Giao không thành công"; kết quả xử lý Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · hợp lệ #1; Biên «số lần giao không thành công» · không hợp lệ #1 | Hệ thống từ chối cả ba lần ghi kết quả: Admin phải chuyển D1 sang "Đang hoàn hàng" (T7) trước (BR-06); cả ba sự cố vẫn chưa có kết quả | Bảng quyết định |
+| TC-ISS-062 | `Issue.Resolve.Result` | [Âm] Admin 1 lần lượt gửi thẳng request ghi kết quả cho từng sự cố trong ba sự cố "Giao không thành công" của đơn đã đủ số lần nhưng chưa chuyển sang "Đang hoàn hàng" | D1 "Giao không thành công" có 3 sự cố "Giao không thành công"; kết quả xử lý Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · hợp lệ #1; Admin 1; Biên «số lần giao không thành công» · không hợp lệ #1 | Hệ thống từ chối cả ba request; cả ba sự cố vẫn chưa có kết quả; D1 vẫn ở "Giao không thành công" | Request trực tiếp |
 | TC-ISS-063 | `Issue.Resolve.Result` | Admin 1 chuyển D1 sang "Đang hoàn hàng" (bước 4, T7) rồi ghi kết quả xử lý cho sự cố "Giao không thành công" của D1 | D1 "Giao không thành công" có 3 sự cố "Giao không thành công"; kết quả xử lý Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · hợp lệ #1; Biên «số lần giao không thành công» · không hợp lệ #1 (phần T7 hợp lệ) | D1 sang "Đang hoàn hàng" (T7); hệ thống lưu kết quả và sự cố không còn trong danh sách | Bảng quyết định |
 | TC-ISS-064 | `Issue.Resolve.Result` | Admin 1 ghi kết quả xử lý cho sự cố "Giao không thành công" khi D1 mới có 2 sự cố | D1 "Giao không thành công" có 2 sự cố "Giao không thành công"; kết quả xử lý Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · hợp lệ #1; Biên «số lần giao không thành công» · không hợp lệ #2 | Hệ thống lưu kết quả (bước 5); D1 vẫn ở "Giao không thành công" | Bảng quyết định |
 | TC-ISS-065 | `Issue.Resolve.Result` | Admin 1 ghi kết quả xử lý cho sự cố "Giao không thành công" của đơn Shipper đã giao lại | D1 "Đang giao" sau T6 (đã có 1 sự cố "Giao không thành công"); kết quả xử lý Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · hợp lệ #1 | Hệ thống lưu kết quả (bước 5), vì đơn không còn ở "Giao không thành công" | Bảng quyết định |
@@ -396,6 +406,7 @@ Phạm vi: 14 ID ở Test Plan mục 2.1.4 (`Issue.*`, `3.0.E1` đến `3.0.E3`,
 | TC-ISS-068 | `7.0.E1` | [Âm] Admin 1 gửi thẳng request chuyển D1 sang "Đang hoàn hàng" khi D1 mới có 2 sự cố | D1 "Giao không thành công" có 2 sự cố "Giao không thành công"; Admin 1; Biên «số lần giao không thành công» · không hợp lệ #2 | Hệ thống từ chối và báo lý do; D1 vẫn ở "Giao không thành công" và lịch sử của D1 không có bản ghi mới | Request trực tiếp |
 | TC-ISS-069 | `7.0.E1` | Sau khi 7.0.E1 từ chối, Admin 1 ghi kết quả xử lý cho sự cố (bước 5) | D1 "Giao không thành công" có 2 sự cố "Giao không thành công"; kết quả xử lý Biên «mô tả lý do ("Khác"), lý do từ chối, kết quả xử lý» · hợp lệ #1 | Hệ thống lưu kết quả; D1 vẫn ở "Giao không thành công" | Chuyển trạng thái |
 | TC-ISS-070 | `7.0.E1` | Admin 1 yêu cầu chuyển trả lại khi D1 đã đủ 3 sự cố (không còn là ngoại lệ) | D1 "Giao không thành công" có 3 sự cố "Giao không thành công"; Admin 1; Biên «số lần giao không thành công» · không hợp lệ #1 (phần T7 hợp lệ) | Hệ thống không báo 7.0.E1: D1 sang "Đang hoàn hàng" (T7) | Giá trị biên |
+| TC-ISS-071 | `Issue.Resolve.Result` | [Âm] Admin 1 gửi thẳng request ghi kết quả lần thứ hai cho một sự cố đã có kết quả | D1 "Hư hỏng"; sự cố "Hàng hỏng" đã có kết quả; kết quả mới khác kết quả đã lưu; Admin 1 | Hệ thống từ chối, vì mỗi sự cố chỉ được ghi kết quả một lần; kết quả đã lưu không đổi | Request trực tiếp |
 
 ### 3.5 ACC – Tài khoản
 
@@ -440,8 +451,8 @@ Phạm vi: 9 ID ở Test Plan mục 2.1.5 (`Account.*`). **Đăng ký cơ sở**
 | TC-ACC-035 | `Account.Register.Phone` | [Âm] Đăng ký với số điện thoại sai quy tắc; các trường khác như đăng ký cơ sở | Biên «số điện thoại (cả hai loại)» · không hợp lệ #3 | Hệ thống chỉ ra trường số điện thoại sai quy tắc (đúng 10 chữ số, bắt đầu bằng chữ số 0); tài khoản chưa được tạo | Giá trị biên |
 | TC-ACC-036 | `Account.Register.Phone` | [Âm] Đăng ký với số điện thoại sai quy tắc; các trường khác như đăng ký cơ sở | Biên «số điện thoại (cả hai loại)» · không hợp lệ #4 | Hệ thống chỉ ra trường số điện thoại sai quy tắc (đúng 10 chữ số, bắt đầu bằng chữ số 0); tài khoản chưa được tạo | Giá trị biên |
 | TC-ACC-037 | `Account.Register.Role` | Người dùng đăng ký bằng đăng ký cơ sở, rồi đăng nhập | Tài khoản vừa tạo từ đăng ký cơ sở | Tài khoản có vai trò Customer: người dùng thấy các màn hình và thao tác của Customer, không thấy của Admin hay Shipper | Phân vùng tương đương |
-| TC-ACC-038 | `Account.Register.Role` | [Âm] Gửi thẳng request đăng ký kèm trường vai trò là Admin | Đăng ký cơ sở và thêm trường vai trò "Admin" vào request | Nếu hệ thống tạo tài khoản thì tài khoản có vai trò Customer (mọi tài khoản tạo qua đăng ký có vai trò Customer); không có tài khoản Admin nào được tạo | Request trực tiếp |
-| TC-ACC-039 | `Account.Register.Role` | [Âm] Gửi thẳng request đăng ký kèm trường vai trò là Shipper | Đăng ký cơ sở và thêm trường vai trò "Shipper" vào request | Nếu hệ thống tạo tài khoản thì tài khoản có vai trò Customer; không có tài khoản Shipper nào được tạo | Request trực tiếp |
+| TC-ACC-038 | `Account.Register.Role` | [Âm] Gửi thẳng request đăng ký kèm trường vai trò là Admin | Đăng ký cơ sở và thêm trường vai trò "Admin" vào request | Hệ thống bỏ qua trường vai trò và tạo tài khoản có vai trò Customer (mọi tài khoản tạo qua đăng ký có vai trò Customer); không có tài khoản Admin nào được tạo | Request trực tiếp |
+| TC-ACC-039 | `Account.Register.Role` | [Âm] Gửi thẳng request đăng ký kèm trường vai trò là Shipper | Đăng ký cơ sở và thêm trường vai trò "Shipper" vào request | Hệ thống bỏ qua trường vai trò và tạo tài khoản có vai trò Customer; không có tài khoản Shipper nào được tạo | Request trực tiếp |
 | TC-ACC-040 | `Account.Login.Credentials` | Customer A đăng nhập bằng email và mật khẩu đúng | Customer A đăng ký với Biên «mật khẩu» · hợp lệ #1; email và mật khẩu đúng | Hệ thống cho Customer A đăng nhập với vai trò Customer | Phân vùng tương đương |
 | TC-ACC-041 | `Account.Login.Credentials` | Customer B đăng nhập bằng email và mật khẩu đúng, mật khẩu ở độ dài tối đa | Customer B đăng ký với Biên «mật khẩu» · hợp lệ #2; mật khẩu nhập đủ độ dài đó | Hệ thống cho Customer B đăng nhập (mật khẩu dài tối đa không bị cắt bớt, xem SEC-10) | Giá trị biên |
 | TC-ACC-042 | `Account.Login.Credentials` | Customer A đăng nhập bằng email viết khác chữ hoa, chữ thường so với lúc đăng ký | Email của Customer A viết toàn chữ hoa; mật khẩu đúng | Hệ thống cho Customer A đăng nhập, vì email so khớp không phân biệt chữ hoa, chữ thường | Phân vùng tương đương |
@@ -453,6 +464,13 @@ Phạm vi: 9 ID ở Test Plan mục 2.1.5 (`Account.*`). **Đăng ký cơ sở**
 | TC-ACC-048 | `Account.Login.Fail` | [Âm] Đăng nhập bằng email sai nhưng mật khẩu đúng của Customer A | Email thuộc tài khoản khác hoặc không tồn tại; mật khẩu của Customer A | Hệ thống báo đăng nhập không thành công bằng thông báo chung của SEC-11; người dùng chưa đăng nhập | Phân vùng tương đương |
 | TC-ACC-049 | `Account.Login.Fail` | [Âm] So sánh thông báo của ba lần đăng nhập thất bại: email không tồn tại, đúng email sai mật khẩu, sai cả hai | Ba lần thử ở ba dòng trên | Ba thông báo giống nhau từng chữ; không thông báo nào cho biết sai email hay sai mật khẩu, hay tài khoản có tồn tại hay không (SEC-11) | Phân vùng tương đương |
 | TC-ACC-050 | `Account.Login.Fail` | [Âm] Sau khi đăng nhập thất bại, mở thẳng một màn hình cần đăng nhập | Phiên chưa đăng nhập sau lần thử thất bại | Hệ thống không cho vào màn hình đó và yêu cầu đăng nhập (SEC-1) | Phân vùng tương đương |
+| TC-ACC-051 | `Account.Register.Required` | [Âm] Để trống cả bốn trường rồi gửi đăng ký | Họ tên, email, mật khẩu và số điện thoại đều rỗng | Hệ thống chỉ ra cả bốn trường còn thiếu trong cùng một lần kiểm; tài khoản chưa được tạo | Phân vùng tương đương |
+| TC-ACC-052 | `Account.Register.Email` | Đăng ký với email mới, đúng dạng, có khoảng trắng hai đầu; các trường khác như đăng ký cơ sở | Email chưa thuộc tài khoản nào, thêm khoảng trắng ở hai đầu | Hệ thống chấp nhận email, vì định dạng được kiểm sau khi bỏ khoảng trắng hai đầu; tài khoản được tạo | Phân vùng tương đương |
+| TC-ACC-053 | `Account.Register.Password` | Đăng ký với mật khẩu có khoảng trắng ở hai đầu, tính cả khoảng trắng thì vừa đủ độ dài tối thiểu; các trường khác như đăng ký cơ sở | Mật khẩu có khoảng trắng hai đầu, tổng độ dài của Biên «mật khẩu» · hợp lệ #1 | Hệ thống chấp nhận mật khẩu và tạo tài khoản, vì khoảng trắng trong mật khẩu được giữ và tính vào độ dài | Giá trị biên |
+| TC-ACC-054 | `Account.Register.Phone` | Đăng ký với số điện thoại có khoảng trắng hai đầu; các trường khác như đăng ký cơ sở | Biên «số điện thoại (cả hai loại)» · hợp lệ #3 | Hệ thống chấp nhận số điện thoại và tạo tài khoản | Phân vùng tương đương |
+| TC-ACC-055 | `Account.Login.Credentials` | [Âm] Customer A đăng nhập bằng mật khẩu chỉ khác mật khẩu đã đăng ký ở chữ hoa, chữ thường | Email đúng của Customer A; mật khẩu đổi chữ hoa thành chữ thường và ngược lại | Hệ thống báo đăng nhập không thành công bằng thông báo chung của SEC-11, vì mật khẩu phân biệt chữ hoa, chữ thường; người dùng chưa đăng nhập | Phân vùng tương đương |
+| TC-ACC-056 | `Account.Login.Fail` | [Âm] Đăng nhập khi để trống email | Email rỗng; mật khẩu của Customer A | Hệ thống chỉ ra trường còn thiếu: email; người dùng chưa đăng nhập | Phân vùng tương đương |
+| TC-ACC-057 | `Account.Login.Fail` | [Âm] Đăng nhập khi để trống mật khẩu | Email của Customer A; mật khẩu rỗng | Hệ thống chỉ ra trường còn thiếu: mật khẩu; người dùng chưa đăng nhập | Phân vùng tương đương |
 
 ### 3.6 NFR – Yêu cầu phi chức năng
 
@@ -472,7 +490,7 @@ Phạm vi: 22 ID ở Test Plan mục 2.2 (`RT-1`, `RT-2`, `SEC-1` đến `SEC-11
 | SEC-8 | Shipper được phân công | Shipper khác; Admin; Customer; Chưa đăng nhập |
 | SEC-9 | Người dùng đã đăng nhập (Customer, Shipper, Admin) | Customer, Shipper, Admin sau khi đăng xuất |
 
-**DI-2.** Các dòng ở module khác đã thử chuỗi vượt độ dài cho từng trường và ghi "(cũng thuộc DI-2)". Hai dòng DI-2 dưới đây kiểm quy tắc chung (từ chối, chỉ ra trường vượt độ dài, không lưu) ở chỗ các dòng đó chưa kiểm: request gửi thẳng và chuỗi dài hơn nhiều lần độ dài. Bảng sau chỉ các TC đã phủ từng trường, không chép lại giá trị.
+**DI-2.** Các dòng ở module khác đã thử chuỗi vượt độ dài cho từng trường và ghi "(cũng thuộc DI-2)". Bốn dòng DI-2 dưới đây kiểm quy tắc chung (từ chối, chỉ ra trường vượt độ dài, không lưu) ở chỗ các dòng đó chưa kiểm: request gửi thẳng, chuỗi dài hơn nhiều lần độ dài, nhiều trường cùng vượt độ dài và cách đếm ký tự. Bảng sau chỉ các TC đã phủ từng trường, không chép lại giá trị.
 
 | Trường (độ dài ở mục 4.2) | TC đã phủ chuỗi vượt độ dài |
 |---|---|
@@ -523,9 +541,9 @@ Phạm vi: 22 ID ở Test Plan mục 2.2 (`RT-1`, `RT-2`, `SEC-1` đến `SEC-11
 | TC-NFR-032 | `SEC-9` | [Âm] Sau khi đăng xuất, gửi thẳng request xem danh sách đơn bằng thông tin đăng nhập (phiên) cũ đã giữ lại từ trước khi đăng xuất | Customer A; thông tin phiên giữ trước khi đăng xuất | Hệ thống từ chối request và không trả dữ liệu; người dùng phải đăng nhập lại | Request trực tiếp |
 | TC-NFR-033 | `SEC-10` | Customer đăng ký bằng đăng ký cơ sở, rồi đọc bản ghi tài khoản trong cơ sở dữ liệu | Đăng ký cơ sở (xem mục 3.5); quyền đọc cơ sở dữ liệu | Mật khẩu được lưu ở dạng băm: giá trị lưu khác mật khẩu đã nhập và không có mật khẩu đọc lại được ở bản ghi nào | Phân vùng tương đương |
 | TC-NFR-034 | `SEC-10` | [Âm] Customer đăng ký với mật khẩu dài tối đa gồm chữ tiếng Việt có dấu, rồi đăng nhập bằng mật khẩu chỉ khác ký tự cuối | Biên «mật khẩu» · hợp lệ #2 khi đăng ký, mọi ký tự là chữ có dấu; khi đăng nhập giữ 63 ký tự đầu và đổi ký tự cuối (đăng nhập bằng đúng mật khẩu: TC-ACC-041) | Hệ thống từ chối đăng nhập: mật khẩu không bị cắt bớt khi lưu, nên chỉ khác ký tự cuối cũng không khớp (SEC-10, SEC-11) | Giá trị biên |
-| TC-NFR-035 | `SEC-11` | [Âm] Gửi thẳng request đăng nhập trong ba trường hợp: email không có tài khoản, email đúng với mật khẩu sai, cả email lẫn mật khẩu sai (qua giao diện: TC-ACC-046 đến TC-ACC-049) | Ba request; email của Customer A | Cả ba phản hồi mang cùng một thông báo chung, không cho biết sai email hay sai mật khẩu, hay tài khoản có tồn tại hay không | Phân vùng tương đương |
-| TC-NFR-036 | `ROB-1` | Customer A mở sẵn màn hình Chi tiết đơn hàng của D1 rồi mất kết nối; trong lúc đó Shipper A đổi D1 hai lần, sang "Đang giao" rồi "Đã giao"; Customer A kết nối lại, rồi xem trạng thái hiện tại và lịch sử trạng thái của D1 (phần trạng thái trên màn hình Theo dõi vận chuyển: TC-TRK-046 đến TC-TRK-048) | D1 "Chờ lấy hàng" phân công cho Shipper A; Customer A | Màn hình hiển thị trạng thái mới nhất "Đã giao", kể cả thay đổi xảy ra lúc mất kết nối; lịch sử trạng thái của D1 có đủ hai bản ghi mới | Ngắt rồi nối lại kết nối |
-| TC-NFR-037 | `ROB-1` | Admin 1 mở sẵn Bảng điều khiển rồi mất kết nối; trong lúc đó Shipper A chuyển D1 sang "Đang giao" và Admin 2 phân công D2 (T2); Admin 1 kết nối lại | D1 "Chờ lấy hàng" phân công cho Shipper A; D2 "Chờ xác nhận"; Admin 1, Admin 2 | Danh sách trên Bảng điều khiển hiển thị trạng thái mới nhất của hai đơn: D1 "Đang giao" và D2 "Chờ lấy hàng", kể cả thay đổi xảy ra lúc mất kết nối | Ngắt rồi nối lại kết nối |
+| TC-NFR-035 | `SEC-11` | [Âm] Gửi thẳng request đăng nhập trong ba trường hợp: email không có tài khoản, email đúng với mật khẩu sai, cả email lẫn mật khẩu sai (qua giao diện: TC-ACC-046 đến TC-ACC-049) | Ba request; email của Customer A | Cả ba phản hồi có cùng mã trạng thái và cùng một thông báo chung, không cho biết sai email hay sai mật khẩu, hay tài khoản có tồn tại hay không | Phân vùng tương đương |
+| TC-NFR-036 | `ROB-1` | Customer A mở sẵn màn hình Chi tiết đơn hàng của D1 rồi mất kết nối; trong lúc đó Shipper A đổi D1 hai lần, sang "Đang giao" rồi "Đã giao"; Customer A kết nối lại, rồi xem trạng thái hiện tại và lịch sử trạng thái của D1 (phần trạng thái trên màn hình Theo dõi vận chuyển: TC-TRK-046 đến TC-TRK-048) | D1 "Chờ lấy hàng" phân công cho Shipper A; Customer A | Màn hình tự hiển thị trạng thái mới nhất "Đã giao", kể cả thay đổi xảy ra lúc mất kết nối; lịch sử trạng thái của D1 có đủ hai bản ghi mới; không cần tải lại trang | Ngắt rồi nối lại kết nối |
+| TC-NFR-037 | `ROB-1` | Admin 1 mở sẵn Bảng điều khiển rồi mất kết nối; trong lúc đó Shipper A chuyển D1 sang "Đang giao" và Admin 2 phân công D2 (T2); Admin 1 kết nối lại | D1 "Chờ lấy hàng" phân công cho Shipper A; D2 "Chờ xác nhận"; Admin 1, Admin 2 | Danh sách trên Bảng điều khiển tự hiển thị trạng thái mới nhất của hai đơn: D1 "Đang giao" và D2 "Chờ lấy hàng", kể cả thay đổi xảy ra lúc mất kết nối, không cần tải lại trang | Ngắt rồi nối lại kết nối |
 | TC-NFR-038 | `UI-1` | Chưa đăng nhập mở màn hình Đăng nhập, đối chiếu với mockup A8 và thử điều hướng sang màn hình kế | Vai trò Chưa đăng nhập; mockup A8 | Màn hình Đăng nhập có trong hệ thống, mở được, khớp mockup (bố cục, nhãn, trường nhập, nút) và điều hướng được sang màn hình Đăng ký | Đối chiếu mockup |
 | TC-NFR-039 | `UI-1` | Chưa đăng nhập mở màn hình Đăng ký, đối chiếu với mockup A9 và thử điều hướng sang màn hình kế | Vai trò Chưa đăng nhập; mockup A9 | Màn hình Đăng ký có trong hệ thống, mở được, khớp mockup và điều hướng được sang màn hình Đăng nhập | Đối chiếu mockup |
 | TC-NFR-040 | `UI-1` | Customer A đăng nhập, mở màn hình Trang chủ Customer, đối chiếu với mockup A11 | Customer A; mockup A11 | Màn hình Trang chủ Customer có trong hệ thống, mở được, khớp mockup và điều hướng được sang các màn hình Customer kế tiếp | Đối chiếu mockup |
@@ -555,6 +573,9 @@ Phạm vi: 22 ID ở Test Plan mục 2.2 (`RT-1`, `RT-2`, `SEC-1` đến `SEC-11
 | TC-NFR-064 | `CO-2` | Mở danh sách lý do hoàn hàng ở màn hình Yêu cầu hoàn hàng | Customer A; D1 "Đã giao" | Ba lý do hiển thị đúng nguyên văn BR-04: "Hàng lỗi / hư hỏng", "Chưa nhận được hàng", "Khác" | Đối chiếu với SRS |
 | TC-NFR-065 | `CO-2` | Mở danh sách loại sự cố khi Shipper báo sự cố, và xem loại sự cố ở danh sách sự cố của Admin | Shipper A; D1 "Đang giao"; Admin 1 | Ba loại hiển thị đúng nguyên văn Issue.Report.Type: "Hàng hỏng", "Giao không thành công", "Thất lạc" | Đối chiếu với SRS |
 | TC-NFR-066 | `CO-2` | Xem tên của chín màn hình ở UI-1 khi mở từng màn hình bằng đúng vai trò | Chưa đăng nhập; Customer A; Admin 1; Shipper A | Tên màn hình hiển thị đúng nguyên văn UI-1: Đăng nhập, Đăng ký, Trang chủ Customer, Tạo đơn hàng, Chi tiết đơn hàng, Yêu cầu hoàn hàng, Theo dõi vận chuyển, Bảng điều khiển Admin, Màn hình giao hàng của Shipper | Đối chiếu với SRS |
+| TC-NFR-067 | `DI-2` | [Âm] Gửi thẳng hai request, mỗi request có nhiều trường cùng vượt độ dài ở mục 4.2: đăng ký (họ tên, email, mật khẩu) và tạo đơn (tên người nhận, địa chỉ giao) | Biên «họ tên, tên người nhận» · không hợp lệ #3; Biên «email (đăng ký)» · không hợp lệ #1; Biên «mật khẩu» · không hợp lệ #2; Biên «địa chỉ giao» · không hợp lệ #3 | Hệ thống từ chối lưu cả hai request và chỉ ra tất cả các trường vượt độ dài của từng request | Request trực tiếp |
+| TC-NFR-068 | `DI-2` | Tạo đơn với tên người nhận dài đúng giới hạn khi đếm theo code point sau khi bỏ khoảng trắng hai đầu và chuẩn hóa NFC, nhưng dài hơn nếu đếm chuỗi gốc | Tên gồm chữ có dấu ở dạng tổ hợp (NFD) và ký tự ngoài BMP, sau chuẩn hóa có độ dài của Biên «họ tên, tên người nhận» · hợp lệ #2, thêm khoảng trắng hai đầu; thử qua giao diện và bằng request gửi thẳng | Giao diện và server đều chấp nhận tên người nhận; đơn được lưu | Giá trị biên |
+| TC-NFR-069 | `SEC-10` | Customer đăng ký với mật khẩu có chữ tiếng Việt có dấu ở dạng NFC, rồi đăng nhập bằng cùng mật khẩu ở dạng NFD | Mật khẩu có dấu, hai cách mã hóa Unicode của cùng một chuỗi | Hệ thống cho đăng nhập, vì mật khẩu được chuẩn hóa NFC ở cả đăng ký và đăng nhập | Phân vùng tương đương |
 
 ### 3.7 BCT – Business Cycle Testing
 
@@ -562,18 +583,18 @@ BCT kiểm quy tắc nghiệp vụ BR-01 đến BR-07 trên toàn vòng đời �
 
 **Quy tắc DRY.** Chỉ thêm một dòng BCT cho điều kiện chưa dòng nào ở mục 3.1 đến 3.6 thiết kế. Điều kiện đã có dòng thì ghi tên dòng đó ở các bảng «Dòng đã phủ» bên dưới và không thêm dòng mới.
 
-**Cột Mã SRS.** Công cụ kiểm tra chỉ nhận 93 mã SRS ở cột này, nên dòng BCT ghi mã SRS của bước kiểm (ví dụ `Track.Update.Valid`) và ghi mã quy tắc nghiệp vụ (BR-01, BR-05, BR-06, BR-07) ngay trong cột Điều kiện test.
+**Cột Mã SRS.** Công cụ kiểm tra chỉ nhận 94 mã SRS ở cột này, nên dòng BCT ghi mã SRS của bước kiểm (ví dụ `Track.Update.Valid`) và ghi mã quy tắc nghiệp vụ (BR-01, BR-05, BR-06, BR-07) ngay trong cột Điều kiện test.
 
-**Ma trận (a), 10 hàng.** Mỗi hàng trạng thái nguồn có hai dòng: một dòng giao diện (không có nút cho ô «chặn») và một dòng request (request gửi thẳng tới đích «chặn» phải bị từ chối kèm lý do). Dòng request chỉ thử các ô «chặn» chưa có dòng riêng; các ô đã có dòng riêng được ghi ở cột Dữ liệu. Phía Shipper của ba hàng «Chờ lấy hàng», «Đang giao», «Giao không thành công» đã có TC-TRK-011 đến TC-TRK-016, nên dòng giao diện của các hàng này chỉ kiểm phía Admin. Ba hàng cuối là trạng thái kết thúc, nên cả chín ô đều chặn.
+**Ma trận (a), 10 hàng.** Mỗi hàng trạng thái nguồn có hai dòng: một dòng giao diện (không có nút cho ô «chặn») và một dòng request (request gửi thẳng tới đích «chặn» phải bị từ chối kèm lý do). Dòng request chỉ thử các ô «chặn» chưa có dòng riêng; các ô đã có dòng riêng được ghi ở cột Dữ liệu. Riêng hàng «(bắt đầu)», server bỏ qua trạng thái gửi kèm thay vì từ chối (TC-BCT-002). Phía Shipper của ba hàng «Chờ lấy hàng», «Đang giao», «Giao không thành công» đã có TC-TRK-011 đến TC-TRK-016, nên dòng giao diện của các hàng này chỉ kiểm phía Admin. Ba hàng cuối là trạng thái kết thúc, nên cả chín ô đều chặn.
 
-**Ma trận (b), 5 hàng.** Dòng giao diện của bốn hàng «Chờ duyệt», «Đã chấp nhận», «Bị từ chối», «Hoàn tất» đã có ở TC-RET-057 đến TC-RET-060. Hàng «(bắt đầu)» chưa có dòng giao diện, nên BCT thêm dòng. Dòng request cũng chỉ thêm cho các ô chưa có dòng; hàng «Đã chấp nhận» đã đủ (bảng bên dưới).
+**Ma trận (b), 5 hàng.** Dòng giao diện của bốn hàng «Chờ duyệt», «Đã chấp nhận», «Bị từ chối», «Hoàn tất» đã có ở TC-RET-057 đến TC-RET-060. Hàng «(bắt đầu)» chưa có dòng giao diện, nên BCT thêm dòng; request của hàng này được bỏ qua trạng thái gửi kèm (TC-BCT-022). Dòng request cũng chỉ thêm cho các ô chưa có dòng; hàng «Đã chấp nhận» đã đủ (bảng bên dưới).
 
 **Vòng đời (d).** Chín dòng: vòng 1, vòng 2, vòng 3, ba nhánh của vòng 4, hai lý do cộng một nhánh từ chối của vòng 5. Hai mốc hạn của vòng 5 nằm ở bảng «Dòng đã phủ». Cách dựng trạng thái nhiều lần giao không thành công là dữ liệu seed hoặc script dựng sẵn (Test Plan mục 3.1.2, lưu ý đặc biệt).
 
 | TC | Mã SRS | Điều kiện test | Dữ liệu | Kết quả mong đợi | Kỹ thuật |
 |---|---|---|---|---|---|
 | TC-BCT-001 | `Track.Update.Valid` | [Âm] Hàng «(bắt đầu)» của ma trận (a): Customer A mở màn hình Tạo đơn hàng và tạo một đơn | Customer A; đơn cơ sở | Đơn mới vào "Chờ xác nhận" (T1); giao diện không có lựa chọn đặt đơn ở trạng thái đích nào khác trong tám trạng thái còn lại (BR-01) | Chuyển trạng thái |
-| TC-BCT-002 | `Track.Update.Valid` | [Âm] Hàng «(bắt đầu)» của ma trận (a): Customer A gửi thẳng request tạo đơn kèm trạng thái đích khác "Chờ xác nhận", lần lượt từng trạng thái trong tám trạng thái còn lại | Customer A; đơn cơ sở; tám request | Hệ thống không lưu đơn ở trạng thái nào ngoài "Chờ xác nhận": từ chối request kèm lý do (Track.Update.Valid), hoặc nếu vẫn tạo đơn thì đơn ở "Chờ xác nhận" (T1) | Request trực tiếp |
+| TC-BCT-002 | `Order.Done.Store` | [Âm] Hàng «(bắt đầu)» của ma trận (a): Customer A gửi thẳng request tạo đơn kèm trạng thái đích khác "Chờ xác nhận", lần lượt từng trạng thái trong tám trạng thái còn lại | Customer A; đơn cơ sở; tám request | Hệ thống bỏ qua trạng thái gửi kèm và tạo đơn; cả tám đơn ở "Chờ xác nhận" (T1) | Request trực tiếp |
 | TC-BCT-003 | `Track.Update.Valid` | [Âm] Hàng «Chờ xác nhận» của ma trận (a): Admin 1 mở đơn D1 trong Bảng điều khiển | D1 "Chờ xác nhận"; Admin 1 | Giao diện chỉ có thao tác phân công (T2); không có thao tác nào cho tám ô chặn của hàng (BR-01) | Chuyển trạng thái |
 | TC-BCT-004 | `Track.Update.Valid` | [Âm] Hàng «Chờ xác nhận» của ma trận (a): Admin 1 gửi thẳng request chuyển D1 sang từng trạng thái ở tám ô chặn của hàng, kể cả giữ nguyên "Chờ xác nhận" | D1 "Chờ xác nhận"; Admin 1; tám request | Hệ thống từ chối từng request kèm lý do (Track.Update.Valid); D1 vẫn ở "Chờ xác nhận"; lịch sử không thêm bản ghi | Request trực tiếp |
 | TC-BCT-005 | `Track.Update.Valid` | [Âm] Hàng «Chờ lấy hàng» của ma trận (a): Admin 1 mở đơn D1 trong Bảng điều khiển (phía Shipper A: TC-TRK-011) | D1 "Chờ lấy hàng" phân công cho Shipper A; Admin 1 | Admin 1 không có thao tác chuyển trạng thái nào cho D1, vì T3 là bước của Shipper (BR-01) | Chuyển trạng thái |
@@ -593,16 +614,16 @@ BCT kiểm quy tắc nghiệp vụ BR-01 đến BR-07 trên toàn vòng đời �
 | TC-BCT-019 | `Track.Update.Valid` | [Âm] Hàng «Thất lạc» của ma trận (a): Admin 1, Shipper A và Customer A lần lượt mở đơn D1 | D1 "Thất lạc" (trạng thái kết thúc); Admin 1; Shipper A; Customer A | Không vai trò nào có thao tác đổi trạng thái của D1; cả chín ô của hàng đều chặn (BR-01) | Chuyển trạng thái |
 | TC-BCT-020 | `Track.Update.Valid` | [Âm] Hàng «Thất lạc» của ma trận (a): Admin 1 và Shipper A lần lượt gửi thẳng request chuyển D1 sang từng trạng thái trong chín trạng thái, kể cả giữ nguyên "Thất lạc" | D1 "Thất lạc"; chín request cho mỗi vai trò | Hệ thống từ chối từng request kèm lý do (Track.Update.Valid); D1 vẫn ở "Thất lạc"; lịch sử không thêm bản ghi | Request trực tiếp |
 | TC-BCT-021 | `Return.Review.Valid` | [Âm] Hàng «(bắt đầu)» của ma trận (b): Customer A mở màn hình Yêu cầu hoàn hàng và gửi một yêu cầu mới | D1 "Đã giao" của Customer A, còn trong thời hạn | Yêu cầu mới vào "Chờ duyệt" (R1); giao diện không có lựa chọn đặt yêu cầu mới ở "Đã chấp nhận", "Bị từ chối" hay "Hoàn tất" (BR-01) | Chuyển trạng thái |
-| TC-BCT-022 | `Return.Review.Valid` | [Âm] Hàng «(bắt đầu)» của ma trận (b): Customer A gửi thẳng request yêu cầu hoàn hàng kèm trạng thái đích "Đã chấp nhận", "Bị từ chối" hoặc "Hoàn tất", mỗi lần một request | D1 "Đã giao" của Customer A, còn trong thời hạn; ba request | Hệ thống không lưu yêu cầu ở ba trạng thái đó: từ chối kèm lý do (Return.Review.Valid), hoặc nếu vẫn tạo yêu cầu thì yêu cầu ở "Chờ duyệt" (R1) | Request trực tiếp |
+| TC-BCT-022 | `Return.Request.Store` | [Âm] Hàng «(bắt đầu)» của ma trận (b): Customer A gửi thẳng request yêu cầu hoàn hàng cho một đơn riêng kèm trạng thái đích "Đã chấp nhận", "Bị từ chối" hoặc "Hoàn tất", mỗi lần một request | Ba đơn "Đã giao" của Customer A, còn trong thời hạn, chưa có yêu cầu; mỗi đơn một request | Hệ thống bỏ qua trạng thái gửi kèm và lưu yêu cầu; cả ba yêu cầu ở "Chờ duyệt" (R1) | Request trực tiếp |
 | TC-BCT-023 | `Return.Review.Valid` | [Âm] Hàng «Chờ duyệt» của ma trận (b): Admin 1 gửi thẳng request chuyển yêu cầu từ "Chờ duyệt" về "Chờ duyệt" (giao diện của hàng: TC-RET-057) | Yêu cầu "Chờ duyệt"; Admin 1; ô đã có TC riêng, không thử lại: "Hoàn tất" (TC-RET-061) | Hệ thống từ chối bước chuyển không có trên Hình A.2 và báo lý do (Return.Review.Valid); yêu cầu vẫn ở "Chờ duyệt" | Request trực tiếp |
 | TC-BCT-024 | `Return.Review.Valid` | [Âm] Hàng «Bị từ chối» của ma trận (b): Admin 1 gửi thẳng request chuyển yêu cầu từ "Bị từ chối" về "Bị từ chối", kèm lý do từ chối hợp lệ (giao diện của hàng: TC-RET-059) | Yêu cầu "Bị từ chối"; Admin 1; ô đã có TC riêng, không thử lại: "Hoàn tất" (TC-RET-062), "Chờ duyệt" (TC-RET-065), "Đã chấp nhận" (TC-RET-100) | Hệ thống từ chối bước chuyển không có trên Hình A.2 và báo lý do (Return.Review.Valid); yêu cầu vẫn ở "Bị từ chối" | Request trực tiếp |
 | TC-BCT-025 | `Return.Review.Valid` | [Âm] Hàng «Hoàn tất» của ma trận (b): Admin 1 gửi thẳng request chuyển yêu cầu từ "Hoàn tất" sang "Đã chấp nhận" (giao diện của hàng: TC-RET-060) | Yêu cầu "Hoàn tất"; Admin 1; ô đã có TC riêng, không thử lại: "Hoàn tất" (TC-RET-063), "Chờ duyệt" (TC-RET-066), "Bị từ chối" (TC-RET-099) | Hệ thống từ chối bước chuyển không có trên Hình A.2 và báo lý do (Return.Review.Valid); yêu cầu vẫn ở "Hoàn tất" | Request trực tiếp |
-| TC-BCT-026 | `Track.Update.Valid` | Vòng đời 1 (giao thành công): Customer A tạo đơn (T1); Admin 1 phân công (T2); Shipper A chuyển sang "Đang giao" (T3) rồi "Đã giao" (T4); sau mỗi bước xem lịch sử trạng thái (BR-01, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A | Đơn đi đúng "Chờ xác nhận", "Chờ lấy hàng", "Đang giao", "Đã giao"; lịch sử có đúng bốn bản ghi (người đổi lần lượt Customer A, Admin 1, Shipper A, Shipper A; trạng thái cũ của bản ghi sau là trạng thái mới của bản ghi trước; bản ghi đầu có trạng thái cũ để trống); không có thao tác hay trường nào xử lý tiền | Vòng đời |
-| TC-BCT-027 | `Track.Update.Next` | Vòng đời 2 (giao lại rồi thành công): T1, T2, T3; Shipper A báo "Giao không thành công" (T5) rồi giao lại (T6), hai lần liên tiếp; sau lần giao lại thứ hai Shipper A xác nhận giao thành công (T4); sau mỗi bước xem lịch sử (BR-01, BR-06, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A; Biên «số lần giao không thành công» · hợp lệ #1 và hợp lệ #2 | Đơn đi qua T1, T2, T3, T5, T6, T5, T6, T4 và kết thúc ở "Đã giao"; mỗi lần T6 đều hợp lệ vì số lần giao không thành công chưa đạt giới hạn; lịch sử có đúng tám bản ghi, đúng người đổi, trạng thái cũ và mới; không có thao tác hay trường nào xử lý tiền | Vòng đời |
-| TC-BCT-028 | `Issue.Resolve.Return` | Vòng đời 3 (trả lại): T1, T2, T3; Shipper A báo "Giao không thành công" (T5) rồi giao lại (T6) hai lần, rồi báo "Giao không thành công" lần thứ ba (T5); Admin 1 chuyển sang "Đang hoàn hàng" (T7), ghi kết quả xử lý sự cố, rồi xác nhận đã nhận lại hàng (T8); sau mỗi bước xem lịch sử (BR-01, BR-06, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A; Biên «số lần giao không thành công» · hợp lệ #1, hợp lệ #2 rồi không hợp lệ #1 | Đơn đi qua T1, T2, T3, T5, T6, T5, T6, T5, T7, T8 và kết thúc ở "Đã hoàn về người bán"; sau lần thứ ba T6 bị chặn và T7 hợp lệ; lịch sử có đúng mười bản ghi với đúng người đổi, trạng thái cũ và mới; Admin chỉ ghi nhận kết quả xử lý, không có thao tác hay trường nào xử lý tiền | Vòng đời |
-| TC-BCT-029 | `Issue.Report.Status` | Vòng đời 4a (hỏng khi giao, do Shipper): T1, T2, T3; Shipper A báo sự cố loại "Hàng hỏng" (T9); xem lịch sử và thử đổi trạng thái tiếp (BR-01, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A | Đơn kết thúc ở "Hư hỏng"; lịch sử có đúng bốn bản ghi (T1, T2, T3, T9) với đúng người đổi, trạng thái cũ và mới; không còn bước chuyển nào từ "Hư hỏng"; không có thao tác hay trường nào xử lý tiền | Vòng đời |
-| TC-BCT-030 | `Issue.Report.Status` | Vòng đời 4b (thất lạc khi giao, do Shipper): T1, T2, T3; Shipper A báo sự cố loại "Thất lạc" (T10); xem lịch sử và thử đổi trạng thái tiếp (BR-01, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A | Đơn kết thúc ở "Thất lạc"; lịch sử có đúng bốn bản ghi (T1, T2, T3, T10), người đổi bản ghi cuối là Shipper A; không còn bước chuyển nào từ "Thất lạc"; không có thao tác hay trường nào xử lý tiền | Vòng đời |
-| TC-BCT-031 | `Issue.Resolve.LostStatus` | Vòng đời 4c (thất lạc khi giao, do Admin xác nhận): T1, T2, T3; Admin 1 xác nhận thất lạc ở luồng 7.1 (T10); xem lịch sử và thử đổi trạng thái tiếp (BR-01, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A | Đơn kết thúc ở "Thất lạc"; lịch sử có đúng bốn bản ghi (T1, T2, T3, T10), người đổi bản ghi cuối là Admin 1 (khác vòng đời 4b); không còn bước chuyển nào từ "Thất lạc"; không có thao tác hay trường nào xử lý tiền | Vòng đời |
+| TC-BCT-026 | `Track.Update.Valid` | Vòng đời 1 (giao thành công): Customer A tạo đơn (T1); Admin 1 phân công (T2); Shipper A chuyển sang "Đang giao" (T3) rồi "Đã giao" (T4); sau mỗi bước Admin 1 xem lịch sử trạng thái (BR-01, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A | Đơn đi đúng "Chờ xác nhận", "Chờ lấy hàng", "Đang giao", "Đã giao"; lịch sử có đúng bốn bản ghi (người đổi lần lượt Customer A, Admin 1, Shipper A, Shipper A; trạng thái cũ của bản ghi sau là trạng thái mới của bản ghi trước; bản ghi đầu có trạng thái cũ để trống); không có thao tác hay trường nào xử lý tiền | Vòng đời |
+| TC-BCT-027 | `Track.Update.Next` | Vòng đời 2 (giao lại rồi thành công): T1, T2, T3; Shipper A báo "Giao không thành công" (T5) rồi giao lại (T6), hai lần liên tiếp; sau lần giao lại thứ hai Shipper A xác nhận giao thành công (T4); sau mỗi bước Admin 1 xem lịch sử (BR-01, BR-06, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A; Biên «số lần giao không thành công» · hợp lệ #1 và hợp lệ #2 | Đơn đi qua T1, T2, T3, T5, T6, T5, T6, T4 và kết thúc ở "Đã giao"; mỗi lần T6 đều hợp lệ vì số lần giao không thành công chưa đạt giới hạn; lịch sử có đúng tám bản ghi, đúng người đổi, trạng thái cũ và mới; không có thao tác hay trường nào xử lý tiền | Vòng đời |
+| TC-BCT-028 | `Issue.Resolve.Return` | Vòng đời 3 (trả lại): T1, T2, T3; Shipper A báo "Giao không thành công" (T5) rồi giao lại (T6) hai lần, rồi báo "Giao không thành công" lần thứ ba (T5); Admin 1 chuyển sang "Đang hoàn hàng" (T7), ghi kết quả xử lý sự cố, rồi xác nhận đã nhận lại hàng (T8); sau mỗi bước Admin 1 xem lịch sử (BR-01, BR-06, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A; Biên «số lần giao không thành công» · hợp lệ #1, hợp lệ #2 rồi không hợp lệ #1 | Đơn đi qua T1, T2, T3, T5, T6, T5, T6, T5, T7, T8 và kết thúc ở "Đã hoàn về người bán"; sau lần thứ ba T6 bị chặn và T7 hợp lệ; lịch sử có đúng mười bản ghi với đúng người đổi, trạng thái cũ và mới; Admin chỉ ghi nhận kết quả xử lý, không có thao tác hay trường nào xử lý tiền | Vòng đời |
+| TC-BCT-029 | `Issue.Report.Status` | Vòng đời 4a (hỏng khi giao, do Shipper): T1, T2, T3; Shipper A báo sự cố loại "Hàng hỏng" (T9); Admin 1 xem lịch sử rồi thử đổi trạng thái tiếp (BR-01, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A | Đơn kết thúc ở "Hư hỏng"; lịch sử có đúng bốn bản ghi (T1, T2, T3, T9) với đúng người đổi, trạng thái cũ và mới; không còn bước chuyển nào từ "Hư hỏng"; không có thao tác hay trường nào xử lý tiền | Vòng đời |
+| TC-BCT-030 | `Issue.Report.Status` | Vòng đời 4b (thất lạc khi giao, do Shipper): T1, T2, T3; Shipper A báo sự cố loại "Thất lạc" (T10); Admin 1 xem lịch sử rồi thử đổi trạng thái tiếp (BR-01, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A | Đơn kết thúc ở "Thất lạc"; lịch sử có đúng bốn bản ghi (T1, T2, T3, T10), người đổi bản ghi cuối là Shipper A; không còn bước chuyển nào từ "Thất lạc"; không có thao tác hay trường nào xử lý tiền | Vòng đời |
+| TC-BCT-031 | `Issue.Resolve.LostStatus` | Vòng đời 4c (thất lạc khi giao, do Admin xác nhận): T1, T2, T3; Admin 1 xác nhận thất lạc ở luồng 7.1 (T10); Admin 1 xem lịch sử rồi thử đổi trạng thái tiếp (BR-01, BR-07) | Đơn cơ sở; Customer A; Admin 1; Shipper A | Đơn kết thúc ở "Thất lạc"; lịch sử có đúng bốn bản ghi (T1, T2, T3, T10), người đổi bản ghi cuối là Admin 1 (khác vòng đời 4b); không còn bước chuyển nào từ "Thất lạc"; không có thao tác hay trường nào xử lý tiền | Vòng đời |
 | TC-BCT-032 | `Return.Review.OrderStatus` | Vòng đời 5a (hoàn hàng, lý do "Hàng lỗi / hư hỏng"): đơn đi tới "Đã giao" (T1 đến T4); Customer A gửi yêu cầu (R1); Admin 1 chấp nhận (R2) và đơn sang "Hư hỏng" (T11); Admin 1 ghi nhận hoàn tất (R4); sau mỗi bước xem lịch sử đơn và trạng thái yêu cầu (BR-01, BR-05, BR-07) | Đơn cơ sở đã giao; Customer A; Admin 1; Shipper A; mốc hạn hoàn hàng: xem bảng «Dòng đã phủ» | Yêu cầu đi "Chờ duyệt", "Đã chấp nhận", "Hoàn tất"; đơn kết thúc ở "Hư hỏng"; lịch sử đơn có đúng năm bản ghi (T1, T2, T3, T4, T11), bản ghi cuối do Admin 1; không có thao tác hay trường nào xử lý tiền | Vòng đời |
 | TC-BCT-033 | `Return.Review.OrderStatus` | Vòng đời 5b (hoàn hàng, lý do "Chưa nhận được hàng"): đơn đi tới "Đã giao"; Customer A gửi yêu cầu (R1); Admin 1 chấp nhận (R2) và đơn sang "Thất lạc" (T12); Admin 1 ghi nhận hoàn tất (R4); sau mỗi bước xem lịch sử (BR-01, BR-05, BR-07) | Đơn cơ sở đã giao; Customer A; Admin 1; Shipper A | Yêu cầu đi "Chờ duyệt", "Đã chấp nhận", "Hoàn tất"; đơn kết thúc ở "Thất lạc"; lịch sử đơn có đúng năm bản ghi (T1, T2, T3, T4, T12); không có thao tác hay trường nào xử lý tiền | Vòng đời |
 | TC-BCT-034 | `Return.Review.Reject` | Vòng đời 5c (hoàn hàng bị từ chối): đơn đi tới "Đã giao"; Customer A gửi yêu cầu (R1); Admin 1 từ chối kèm lý do từ chối (R3); Customer A xem yêu cầu (BR-01, BR-05) | Đơn cơ sở đã giao; Customer A; Admin 1; Shipper A | Yêu cầu đi "Chờ duyệt", "Bị từ chối" kèm lý do từ chối; đơn vẫn ở "Đã giao"; lịch sử đơn chỉ có bốn bản ghi (T1 đến T4), không có bản ghi mới | Vòng đời |
@@ -612,8 +633,8 @@ BCT kiểm quy tắc nghiệp vụ BR-01 đến BR-07 trên toàn vòng đời �
 | Quy tắc | TC |
 |---|---|
 | BR-01 | TC-TRK-025 đến TC-TRK-027, TC-TRK-043 đến TC-TRK-045, TC-RET-057 đến TC-RET-066, TC-RET-095 đến TC-RET-100, TC-ISS-036, TC-ISS-040 đến TC-ISS-042, TC-ISS-045, TC-ISS-046, TC-BCT-001 đến TC-BCT-034 |
-| BR-02 | TC-RET-002, TC-RET-067 đến TC-RET-074 |
-| BR-03 | TC-RET-003 đến TC-RET-006, TC-RET-077 |
+| BR-02 | TC-RET-002, TC-RET-067 đến TC-RET-074, TC-RET-101 |
+| BR-03 | TC-RET-003 đến TC-RET-006, TC-RET-077, TC-RET-102 |
 | BR-04 | TC-RET-007 đến TC-RET-011, TC-RET-013, TC-RET-080 đến TC-RET-082, TC-RET-086, TC-NFR-064 |
 | BR-05 | TC-RET-036 đến TC-RET-038, TC-RET-045 đến TC-RET-051, TC-BCT-032 đến TC-BCT-034 |
 | BR-06 | TC-TRK-013 đến TC-TRK-015, TC-TRK-023, TC-TRK-024, TC-TRK-027, TC-ISS-010, TC-ISS-018 đến TC-ISS-020, TC-ISS-033, TC-ISS-035, TC-ISS-061 đến TC-ISS-070, TC-BCT-027, TC-BCT-028 |
@@ -673,39 +694,39 @@ BCT kiểm quy tắc nghiệp vụ BR-01 đến BR-07 trên toàn vòng đời �
 
 ## 4 Ma trận truy vết
 
-Ma trận dưới đây sinh tự động từ các bảng ở mục 3 (mỗi dòng bảng đóng góp mã SRS ở cột 2 và mã TC ở cột 1); không sửa tay. Mã SRS xếp theo thứ tự xuất hiện ở mục 3. Dải liên tiếp ghi dạng "TC-X-001 đến TC-X-004". Ma trận gồm 93 mã SRS, mỗi mã có ít nhất một TC.
+Ma trận dưới đây sinh tự động từ các bảng ở mục 3 (mỗi dòng bảng đóng góp mã SRS ở cột 2 và mã TC ở cột 1); không sửa tay. Mã SRS xếp theo thứ tự xuất hiện ở mục 3. Dải liên tiếp ghi dạng "TC-X-001 đến TC-X-004". Ma trận gồm 94 mã SRS, mỗi mã có ít nhất một TC.
 
 Quy tắc nghiệp vụ BR-01 đến BR-07 không có dòng riêng ở bảng dưới (cột Mã SRS chỉ nhận mã SRS); BR → TC: xem bảng ở mục 3.7.
 
-Số TC theo module: ORD 55; TRK 48; RET 100; ISS 70; ACC 50; NFR 66; BCT 34; tổng 423.
+Số TC theo module: ORD 58; TRK 51; RET 103; ISS 71; ACC 57; NFR 69; BCT 34; tổng 443.
 
 | Mã SRS | TC |
 |---|---|
 | `Order.Create.Product` | TC-ORD-001 đến TC-ORD-004 |
 | `Order.Create.Quantity` | TC-ORD-005 đến TC-ORD-007 |
 | `Order.Create.Receiver` | TC-ORD-008 đến TC-ORD-010 |
-| `Order.Create.Phone` | TC-ORD-011, TC-ORD-012 |
+| `Order.Create.Phone` | TC-ORD-011, TC-ORD-012, TC-ORD-057 |
 | `Order.Create.Address` | TC-ORD-013 đến TC-ORD-015 |
-| `Order.Create.Required` | TC-ORD-016 đến TC-ORD-022 |
+| `Order.Create.Required` | TC-ORD-016 đến TC-ORD-022, TC-ORD-056 |
 | `Order.Create.Format` | TC-ORD-023 đến TC-ORD-030 |
 | `Order.Confirm.Display` | TC-ORD-031, TC-ORD-032 |
 | `Order.Confirm.Prompt` | TC-ORD-033 đến TC-ORD-036 |
-| `Order.Done.Store` | TC-ORD-037 đến TC-ORD-039 |
+| `Order.Done.Store` | TC-ORD-037 đến TC-ORD-039, TC-BCT-002 |
 | `Order.Done.History` | TC-ORD-040, TC-ORD-041 |
-| `Order.Done.Success` | TC-ORD-042 |
+| `Order.Done.Success` | TC-ORD-042, TC-ORD-058 |
 | `Order.Done.Failure` | TC-ORD-043 đến TC-ORD-045 |
 | `Order.Done.Reason` | TC-ORD-046, TC-ORD-047 |
 | `1.0.E1` | TC-ORD-048 đến TC-ORD-053 |
 | `1.0.E2` | TC-ORD-054, TC-ORD-055 |
 | `Track.Assign.List` | TC-TRK-001, TC-TRK-002 |
 | `Track.Assign.Shipment` | TC-TRK-003, TC-TRK-004 |
-| `Track.Assign.Shipper` | TC-TRK-005, TC-TRK-006 |
+| `Track.Assign.Shipper` | TC-TRK-005, TC-TRK-006, TC-TRK-049 |
 | `Track.Assign.Status` | TC-TRK-007, TC-TRK-008 |
 | `Track.Update.List` | TC-TRK-009, TC-TRK-010 |
 | `Track.Update.Next` | TC-TRK-011 đến TC-TRK-016, TC-BCT-027 |
 | `Track.Update.Confirm` | TC-TRK-017 đến TC-TRK-020 |
 | `Track.Update.Status` | TC-TRK-021 đến TC-TRK-024 |
-| `Track.Update.Valid` | TC-TRK-025 đến TC-TRK-027, TC-BCT-001 đến TC-BCT-020, TC-BCT-026 |
+| `Track.Update.Valid` | TC-TRK-025 đến TC-TRK-027, TC-BCT-001, TC-BCT-003 đến TC-BCT-020, TC-BCT-026 |
 | `Track.Update.History` | TC-TRK-028 đến TC-TRK-032 |
 | `Track.View.List` | TC-TRK-033 đến TC-TRK-035 |
 | `Track.View.Current` | TC-TRK-036, TC-TRK-037 |
@@ -713,19 +734,20 @@ Số TC theo module: ORD 55; TRK 48; RET 100; ISS 70; ACC 50; NFR 66; BCT 34; t�
 | `Track.Admin.List` | TC-TRK-041, TC-TRK-042 |
 | `2.0.E1` | TC-TRK-043 đến TC-TRK-045 |
 | `4.0.E1` | TC-TRK-046 đến TC-TRK-048 |
+| `Track.View.Shipper` | TC-TRK-050, TC-TRK-051 |
 | `Return.Request.Eligible` | TC-RET-001, TC-RET-002 |
 | `Return.Request.Window` | TC-RET-003 đến TC-RET-006 |
-| `Return.Request.Reason` | TC-RET-007 đến TC-RET-013 |
-| `Return.Request.Store` | TC-RET-014 đến TC-RET-017 |
+| `Return.Request.Reason` | TC-RET-007 đến TC-RET-013, TC-RET-103 |
+| `Return.Request.Store` | TC-RET-014 đến TC-RET-017, TC-BCT-022 |
 | `Return.View.Status` | TC-RET-018 đến TC-RET-027 |
 | `Return.Review.List` | TC-RET-028 đến TC-RET-035 |
 | `Return.Review.Approve` | TC-RET-036 đến TC-RET-038 |
 | `Return.Review.Reject` | TC-RET-039 đến TC-RET-046, TC-BCT-034 |
 | `Return.Review.OrderStatus` | TC-RET-047 đến TC-RET-052, TC-BCT-032, TC-BCT-033 |
 | `Return.Review.Complete` | TC-RET-053 đến TC-RET-056 |
-| `Return.Review.Valid` | TC-RET-057 đến TC-RET-066, TC-BCT-021 đến TC-BCT-025 |
-| `5.0.E1` | TC-RET-067 đến TC-RET-076 |
-| `5.0.E2` | TC-RET-077 đến TC-RET-079 |
+| `Return.Review.Valid` | TC-RET-057 đến TC-RET-066, TC-BCT-021, TC-BCT-023 đến TC-BCT-025 |
+| `5.0.E1` | TC-RET-067 đến TC-RET-076, TC-RET-101 |
+| `5.0.E2` | TC-RET-077 đến TC-RET-079, TC-RET-102 |
 | `5.0.E3` | TC-RET-080 đến TC-RET-086 |
 | `5.0.E4` | TC-RET-087 đến TC-RET-094 |
 | `6.0.E1` | TC-RET-095 đến TC-RET-100 |
@@ -741,17 +763,17 @@ Số TC theo module: ORD 55; TRK 48; RET 100; ISS 70; ACC 50; NFR 66; BCT 34; t�
 | `Issue.Resolve.Lost` | TC-ISS-043 đến TC-ISS-047 |
 | `Issue.Resolve.LostStore` | TC-ISS-048 đến TC-ISS-050 |
 | `Issue.Resolve.LostStatus` | TC-ISS-051, TC-ISS-052, TC-BCT-031 |
-| `Issue.Resolve.Result` | TC-ISS-053 đến TC-ISS-066 |
+| `Issue.Resolve.Result` | TC-ISS-053 đến TC-ISS-066, TC-ISS-071 |
 | `7.0.E1` | TC-ISS-067 đến TC-ISS-070 |
 | `Account.Register.Fields` | TC-ACC-001 đến TC-ACC-003 |
-| `Account.Register.Required` | TC-ACC-004 đến TC-ACC-014 |
-| `Account.Register.Email` | TC-ACC-015 đến TC-ACC-018 |
+| `Account.Register.Required` | TC-ACC-004 đến TC-ACC-014, TC-ACC-051 |
+| `Account.Register.Email` | TC-ACC-015 đến TC-ACC-018, TC-ACC-052 |
 | `Account.Register.Unique` | TC-ACC-019 đến TC-ACC-025 |
-| `Account.Register.Password` | TC-ACC-026 đến TC-ACC-030 |
-| `Account.Register.Phone` | TC-ACC-031 đến TC-ACC-036 |
+| `Account.Register.Password` | TC-ACC-026 đến TC-ACC-030, TC-ACC-053 |
+| `Account.Register.Phone` | TC-ACC-031 đến TC-ACC-036, TC-ACC-054 |
 | `Account.Register.Role` | TC-ACC-037 đến TC-ACC-039 |
-| `Account.Login.Credentials` | TC-ACC-040 đến TC-ACC-045 |
-| `Account.Login.Fail` | TC-ACC-046 đến TC-ACC-050 |
+| `Account.Login.Credentials` | TC-ACC-040 đến TC-ACC-045, TC-ACC-055 |
+| `Account.Login.Fail` | TC-ACC-046 đến TC-ACC-050, TC-ACC-056, TC-ACC-057 |
 | `RT-1` | TC-NFR-001 đến TC-NFR-003 |
 | `RT-2` | TC-NFR-004, TC-NFR-005 |
 | `SEC-1` | TC-NFR-006 đến TC-NFR-008 |
@@ -763,43 +785,45 @@ Số TC theo module: ORD 55; TRK 48; RET 100; ISS 70; ACC 50; NFR 66; BCT 34; t�
 | `SEC-7` | TC-NFR-024 đến TC-NFR-026 |
 | `SEC-8` | TC-NFR-027 đến TC-NFR-029 |
 | `SEC-9` | TC-NFR-030 đến TC-NFR-032 |
-| `SEC-10` | TC-NFR-033, TC-NFR-034 |
+| `SEC-10` | TC-NFR-033, TC-NFR-034, TC-NFR-069 |
 | `SEC-11` | TC-NFR-035 |
 | `ROB-1` | TC-NFR-036, TC-NFR-037 |
 | `UI-1` | TC-NFR-038 đến TC-NFR-046 |
 | `CI-1` | TC-NFR-047 đến TC-NFR-050 |
 | `DI-1` | TC-NFR-051 đến TC-NFR-054 |
-| `DI-2` | TC-NFR-055, TC-NFR-056 |
+| `DI-2` | TC-NFR-055, TC-NFR-056, TC-NFR-067, TC-NFR-068 |
 | `OE-1` | TC-NFR-057 |
 | `OE-2` | TC-NFR-058 |
 | `CO-1` | TC-NFR-059, TC-NFR-060 |
 | `CO-2` | TC-NFR-061 đến TC-NFR-066 |
 
-## 5 Chỗ SRS chưa rõ và TC bị ảnh hưởng
+## 5 Quyết định C-16 đến C-39 và TC kiểm
 
-Phụ lục C của SRS 1.0.1 liệt kê các chỗ SRS chưa nêu kết quả, mã C-16 đến C-37, kèm hướng xử lý và trạng thái. Cột TC bị ảnh hưởng ghi các TC có kết quả mong đợi phụ thuộc vào mã đó; các TC này chỉ kiểm phần SRS đã nêu. "Chưa có" nghĩa là chưa có TC nào kiểm đúng trường hợp của mã đó. Khi SRS 1.1 chốt một mã, TC tương ứng được sửa hoặc thêm theo.
+Nhóm đã chốt C-16 đến C-39 và SRS 1.1 đã ghi kết quả vào các mục liên quan; Phụ lục C của SRS không còn vấn đề mở. Bảng dưới ghi TC kiểm từng quyết định.
 
-| Mã | TC bị ảnh hưởng |
+| Mã | TC kiểm |
 |---|---|
 | C-16 | TC-ORD-004 |
-| C-17 | Chưa có: thiếu nhiều trường bắt buộc cùng lúc |
-| C-18 | Chưa có: lưu phân công khi chưa chọn Shipper |
-| C-19 | TC-TRK-038 đến TC-TRK-040 |
+| C-17 | TC-ORD-056, TC-ACC-051 |
+| C-18 | TC-TRK-049 |
+| C-19 | TC-ORD-040, TC-ORD-041, TC-TRK-038 đến TC-TRK-040, TC-ISS-052, TC-BCT-026 đến TC-BCT-031 |
 | C-20 | TC-TRK-020, TC-ISS-016, TC-ISS-022, TC-ISS-026, TC-ISS-039 |
 | C-21 | TC-TRK-046 đến TC-TRK-048, TC-NFR-036, TC-NFR-037 |
 | C-22 | TC-ACC-012 |
-| C-23 | TC-ACC-021 |
-| C-24 | Chưa có: đăng nhập bằng mật khẩu khác chữ hoa, chữ thường; đăng nhập khi để trống email hoặc mật khẩu |
-| C-25 | Chưa có: yêu cầu hoàn hàng sai nhiều điều kiện cùng lúc |
-| C-26 | Chưa có: có mô tả kèm một lý do khác "Khác" |
+| C-23 | TC-ACC-021, TC-ACC-052 |
+| C-24 | TC-ACC-055, TC-ACC-056, TC-ACC-057 |
+| C-25 | TC-RET-101, TC-RET-102 |
+| C-26 | TC-RET-103 |
 | C-27 | TC-RET-003 đến TC-RET-005, TC-RET-077 đến TC-RET-079 |
-| C-28 | TC-ISS-061 đến TC-ISS-066 |
+| C-28 | TC-ISS-061 đến TC-ISS-066, TC-ISS-071 |
 | C-29 | TC-ACC-038, TC-ACC-039 |
 | C-30 | TC-NFR-035 |
 | C-31 | TC-NFR-051 đến TC-NFR-053 |
-| C-32 | Chưa có: nhiều trường cùng vượt độ dài trong một lần gửi (TC-NFR-055 gửi mỗi lần một trường) |
+| C-32 | TC-NFR-067 |
 | C-33 | TC-BCT-002 |
 | C-34 | TC-ORD-028, TC-ORD-052, TC-ACC-034 |
-| C-35 | TC-ORD-045 |
-| C-36 | TC-ORD-009, TC-ORD-010, TC-ORD-014, TC-ORD-015, TC-ORD-032, TC-RET-011, TC-RET-012, TC-RET-015, TC-RET-022, TC-RET-040, TC-RET-043, TC-ISS-054, TC-ISS-057, TC-ACC-001 đến TC-ACC-003, TC-ACC-005, TC-ACC-006, TC-ACC-012, TC-ACC-016, TC-ACC-017, TC-ACC-026 đến TC-ACC-030, TC-ACC-040, TC-ACC-041, TC-NFR-034, TC-NFR-055, TC-NFR-056 |
+| C-35 | TC-ORD-045, TC-ORD-058 |
+| C-36 | TC-ORD-009, TC-ORD-010, TC-ORD-014, TC-ORD-015, TC-ORD-032, TC-RET-011, TC-RET-012, TC-RET-015, TC-RET-022, TC-RET-040, TC-RET-043, TC-ISS-054, TC-ISS-057, TC-ACC-001 đến TC-ACC-003, TC-ACC-005, TC-ACC-006, TC-ACC-012, TC-ACC-016, TC-ACC-017, TC-ACC-026 đến TC-ACC-030, TC-ACC-040, TC-ACC-041, TC-ACC-053, TC-NFR-034, TC-NFR-055, TC-NFR-056, TC-NFR-068, TC-NFR-069 |
 | C-37 | TC-BCT-022 |
+| C-38 | TC-TRK-050, TC-TRK-051 |
+| C-39 | TC-ORD-057, TC-ACC-054 |
