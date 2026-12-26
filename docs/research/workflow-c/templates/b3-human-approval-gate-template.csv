@@ -1,0 +1,2 @@
+Item_ID,Source_Type,Related_TC_ID,Rubric_Criterion,Agent_Proposal,Decision,Reason_Code,Reason_Notes,Review_Time_Seconds
+"B3-EX-01","Review_Comment","H-U01-01","TC4","Example row: add boundary test for 9-digit phone (delete or replace)","Accept","","Covers just-outside lower length boundary","25"

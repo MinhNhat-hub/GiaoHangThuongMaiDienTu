@@ -1,0 +1,2 @@
+TC_ID,Unit,Objective,Precondition,Input,Expected_Result,Type_NAB
+"H-U01-01","01 PhoneFormat","Example: accept valid 10-digit phone starting with 0 (delete or replace row)","None","recipientPhone = ""0912345678""","Validation passes with no phone error","N"
