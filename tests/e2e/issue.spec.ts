@@ -4,6 +4,7 @@ import {
   expectAdminOrderStatus,
   expectLatestHistoryEntry,
   expectNextStatusChoices,
+  expectNoHistoryActors,
   expectOrderStatus,
   expectShipmentStatus,
   expectTrackedStatus,
@@ -408,16 +409,17 @@ test.describe('Admin incident handling', () => {
     await expectAdminOrderStatus(await world.admin(), code, ORDER_STATUS.LOST);
   });
 
-  test('shows the customer the lost status and an admin history entry', async ({ world }) => {
+  test('shows the customer the lost status without the actor and the admin who confirmed it to the admin', async ({ world }) => {
     const { customer, code } = await world.orderAt(ORDER_STATUS.DELIVERING);
-    await adminConfirmLost(await world.admin(), code);
+    const admin = await world.admin();
+    await adminConfirmLost(admin, code);
+    const lost = { oldStatus: ORDER_STATUS.DELIVERING, newStatus: ORDER_STATUS.LOST };
     await openOrderByCode(customer.page, code);
     await expectOrderStatus(customer.page, ORDER_STATUS.LOST);
-    await expectLatestHistoryEntry(customer.page, {
-      actorEmail: emailOf('Admin'),
-      oldStatus: ORDER_STATUS.DELIVERING,
-      newStatus: ORDER_STATUS.LOST,
-    });
+    await expectLatestHistoryEntry(customer.page, lost);
+    await expectNoHistoryActors(customer.page);
+    await openAdminOrder(admin, code);
+    await expectLatestHistoryEntry(admin, { ...lost, actorEmail: emailOf('Admin') });
   });
 
   test('saves a resolution result for a damaged-goods incident and removes it from the list', async ({ world }) => {

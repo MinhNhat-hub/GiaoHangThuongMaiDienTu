@@ -1,5 +1,12 @@
 import { expect, type Page } from '@playwright/test';
-import { expectHistoryEntry, historyEntries, openOrderByCode, expectOrderStatus } from './flows';
+import {
+  expectHistoryEntry,
+  expectNoHistoryActors,
+  expectOrderStatus,
+  historyEntries,
+  openAdminOrder,
+  openOrderByCode,
+} from './flows';
 import { expectNoMoneyHandling } from './nfr-flows';
 import { emailOf } from './session';
 import type { Customer } from './world';
@@ -17,7 +24,7 @@ function actorEmail(customer: Customer, actor: Actor): string {
 }
 
 /**
- * Opens the order as its customer and asserts the whole history: one entry per step with actor, old status and new status.
+ * Opens the order as its customer and asserts the whole history: one entry per step with old status and new status, without the actor.
  */
 export async function expectLifecycle(customer: Customer, code: string, steps: LifecycleStep[]): Promise<void> {
   const page: Page = customer.page;
@@ -28,10 +35,25 @@ export async function expectLifecycle(customer: Customer, code: string, steps: L
     await expectHistoryEntry(historyEntries(page).nth(position), {
       oldStatus: step.oldStatus,
       newStatus: step.newStatus,
+    });
+  }
+  await expectNoHistoryActors(page);
+  await expectNoMoneyHandling(page);
+}
+
+/**
+ * Opens the order as an admin and asserts who made each change of the whole history.
+ */
+export async function expectLifecycleActors(admin: Page, customer: Customer, code: string, steps: LifecycleStep[]): Promise<void> {
+  await openAdminOrder(admin, code);
+  await expect(historyEntries(admin)).toHaveCount(steps.length);
+  for (const [position, step] of steps.entries()) {
+    await expectHistoryEntry(historyEntries(admin).nth(position), {
+      oldStatus: step.oldStatus,
+      newStatus: step.newStatus,
       actorEmail: actorEmail(customer, step.actor),
     });
   }
-  await expectNoMoneyHandling(page);
 }
 
 /**

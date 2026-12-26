@@ -13,6 +13,7 @@ import {
   expectLatestHistoryEntry,
   expectListedOrderStatus,
   expectNextStatusChoices,
+  expectNoHistoryActors,
   expectNoSavedOrder,
   expectOrderStatus,
   expectShipmentStatus,
@@ -395,10 +396,10 @@ test.describe('Customer order tracking', () => {
     await openOrderByCode(customer.page, code);
     await expect(historyEntries(customer.page)).toHaveCount(1);
     await expectHistoryEntry(historyEntries(customer.page).first(), {
-      actorEmail: customer.email,
       oldStatus: '',
       newStatus: ORDER_STATUS.PENDING,
     });
+    await expectNoHistoryActors(customer.page);
   });
 
   test('shows the history from oldest to newest with timestamps', async ({ world }) => {

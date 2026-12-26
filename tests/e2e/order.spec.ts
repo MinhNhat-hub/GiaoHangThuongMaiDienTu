@@ -1,4 +1,3 @@
-import { expect, test } from '@playwright/test';
 import { TEST_IDS } from '../../src/constants/test-ids';
 import { ORDER_STATUS } from './helpers/constants';
 import { repeatChar } from './helpers/data';
@@ -8,6 +7,7 @@ import {
   createOrder,
   enterOrder,
   enterOrderUntilRejected,
+  expectNoHistoryActors,
   expectNoSavedOrder,
   expectOrderFieldRejected,
   expectOrderStatus,
@@ -15,12 +15,28 @@ import {
   goToNextStep,
   historyEntries,
   expectHistoryEntry,
+  openAdminOrder,
   openOrderByCode,
   openOrderCreation,
   readOptionLabels,
   readSelectedProductLabel,
 } from './helpers/flows';
 import { signInAsNewCustomer } from './helpers/session';
+import { type Customer, expect, test, type World } from './helpers/world';
+
+/**
+ * Checks the only history entry of a new order: the customer sees it without the actor, the admin sees the customer as the actor.
+ */
+async function expectCreationHistory(world: World, customer: Customer, code: string): Promise<void> {
+  const created = { oldStatus: '', newStatus: ORDER_STATUS.PENDING };
+  await openOrderByCode(customer.page, code);
+  await expect(historyEntries(customer.page)).toHaveCount(1);
+  await expectHistoryEntry(historyEntries(customer.page).first(), created);
+  await expectNoHistoryActors(customer.page);
+  const admin = await world.admin();
+  await openAdminOrder(admin, code);
+  await expectHistoryEntry(historyEntries(admin).first(), { ...created, actorEmail: customer.email });
+}
 
 test.describe('Order creation fields', () => {
   test('lists the store products on the order creation screen and lets the customer pick one', async ({ page }) => {
@@ -342,27 +358,15 @@ test.describe('Order saving', () => {
     expect(second).not.toBe(first);
   });
 
-  test('records one first history entry made by the customer when an order is created', async ({ page }) => {
-    const customer = await signInAsNewCustomer(page);
-    const code = await createOrder(page);
-    await openOrderByCode(page, code);
-    await expect(historyEntries(page)).toHaveCount(1);
-    await expectHistoryEntry(historyEntries(page).first(), {
-      actorEmail: customer.email,
-      oldStatus: '',
-      newStatus: ORDER_STATUS.PENDING,
-    });
+  test('records one first history entry made by the customer when an order is created', async ({ world }) => {
+    const customer = await world.newCustomer();
+    await expectCreationHistory(world, customer, await world.placeOrder(customer));
   });
 
-  test('records the second customer as the creator in the first history entry of their order', async ({ page }) => {
-    const customer = await signInAsNewCustomer(page);
-    const code = await createOrder(page);
-    await openOrderByCode(page, code);
-    await expectHistoryEntry(historyEntries(page).first(), {
-      actorEmail: customer.email,
-      oldStatus: '',
-      newStatus: ORDER_STATUS.PENDING,
-    });
+  test('records the second customer as the creator in the first history entry of their order', async ({ world }) => {
+    await world.newCustomer();
+    const second = await world.newCustomer();
+    await expectCreationHistory(world, second, await world.placeOrder(second));
   });
 
   test('shows a success notice with the code of the order that was just saved', async ({ page }) => {
