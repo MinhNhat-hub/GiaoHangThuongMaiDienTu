@@ -376,7 +376,10 @@ export const OrderDetailPage: React.FC = () => {
 
               <div className="space-y-3">
                 <h2 className="text-sm font-bold text-mint-primary">Lịch sử trạng thái</h2>
-                <OrderStatusTimeline entries={order.history} />
+                <OrderStatusTimeline
+                  entries={order.history}
+                  hideActor={user?.role === 'Customer'}
+                />
               </div>
             </div>
           ) : (
@@ -433,7 +436,10 @@ export const OrderDetailPage: React.FC = () => {
                     </Link>
                   )}
                 </div>
-                <OrderStatusTimeline entries={order.history} />
+                <OrderStatusTimeline
+                  entries={order.history}
+                  hideActor={user?.role === 'Customer'}
+                />
               </div>
             </div>
           )}
