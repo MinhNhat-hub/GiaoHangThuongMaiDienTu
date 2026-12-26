@@ -10,6 +10,8 @@ Một đơn hàng có một hoặc nhiều dòng đơn hàng (xem Order.Create.P
 
 ## 4.2 Từ điển dữ liệu
 
+Cột Độ dài đếm số ký tự Unicode (code point) sau khi bỏ khoảng trắng hai đầu và chuẩn hóa NFC. Riêng mật khẩu giữ nguyên khoảng trắng: chỉ chuẩn hóa NFC, và khoảng trắng tính vào độ dài. Giao diện và server đếm giống nhau.
+
 | Phần tử dữ liệu | Mô tả | Kiểu hoặc thành phần | Độ dài | Giá trị |
 |---|---|---|---|---|
 | Customer đặt | Customer đã tạo đơn hàng | mã người dùng | | Người dùng có vai trò Customer |
@@ -29,7 +31,7 @@ Một đơn hàng có một hoặc nhiều dòng đơn hàng (xem Order.Create.P
 | mã sự cố | mã hệ thống gán cho mỗi sự cố | chuỗi | Không áp dụng | Duy nhất |
 | mã vận đơn | mã hệ thống gán cho mỗi vận đơn | chuỗi | Không áp dụng | Duy nhất (xem Track.Assign.Shipment) |
 | mã yêu cầu | mã hệ thống gán cho mỗi yêu cầu hoàn hàng | chuỗi | Không áp dụng | Duy nhất |
-| mật khẩu | mật khẩu người dùng dùng để đăng nhập | chuỗi | 64 | Bắt buộc khi Customer đăng ký; lưu theo SEC-10. Tối thiểu 8 ký tự; cho phép mọi ký tự, không bắt buộc chữ hoa, số hay ký tự đặc biệt (xem Account.Register.Password; quyết định nhóm 10/11/2026, tham khảo S10) |
+| mật khẩu | mật khẩu người dùng dùng để đăng nhập | chuỗi | 64 | Bắt buộc khi Customer đăng ký; lưu theo SEC-10. Tối thiểu 8 ký tự; cho phép mọi ký tự, không bắt buộc chữ hoa, số hay ký tự đặc biệt (xem Account.Register.Password; quyết định nhóm 10/11/2026, tham khảo S10). "Mọi ký tự" áp cho mật khẩu có ký tự khác khoảng trắng; mật khẩu chỉ gồm khoảng trắng được coi là còn thiếu (xem Account.Register.Required; quyết định nhóm 13/11/2026) |
 | mô tả lý do | mô tả Customer nhập khi chọn lý do hoàn hàng "Khác" | chuỗi | 500 | Bắt buộc khi lý do hoàn hàng là "Khác"; không được rỗng sau khi bỏ khoảng trắng hai đầu (xem Return.Request.Reason) |
 | người báo | người dùng đã báo một sự cố | mã người dùng | | Shipper được phân công cho đơn hàng, hoặc Admin (xem Issue.Resolve.Lost) |
 | người dùng | người có tài khoản trong hệ thống | mã người dùng<br>+ họ tên<br>+ số điện thoại<br>+ vai trò<br>+ thông tin đăng nhập | | Customer đăng ký bằng họ tên, số điện thoại, email và mật khẩu (xem AS-2) |
@@ -64,8 +66,8 @@ Không thuộc phiên bản này. Đề bài không yêu cầu báo cáo thống
 
 ## 4.4 Toàn vẹn, lưu giữ và hủy dữ liệu
 
-- **DI-1:** Hệ thống phải chỉ cho phép thêm bản ghi lịch sử trạng thái, không cho phép sửa hay xóa bản ghi đã có.
-- **DI-2:** Hệ thống phải từ chối lưu chuỗi do người dùng nhập dài hơn giá trị ở cột Độ dài của mục 4.2 và chỉ ra trường vượt độ dài.
+- **DI-1:** Hệ thống phải chỉ cho phép thêm bản ghi lịch sử trạng thái, không cho phép sửa hay xóa bản ghi đã có. Yêu cầu này áp cho mọi kênh: giao diện không có chức năng sửa, xóa bản ghi lịch sử trạng thái, và server từ chối mọi request sửa, xóa.
+- **DI-2:** Hệ thống phải từ chối lưu chuỗi do người dùng nhập dài hơn giá trị ở cột Độ dài của mục 4.2 và chỉ ra tất cả các trường vượt độ dài. Số điện thoại sai độ dài được báo là sai định dạng (xem Order.Create.Phone, Account.Register.Phone), không áp yêu cầu này.
 
 Việc ghi lịch sử mỗi khi trạng thái đơn hàng thay đổi là yêu cầu Track.Update.History ở mục 3.2, mục này không viết lại.
 

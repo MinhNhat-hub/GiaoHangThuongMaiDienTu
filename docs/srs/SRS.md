@@ -1,12 +1,12 @@
 # Đặc tả yêu cầu phần mềm cho Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử, phiên bản 1.0
 
-Phiên bản 1.0.4
+Phiên bản 1.1
 
 Soạn bởi TV1
 
 Nhóm 10 – SE113 Kiểm chứng phần mềm
 
-24/12/2026
+26/12/2026
 
 ## Lịch sử sửa đổi
 
@@ -21,6 +21,7 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 | TV1 | 22/12/2026 | Ghi rõ ở 5.0.E1 của UC-05: giao diện không hiển thị lựa chọn gửi yêu cầu hoàn hàng với đơn "Đã hoàn về người bán", "Hư hỏng", "Thất lạc"; yêu cầu gửi thẳng tới hệ thống vẫn bị từ chối | 1.0.2 |
 | TV1 | 24/12/2026 | Chốt hướng xử lý C-34 đến C-37 ở Phụ lục C; chưa sửa yêu cầu nào | 1.0.3 |
 | TV1 | 24/12/2026 | Ghi rõ ở C-36 (Phụ lục C) mật khẩu được chuẩn hóa NFC trước khi đếm và trước khi băm; chưa sửa yêu cầu nào | 1.0.4 |
+| TV1 | 26/12/2026 | Ghi C-16 đến C-37 vào các mục liên quan và bỏ khỏi Phụ lục C; thêm Track.View.Shipper theo C-38 (Customer thấy họ tên, không thấy email Shipper); ghi C-39 vào Order.Create.Phone | 1.1 |
 
 ## 1 Giới thiệu
 
@@ -182,12 +183,12 @@ Customer đã đăng nhập chọn sản phẩm từ danh sách sản phẩm c�
 #### 3.1.3 Yêu cầu chức năng
 
 **Order.Create: Customer tạo đơn hàng**
-- **.Product:** Hệ thống phải cho Customer chọn một hoặc nhiều sản phẩm từ danh sách sản phẩm của cửa hàng (xem AS-3), mỗi sản phẩm một dòng và không có hai dòng cùng một sản phẩm.
+- **.Product:** Hệ thống phải cho Customer chọn một hoặc nhiều sản phẩm từ danh sách sản phẩm của cửa hàng (xem AS-3), mỗi sản phẩm một dòng và không có hai dòng cùng một sản phẩm. Khi có hai dòng cùng một sản phẩm, hệ thống phải từ chối và chỉ ra dòng trùng.
 - **.Quantity:** Hệ thống phải cho Customer nhập số lượng cho mỗi sản phẩm đã chọn, là số nguyên lớn hơn hoặc bằng 1.
 - **.Receiver:** Hệ thống phải cho Customer nhập tên người nhận.
-- **.Phone:** Hệ thống phải cho Customer nhập số điện thoại người nhận, gồm đúng 10 chữ số và bắt đầu bằng chữ số 0.
+- **.Phone:** Hệ thống phải cho Customer nhập số điện thoại người nhận, gồm đúng 10 chữ số và bắt đầu bằng chữ số 0, sau khi bỏ khoảng trắng hai đầu.
 - **.Address:** Hệ thống phải cho Customer nhập địa chỉ giao dưới dạng một chuỗi văn bản tự do.
-- **.Required:** Hệ thống phải kiểm tra Customer đã nhập đủ các trường bắt buộc (ít nhất một dòng sản phẩm, số lượng của mỗi dòng, tên người nhận, số điện thoại người nhận, địa chỉ giao) và chỉ ra trường còn thiếu; trường chỉ gồm khoảng trắng được coi là còn thiếu.
+- **.Required:** Hệ thống phải kiểm tra Customer đã nhập đủ các trường bắt buộc (ít nhất một dòng sản phẩm, số lượng của mỗi dòng, tên người nhận, số điện thoại người nhận, địa chỉ giao) và chỉ ra tất cả các trường còn thiếu; trường chỉ gồm khoảng trắng được coi là còn thiếu.
 - **.Format:** Hệ thống phải kiểm tra định dạng của số lượng và số điện thoại người nhận theo Order.Create.Quantity, Order.Create.Phone và chỉ ra trường sai định dạng.
 
 **Order.Confirm: Xác nhận đơn**
@@ -195,10 +196,10 @@ Customer đã đăng nhập chọn sản phẩm từ danh sách sản phẩm c�
 - **.Prompt:** Hệ thống phải yêu cầu Customer chọn xác nhận đơn, sửa đơn (xem luồng 1.1 của UC-01) hoặc hủy thao tác tạo đơn.
 
 **Order.Done: Khi Customer xác nhận đơn, hệ thống phải làm các bước sau như 1 giao dịch.**
-- **.Store:** Hệ thống phải gán mã đơn hàng duy nhất và lưu đơn với trạng thái "Chờ xác nhận" (xem Hình A.2).
+- **.Store:** Hệ thống phải gán mã đơn hàng duy nhất và lưu đơn với trạng thái "Chờ xác nhận" (T1, xem Hình A.2). Nếu request tạo đơn gửi kèm trạng thái đích, hệ thống phải bỏ qua trạng thái đó.
 - **.History:** Hệ thống phải ghi bản ghi đầu tiên vào lịch sử trạng thái của đơn (xem Track.Update.History).
-- **.Success:** Hệ thống phải hiển thị thông báo tạo đơn thành công kèm mã đơn hàng.
-- **.Failure:** Hệ thống phải hoàn tác (rollback) giao dịch nếu một bước bất kỳ của Order.Done lỗi.
+- **.Success:** Hệ thống phải hiển thị thông báo tạo đơn thành công kèm mã đơn hàng. Nếu đơn đã lưu mà trình duyệt không hiển thị được thông báo, hệ thống phải giữ đơn.
+- **.Failure:** Hệ thống phải hoàn tác (rollback) giao dịch nếu một bước bất kỳ của Order.Done lỗi trước khi server trả kết quả.
 - **.Reason:** Hệ thống phải báo Customer tạo đơn không thành công kèm lý do khi Order.Done.Failure xảy ra.
 
 ### 3.2 Theo dõi tình trạng vận chuyển
@@ -234,7 +235,7 @@ Admin tạo vận đơn và phân công đơn ở trạng thái "Chờ xác nh�
 | **Hậu điều kiện:** | POST-1. Đơn ở trạng thái mới theo một bước chuyển trên Hình A.2 (xem BR-01).<br>POST-2. Lịch sử trạng thái của đơn có thêm bản ghi cho mỗi lần đổi trạng thái (xem Track.Update.History).<br>POST-3. Nếu Shipper báo sự cố, sự cố được lưu (xem Issue.Report.Store). |  |  |
 | **Luồng chính:** | **3.0 Cập nhật trạng thái giao hàng**<br>1. Shipper mở danh sách đơn được phân công.<br>2. Hệ thống hiển thị danh sách đơn được phân công cho chính Shipper đó.<br>3. Shipper chọn một đơn ở trạng thái "Chờ lấy hàng" (xem 3.2).<br>4. Hệ thống hiển thị các trạng thái kế tiếp Shipper được chọn (xem Track.Update.Next).<br>5. Shipper lấy hàng và chọn trạng thái "Đang giao".<br>6. Hệ thống yêu cầu xác nhận và Shipper xác nhận.<br>7. Hệ thống chuyển đơn sang trạng thái "Đang giao" (xem Hình A.2, Track.Update.Status) và ghi lịch sử trạng thái.<br>8. Shipper giao hàng cho người nhận (xem 3.0.E1, 3.0.E2, 3.0.E3).<br>9. Shipper chọn trạng thái "Đã giao".<br>10. Hệ thống yêu cầu xác nhận và Shipper xác nhận.<br>11. Hệ thống chuyển đơn sang trạng thái "Đã giao" (xem Hình A.2, Track.Update.Status) và ghi lịch sử trạng thái. |  |  |
 | **Luồng thay thế:** | **3.1 Giao lại sau khi giao không thành công**<br>1. Shipper chọn một đơn ở trạng thái "Giao không thành công" trong danh sách đơn được phân công.<br>2. Hệ thống chỉ cho chọn trạng thái "Đang giao" khi số lần giao không thành công của đơn chưa đạt giới hạn ở BR-06.<br>3. Shipper chọn trạng thái "Đang giao".<br>4. Hệ thống yêu cầu xác nhận và Shipper xác nhận.<br>5. Hệ thống chuyển đơn từ "Giao không thành công" sang "Đang giao" (xem Hình A.2, Track.Update.Status) và ghi lịch sử trạng thái.<br>6. Quay lại bước 8 của luồng chính.<br>**3.2 Tiếp tục giao đơn đang giao**<br>1. Thay vì bước 3 của luồng chính, Shipper chọn một đơn ở trạng thái "Đang giao" trong danh sách đơn được phân công.<br>2. Quay lại bước 8 của luồng chính. |  |  |
-| **Ngoại lệ:** | **3.0.E1 Hàng bị hỏng khi giao**<br>1. Shipper phát hiện hàng bị hư hỏng khi đơn đang ở trạng thái "Đang giao".<br>2. Shipper chọn báo sự cố, loại "Hàng hỏng" (xem Issue.Report.Type).<br>3. Hệ thống yêu cầu xác nhận và Shipper xác nhận.<br>4. Hệ thống lưu sự cố (xem Issue.Report.Store).<br>5. Hệ thống chuyển đơn sang trạng thái "Hư hỏng" (xem Hình A.2), ghi lịch sử trạng thái và hiển thị trạng thái mới cho Admin (xem RT-2).<br>6. Hệ thống kết thúc UC. Admin xử lý sự cố ở UC-07.<br>**3.0.E2 Giao không thành công**<br>1. Shipper không giao được hàng cho người nhận khi đơn đang ở trạng thái "Đang giao".<br>2. Shipper chọn báo sự cố, loại "Giao không thành công" (xem Issue.Report.Type).<br>3. Hệ thống yêu cầu xác nhận và Shipper xác nhận.<br>4. Hệ thống lưu sự cố (xem Issue.Report.Store).<br>5. Hệ thống chuyển đơn sang trạng thái "Giao không thành công" (xem Hình A.2), ghi lịch sử trạng thái và hiển thị trạng thái mới cho Admin (xem RT-2).<br>6. Hệ thống tính số lần giao không thành công của đơn (xem BR-06).<br>7a. Nếu số lần này chưa đạt giới hạn ở BR-06, thì Shipper giao lại theo luồng 3.1.<br>7b. Ngược lại, nếu số lần này đạt giới hạn ở BR-06, thì Shipper không được giao lại; Admin chuyển đơn sang trạng thái "Đang hoàn hàng" rồi "Đã hoàn về người bán" ở UC-07 (xem Hình A.2), và hệ thống kết thúc UC.<br>**3.0.E3 Hàng thất lạc**<br>1. Shipper không tìm thấy hàng khi đơn đang ở trạng thái "Đang giao".<br>2. Shipper chọn báo sự cố, loại "Thất lạc" (xem Issue.Report.Type).<br>3. Hệ thống yêu cầu xác nhận và Shipper xác nhận.<br>4. Hệ thống lưu sự cố (xem Issue.Report.Store).<br>5. Hệ thống chuyển đơn sang trạng thái "Thất lạc" (xem Hình A.2), ghi lịch sử trạng thái và hiển thị trạng thái mới cho Admin (xem RT-2).<br>6. Hệ thống kết thúc UC. Admin cũng có thể xác nhận thất lạc ở UC-07 (luồng 7.1). |  |  |
+| **Ngoại lệ:** | **3.0.E1 Hàng bị hỏng khi giao**<br>1. Shipper phát hiện hàng bị hư hỏng khi đơn đang ở trạng thái "Đang giao".<br>2. Shipper chọn báo sự cố, loại "Hàng hỏng" (xem Issue.Report.Type).<br>3. Hệ thống yêu cầu xác nhận và Shipper xác nhận. Nếu Shipper không đồng ý ở bước xác nhận, hệ thống không lưu gì và trạng thái đơn giữ nguyên.<br>4. Hệ thống lưu sự cố (xem Issue.Report.Store).<br>5. Hệ thống chuyển đơn sang trạng thái "Hư hỏng" (xem Hình A.2), ghi lịch sử trạng thái và hiển thị trạng thái mới cho Admin (xem RT-2).<br>6. Hệ thống kết thúc UC. Admin xử lý sự cố ở UC-07.<br>**3.0.E2 Giao không thành công**<br>1. Shipper không giao được hàng cho người nhận khi đơn đang ở trạng thái "Đang giao".<br>2. Shipper chọn báo sự cố, loại "Giao không thành công" (xem Issue.Report.Type).<br>3. Hệ thống yêu cầu xác nhận và Shipper xác nhận. Nếu Shipper không đồng ý ở bước xác nhận, hệ thống không lưu gì và trạng thái đơn giữ nguyên.<br>4. Hệ thống lưu sự cố (xem Issue.Report.Store).<br>5. Hệ thống chuyển đơn sang trạng thái "Giao không thành công" (xem Hình A.2), ghi lịch sử trạng thái và hiển thị trạng thái mới cho Admin (xem RT-2).<br>6. Hệ thống tính số lần giao không thành công của đơn (xem BR-06).<br>7a. Nếu số lần này chưa đạt giới hạn ở BR-06, thì Shipper giao lại theo luồng 3.1.<br>7b. Ngược lại, nếu số lần này đạt giới hạn ở BR-06, thì Shipper không được giao lại; Admin chuyển đơn sang trạng thái "Đang hoàn hàng" rồi "Đã hoàn về người bán" ở UC-07 (xem Hình A.2), và hệ thống kết thúc UC.<br>**3.0.E3 Hàng thất lạc**<br>1. Shipper không tìm thấy hàng khi đơn đang ở trạng thái "Đang giao".<br>2. Shipper chọn báo sự cố, loại "Thất lạc" (xem Issue.Report.Type).<br>3. Hệ thống yêu cầu xác nhận và Shipper xác nhận. Nếu Shipper không đồng ý ở bước xác nhận, hệ thống không lưu gì và trạng thái đơn giữ nguyên.<br>4. Hệ thống lưu sự cố (xem Issue.Report.Store).<br>5. Hệ thống chuyển đơn sang trạng thái "Thất lạc" (xem Hình A.2), ghi lịch sử trạng thái và hiển thị trạng thái mới cho Admin (xem RT-2).<br>6. Hệ thống kết thúc UC. Admin cũng có thể xác nhận thất lạc ở UC-07 (luồng 7.1). |  |  |
 | **Độ ưu tiên:** | Cao |  |  |
 | **Tần suất sử dụng:** | Chưa có số liệu |  |  |
 | **Quy tắc nghiệp vụ:** | BR-01, BR-06 |  |  |
@@ -261,13 +262,13 @@ Admin tạo vận đơn và phân công đơn ở trạng thái "Chờ xác nh�
 **Track.Assign: Admin tạo vận đơn và phân công đơn cho Shipper (UC-02)**
 - **.List:** Hệ thống phải hiển thị cho Admin danh sách đơn ở trạng thái "Chờ xác nhận".
 - **.Shipment:** Hệ thống phải tạo vận đơn có mã vận đơn duy nhất cho đơn Admin chọn.
-- **.Shipper:** Hệ thống phải cho Admin chọn một Shipper để phân công cho đơn.
+- **.Shipper:** Hệ thống phải cho Admin chọn một Shipper để phân công cho đơn. Khi Admin lưu phân công mà chưa chọn Shipper, hệ thống phải từ chối và chỉ ra phải chọn Shipper.
 - **.Status:** Hệ thống phải chuyển đơn sang trạng thái "Chờ lấy hàng" (xem Hình A.2) khi Admin lưu phân công.
 
 **Track.Update: Shipper cập nhật trạng thái giao hàng (UC-03)**
 - **.List:** Hệ thống phải hiển thị cho Shipper danh sách đơn được phân công cho chính Shipper đó.
 - **.Next:** Hệ thống phải chỉ cho Shipper chọn trạng thái kế tiếp của đơn theo các bước chuyển T3, T4, T6 trên Hình A.2 (xem BR-01, BR-06).
-- **.Confirm:** Hệ thống phải yêu cầu Shipper xác nhận trước khi lưu trạng thái mới.
+- **.Confirm:** Hệ thống phải yêu cầu Shipper xác nhận trước khi lưu trạng thái mới. Nếu Shipper không đồng ý ở bước xác nhận, hệ thống phải giữ nguyên trạng thái đơn và không lưu gì.
 - **.Status:** Hệ thống phải chuyển đơn sang trạng thái Shipper đã chọn (T3, T4, T6, xem Hình A.2) khi Shipper xác nhận.
 - **.Valid:** Hệ thống phải từ chối mọi thao tác chuyển trạng thái đơn hàng không có trên Hình A.2 và báo lý do (xem BR-01).
 - **.History:** Hệ thống phải lưu người đổi, thời điểm, trạng thái cũ và trạng thái mới mỗi khi trạng thái đơn thay đổi, bất kể ai thay đổi.
@@ -275,7 +276,8 @@ Admin tạo vận đơn và phân công đơn ở trạng thái "Chờ xác nh�
 **Track.View: Customer theo dõi đơn hàng (UC-04)**
 - **.List:** Hệ thống phải hiển thị cho Customer danh sách đơn của chính Customer đó.
 - **.Current:** Hệ thống phải hiển thị trạng thái hiện tại của đơn được chọn.
-- **.History:** Hệ thống phải hiển thị lịch sử trạng thái của đơn được chọn theo thứ tự thời gian, từ cũ đến mới.
+- **.History:** Hệ thống phải hiển thị lịch sử trạng thái của đơn được chọn theo thứ tự thời gian, từ cũ đến mới. Mỗi bản ghi hiển thị thời điểm, trạng thái cũ và trạng thái mới; không hiển thị người đổi.
+- **.Shipper:** Khi đơn đã được phân công, hệ thống phải hiển thị họ tên Shipper được phân công. Hệ thống không được cung cấp email của Shipper cho Customer.
 
 **Track.Admin: Admin theo dõi đơn hàng (dùng ở UC-07 luồng 7.1, 7.2; xem RT-2)**
 - **.List:** Hệ thống phải hiển thị cho Admin danh sách đơn hàng ở mọi trạng thái, kèm trạng thái hiện tại của mỗi đơn.
@@ -302,7 +304,7 @@ Mục này mô tả chức năng "Hoàn hàng" theo Phụ lục B, khác với "
 | **Độ ưu tiên:** | Cao |  |  |
 | **Tần suất sử dụng:** | Chưa có số liệu |  |  |
 | **Quy tắc nghiệp vụ:** | BR-02, BR-03, BR-04 |  |  |
-| **Thông tin khác:** | Mỗi đơn hàng chỉ được gửi tối đa một yêu cầu hoàn hàng (xem 5.0.E4).<br>Hệ thống không xử lý tiền (xem BR-07).<br>Khi Admin chấp nhận yêu cầu có lý do thuộc BR-05, trạng thái đơn đổi theo UC-06 (xem Hình A.2). |  |  |
+| **Thông tin khác:** | Mỗi đơn hàng chỉ được gửi tối đa một yêu cầu hoàn hàng (xem 5.0.E4).<br>Hệ thống không xử lý tiền (xem BR-07).<br>Khi Admin chấp nhận yêu cầu có lý do thuộc BR-05, trạng thái đơn đổi theo UC-06 (xem Hình A.2).<br>Khi đơn không thỏa nhiều điều kiện ở bước 2 của luồng chính cùng lúc, hệ thống chỉ báo ngoại lệ đầu tiên theo thứ tự kiểm: trạng thái (xem 5.0.E1), rồi thời hạn (xem 5.0.E2), rồi đã có yêu cầu (xem 5.0.E4). |  |  |
 | **Giả định:** | Không có |  |  |
 
 | **Mã và tên:** | UC-06 Duyệt / từ chối yêu cầu hoàn hàng |  |  |
@@ -325,8 +327,8 @@ Mục này mô tả chức năng "Hoàn hàng" theo Phụ lục B, khác với "
 **Return.Request: Customer gửi yêu cầu hoàn hàng (UC-05; quyền: xem SEC-3)**
 - **.Eligible:** Hệ thống phải chỉ cho Customer gửi yêu cầu hoàn hàng với đơn đang ở trạng thái "Đã giao" (xem BR-02) và chưa có yêu cầu hoàn hàng nào.
 - **.Window:** Hệ thống phải chỉ cho Customer gửi yêu cầu hoàn hàng khi còn trong thời hạn yêu cầu hoàn hàng (xem BR-03).
-- **.Reason:** Hệ thống phải bắt buộc Customer chọn một lý do hoàn hàng từ danh sách ở BR-04, và nhập mô tả lý do khi chọn lý do "Khác", trước khi gửi yêu cầu.
-- **.Store:** Hệ thống phải lưu yêu cầu hoàn hàng với trạng thái "Chờ duyệt" và thời điểm gửi (R1, xem Hình A.2).
+- **.Reason:** Hệ thống phải bắt buộc Customer chọn một lý do hoàn hàng từ danh sách ở BR-04, và nhập mô tả lý do khi chọn lý do "Khác", trước khi gửi yêu cầu. Với lý do không phải "Khác", mô tả lý do không bắt buộc; nếu Customer có nhập, hệ thống phải lưu mô tả đó.
+- **.Store:** Hệ thống phải lưu yêu cầu hoàn hàng với trạng thái "Chờ duyệt" và thời điểm gửi (R1, xem Hình A.2). Nếu request gửi yêu cầu kèm trạng thái đích, hệ thống phải bỏ qua trạng thái đó.
 
 **Return.View: Customer xem yêu cầu hoàn hàng (UC-05, luồng 5.1)**
 - **.Status:** Hệ thống phải hiển thị cho Customer trạng thái hiện tại của các yêu cầu hoàn hàng do chính Customer đó gửi, kèm lý do từ chối với yêu cầu ở trạng thái "Bị từ chối".
@@ -384,11 +386,11 @@ Admin xử lý các sự cố Shipper đã báo ở mục 3.4.1, gồm cả ngo�
 **Issue.Resolve: Admin xử lý sự cố (UC-07)**
 - **.List:** Hệ thống phải hiển thị cho Admin danh sách sự cố chưa có kết quả xử lý.
 - **.Return:** Hệ thống phải cho Admin chuyển đơn từ trạng thái "Giao không thành công" sang "Đang hoàn hàng" (T7, xem Hình A.2) chỉ khi số lần giao không thành công của đơn đạt giới hạn ở BR-06.
-- **.Returned:** Hệ thống phải cho Admin xác nhận đã nhận lại hàng và chuyển đơn từ trạng thái "Đang hoàn hàng" sang "Đã hoàn về người bán" (T8, xem Hình A.2).
+- **.Returned:** Hệ thống phải cho Admin xác nhận đã nhận lại hàng và chuyển đơn từ trạng thái "Đang hoàn hàng" sang "Đã hoàn về người bán" (T8, xem Hình A.2). Nếu Admin không đồng ý ở bước xác nhận, hệ thống phải giữ nguyên trạng thái đơn và không lưu gì.
 - **.Lost:** Hệ thống phải cho Admin xác nhận thất lạc một đơn ở trạng thái "Đang giao".
 - **.LostStore:** Hệ thống phải ghi sự cố loại "Thất lạc" với người báo là Admin khi Admin xác nhận thất lạc.
 - **.LostStatus:** Hệ thống phải chuyển đơn sang "Thất lạc" (T10, xem Hình A.2) khi Admin xác nhận thất lạc.
-- **.Result:** Hệ thống phải cho Admin ghi kết quả xử lý của một sự cố, trừ sự cố "Giao không thành công" của đơn đã đạt giới hạn ở BR-06 mà đơn chưa sang "Đang hoàn hàng"; kết quả bắt buộc nhập và không được rỗng; kết quả chỉ được ghi nhận, không xử lý tiền (xem BR-07).
+- **.Result:** Hệ thống phải cho Admin ghi kết quả xử lý của một sự cố, trừ mọi sự cố "Giao không thành công" của đơn đã đạt giới hạn ở BR-06 mà đơn chưa sang "Đang hoàn hàng"; kết quả bắt buộc nhập và không được rỗng; kết quả chỉ được ghi nhận, không xử lý tiền (xem BR-07). Mỗi sự cố chỉ được ghi kết quả một lần.
 
 ### 3.5 Tài khoản
 
@@ -400,16 +402,16 @@ Customer tự đăng ký tài khoản (xem AS-2); mọi người dùng đăng nh
 
 **Account.Register: Customer đăng ký tài khoản**
 - **.Fields:** Hệ thống phải cho người chưa có tài khoản đăng ký tài khoản Customer bằng họ tên, email, mật khẩu và số điện thoại.
-- **.Required:** Hệ thống phải kiểm tra đủ bốn trường và chỉ ra trường còn thiếu; trường chỉ gồm khoảng trắng được coi là còn thiếu.
-- **.Email:** Hệ thống phải kiểm tra email theo định nghĩa "valid e-mail address" của chuẩn HTML (xem S9 ở mục 1.4).
+- **.Required:** Hệ thống phải kiểm tra đủ bốn trường và chỉ ra tất cả các trường còn thiếu; trường chỉ gồm khoảng trắng được coi là còn thiếu.
+- **.Email:** Hệ thống phải kiểm tra email, sau khi bỏ khoảng trắng hai đầu như ở Account.Register.Unique, theo định nghĩa "valid e-mail address" của chuẩn HTML (xem S9 ở mục 1.4).
 - **.Unique:** Hệ thống phải từ chối đăng ký khi email đã thuộc một tài khoản khác và báo lý do; email được so khớp sau khi bỏ khoảng trắng hai đầu và không phân biệt chữ hoa, chữ thường.
-- **.Password:** Hệ thống phải kiểm tra mật khẩu dài từ 8 đến 64 ký tự và chỉ ra khi mật khẩu sai độ dài.
+- **.Password:** Hệ thống phải kiểm tra mật khẩu dài từ 8 đến 64 ký tự (cách đếm: xem 4.2) và chỉ ra khi mật khẩu sai độ dài.
 - **.Phone:** Hệ thống phải kiểm tra số điện thoại theo quy tắc ở Order.Create.Phone.
-- **.Role:** Hệ thống phải gán vai trò Customer cho mọi tài khoản được tạo qua đăng ký (xem AS-2).
+- **.Role:** Hệ thống phải gán vai trò Customer cho mọi tài khoản được tạo qua đăng ký (xem AS-2). Nếu request đăng ký gửi kèm trường vai trò, hệ thống phải bỏ qua trường đó và vẫn gán vai trò Customer.
 
 **Account.Login: Người dùng đăng nhập**
-- **.Credentials:** Hệ thống phải cho người dùng đăng nhập bằng email và mật khẩu; email được so khớp như ở Account.Register.Unique.
-- **.Fail:** Hệ thống phải báo đăng nhập không thành công theo SEC-11 khi email hoặc mật khẩu không đúng.
+- **.Credentials:** Hệ thống phải cho người dùng đăng nhập bằng email và mật khẩu; email được so khớp như ở Account.Register.Unique; mật khẩu được chuẩn hóa như ở SEC-10 và so khớp có phân biệt chữ hoa, chữ thường.
+- **.Fail:** Hệ thống phải báo đăng nhập không thành công theo SEC-11 khi email hoặc mật khẩu không đúng. Khi email hoặc mật khẩu để trống, hệ thống phải chỉ ra trường còn thiếu.
 
 ## 4 Yêu cầu dữ liệu
 
@@ -424,6 +426,8 @@ Hình 2 thể hiện các thực thể dữ liệu của hệ thống và quan h
 Một đơn hàng có một hoặc nhiều dòng đơn hàng (xem Order.Create.Product) và có tối đa một yêu cầu hoàn hàng (xem Return.Request.Eligible).
 
 ### 4.2 Từ điển dữ liệu
+
+Cột Độ dài đếm số ký tự Unicode (code point) sau khi bỏ khoảng trắng hai đầu và chuẩn hóa NFC. Riêng mật khẩu giữ nguyên khoảng trắng: chỉ chuẩn hóa NFC, và khoảng trắng tính vào độ dài. Giao diện và server đếm giống nhau.
 
 | **Phần tử dữ liệu** | **Mô tả** | **Kiểu hoặc thành phần** | **Độ dài** | **Giá trị** |
 |---|---|---|---|---|
@@ -444,7 +448,7 @@ Một đơn hàng có một hoặc nhiều dòng đơn hàng (xem Order.Create.P
 | mã sự cố | mã hệ thống gán cho mỗi sự cố | chuỗi | Không áp dụng | Duy nhất |
 | mã vận đơn | mã hệ thống gán cho mỗi vận đơn | chuỗi | Không áp dụng | Duy nhất (xem Track.Assign.Shipment) |
 | mã yêu cầu | mã hệ thống gán cho mỗi yêu cầu hoàn hàng | chuỗi | Không áp dụng | Duy nhất |
-| mật khẩu | mật khẩu người dùng dùng để đăng nhập | chuỗi | 64 | Bắt buộc khi Customer đăng ký; lưu theo SEC-10. Tối thiểu 8 ký tự; cho phép mọi ký tự, không bắt buộc chữ hoa, số hay ký tự đặc biệt (xem Account.Register.Password; quyết định nhóm 10/11/2026, tham khảo S10) |
+| mật khẩu | mật khẩu người dùng dùng để đăng nhập | chuỗi | 64 | Bắt buộc khi Customer đăng ký; lưu theo SEC-10. Tối thiểu 8 ký tự; cho phép mọi ký tự, không bắt buộc chữ hoa, số hay ký tự đặc biệt (xem Account.Register.Password; quyết định nhóm 10/11/2026, tham khảo S10). "Mọi ký tự" áp cho mật khẩu có ký tự khác khoảng trắng; mật khẩu chỉ gồm khoảng trắng được coi là còn thiếu (xem Account.Register.Required; quyết định nhóm 13/11/2026) |
 | mô tả lý do | mô tả Customer nhập khi chọn lý do hoàn hàng "Khác" | chuỗi | 500 | Bắt buộc khi lý do hoàn hàng là "Khác"; không được rỗng sau khi bỏ khoảng trắng hai đầu (xem Return.Request.Reason) |
 | người báo | người dùng đã báo một sự cố | mã người dùng |  | Shipper được phân công cho đơn hàng, hoặc Admin (xem Issue.Resolve.Lost) |
 | người dùng | người có tài khoản trong hệ thống | mã người dùng<br>+ họ tên<br>+ số điện thoại<br>+ vai trò<br>+ thông tin đăng nhập |  | Customer đăng ký bằng họ tên, số điện thoại, email và mật khẩu (xem AS-2) |
@@ -479,9 +483,9 @@ Không thuộc phiên bản này. Đề bài không yêu cầu báo cáo thống
 
 ### 4.4 Toàn vẹn, lưu giữ và hủy dữ liệu
 
-**DI-1:** Hệ thống phải chỉ cho phép thêm bản ghi lịch sử trạng thái, không cho phép sửa hay xóa bản ghi đã có.
+**DI-1:** Hệ thống phải chỉ cho phép thêm bản ghi lịch sử trạng thái, không cho phép sửa hay xóa bản ghi đã có. Yêu cầu này áp cho mọi kênh: giao diện không có chức năng sửa, xóa bản ghi lịch sử trạng thái, và server từ chối mọi request sửa, xóa.
 
-**DI-2:** Hệ thống phải từ chối lưu chuỗi do người dùng nhập dài hơn giá trị ở cột Độ dài của mục 4.2 và chỉ ra trường vượt độ dài.
+**DI-2:** Hệ thống phải từ chối lưu chuỗi do người dùng nhập dài hơn giá trị ở cột Độ dài của mục 4.2 và chỉ ra tất cả các trường vượt độ dài. Số điện thoại sai độ dài được báo là sai định dạng (xem Order.Create.Phone, Account.Register.Phone), không áp yêu cầu này.
 
 Việc ghi lịch sử mỗi khi trạng thái đơn hàng thay đổi là yêu cầu Track.Update.History ở mục 3.2, mục này không viết lại.
 
@@ -541,13 +545,13 @@ Trạng thái được cập nhật theo sự kiện (xem CO-1), nên các yêu 
 
 **SEC-9:** Hệ thống phải cho người dùng đã đăng nhập đăng xuất; sau khi đăng xuất, người dùng phải đăng nhập lại để thực hiện các thao tác ở SEC-1.
 
-**SEC-10:** Hệ thống phải lưu mật khẩu dưới dạng băm bằng thuật toán băm mật khẩu thích ứng, không lưu ở dạng đọc lại được, và không cắt bớt mật khẩu dài tới 64 ký tự (xem S10, S11 ở mục 1.4).
+**SEC-10:** Hệ thống phải lưu mật khẩu dưới dạng băm bằng thuật toán băm mật khẩu thích ứng, không lưu ở dạng đọc lại được, và không cắt bớt mật khẩu dài tới 64 ký tự (xem S10, S11 ở mục 1.4). Mật khẩu phải được chuẩn hóa NFC trước khi băm, ở cả đăng ký và đăng nhập.
 
-**SEC-11:** Khi đăng nhập không thành công, hệ thống phải báo cùng một thông báo chung, không cho biết sai email hay sai mật khẩu, hay tài khoản có tồn tại hay không (xem S10 ở mục 1.4).
+**SEC-11:** Khi đăng nhập không thành công, hệ thống phải báo cùng một thông báo chung, không cho biết sai email hay sai mật khẩu, hay tài khoản có tồn tại hay không (xem S10 ở mục 1.4). Phản hồi của server cho mọi lần đăng nhập không thành công phải có cùng mã trạng thái và cùng thông báo; yêu cầu này không đo thời gian phản hồi.
 
 ### 6.3 Độ bền vững
 
-**ROB-1:** Khi người dùng đang mở một màn hình hiển thị trạng thái đơn hàng (xem RT-1, RT-2) thì mất kết nối rồi kết nối lại, hệ thống phải hiển thị trạng thái mới nhất của các đơn hàng trên màn hình đó, kể cả thay đổi xảy ra trong lúc mất kết nối.
+**ROB-1:** Khi người dùng đang mở một màn hình hiển thị trạng thái đơn hàng (xem RT-1, RT-2) thì mất kết nối rồi kết nối lại, hệ thống phải tự hiển thị trạng thái mới nhất và lịch sử trạng thái của các đơn hàng trên màn hình đó, kể cả thay đổi xảy ra trong lúc mất kết nối, mà không cần người dùng tải lại trang.
 
 Các thuộc tính chất lượng khác (hiệu năng, khả dụng, an toàn, dễ dùng) chưa có yêu cầu đo được ở phiên bản này. Vì vậy tài liệu không có yêu cầu hiệu năng (PER-x).
 
@@ -559,7 +563,7 @@ Cột Nguồn chỉ ghi "Đề bài" (tài liệu [1], mục 1.4) hoặc "Quyế
 |---|---|---|---|---|
 | BR-01 | Trạng thái đơn hàng và trạng thái yêu cầu hoàn hàng chỉ được chuyển theo các bước chuyển trên Hình A.2. | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1, S2, S5 |
 | BR-02 | Chỉ được yêu cầu hoàn hàng cho đơn hàng ở trạng thái "Đã giao". | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1 |
-| BR-03 | Thời hạn yêu cầu hoàn hàng là 15 ngày (15 × 24 giờ), tính từ thời điểm đơn hàng chuyển sang trạng thái "Đã giao"; yêu cầu gửi đúng tại thời điểm hết hạn vẫn hợp lệ. | Ràng buộc | Động | Quyết định nhóm ngày 31/10/2026 (mốc tính) và 10/11/2026 (con số), tham khảo S1 |
+| BR-03 | Thời hạn yêu cầu hoàn hàng là 15 ngày (15 × 24 giờ), tính từ thời điểm đơn hàng chuyển sang trạng thái "Đã giao"; yêu cầu gửi đúng tại thời điểm hết hạn vẫn hợp lệ. Thời điểm được so tới phút, khớp định dạng hiển thị dd/MM/yyyy HH:mm (xem 4.2). | Ràng buộc | Động | Quyết định nhóm ngày 31/10/2026 (mốc tính), 10/11/2026 (con số) và 13/11/2026 (tính tới phút), tham khảo S1 |
 | BR-04 | Lý do hoàn hàng gồm: "Hàng lỗi / hư hỏng", "Chưa nhận được hàng" và "Khác"; lý do "Khác" phải kèm mô tả. | Dữ kiện | Động | Quyết định nhóm ngày 31/10/2026 và 10/11/2026, tham khảo S1 |
 | BR-05 | Khi yêu cầu hoàn hàng được chấp nhận: lý do "Hàng lỗi / hư hỏng" thì đơn hàng chuyển sang "Hư hỏng"; lý do "Chưa nhận được hàng" thì đơn hàng chuyển sang "Thất lạc". | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1 |
 | BR-06 | Đơn hàng giao không thành công đủ 3 lần thì chuyển sang trả lại ("Đang hoàn hàng"); chưa đủ thì được giao lại. Số lần giao không thành công bằng số sự cố loại "Giao không thành công" đã ghi cho đơn hàng. | Ràng buộc | Động | Quyết định nhóm ngày 31/10/2026 (quy tắc) và 10/11/2026 (con số), tham khảo S3, S6, S7 |
@@ -636,31 +640,6 @@ Sự cố chỉ báo được khi đơn ở trạng thái "Đang giao" (T5, T9, 
 
 ## Phụ lục C Danh sách vấn đề mở
 
-Nhóm đã chốt C-1 đến C-14 ngày 10/11/2026 (C-15 đã đóng ở bản 1.0 nháp 3); kết quả đã ghi vào các mục liên quan (xem Lịch sử sửa đổi).
+Nhóm đã chốt C-1 đến C-14 ngày 10/11/2026 (C-15 đã đóng ở bản 1.0 nháp 3), C-16 đến C-33 ngày 13/11/2026, C-34 đến C-37 ngày 24/12/2026. C-38 và C-39 do TV1 quyết định ngày 26/12/2026, nhóm xác nhận qua review PR. Kết quả đã ghi vào các mục liên quan (xem Lịch sử sửa đổi).
 
-Các vấn đề dưới đây được tìm ra ngày 13/11/2026, khi viết Test Specification và khi review SRS 1.0 và Test Specification. Bản 1.0.1 chỉ liệt kê, chưa sửa yêu cầu nào. Vấn đề "Đã chốt" sẽ được ghi vào các mục liên quan ở bản 1.1. Đến lúc đó, test case ở những chỗ này chỉ kiểm phần SRS đã nêu.
-
-| Mã | Vấn đề | Ảnh hưởng tới | Hướng xử lý | Trạng thái |
-|---|---|---|---|---|
-| C-16 | Đơn có hai dòng cùng một sản phẩm thì hệ thống xử lý thế nào | Order.Create.Product | Từ chối và chỉ ra dòng trùng | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-17 | Thiếu nhiều trường bắt buộc cùng lúc thì chỉ ra một trường hay tất cả | Order.Create.Required, Account.Register.Required | Chỉ ra tất cả các trường còn thiếu | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-18 | Admin lưu phân công khi chưa chọn Shipper | Track.Assign.Shipper | Từ chối, chỉ ra phải chọn Shipper | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-19 | Customer thấy những trường nào của một bản ghi lịch sử trạng thái | Track.View.History | Thời điểm, trạng thái cũ, trạng thái mới; không hiện người đổi | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-20 | Người dùng không đồng ý ở bước xác nhận thì sao | Track.Update.Confirm, 3.0.E1, 3.0.E2, 3.0.E3, Issue.Resolve.Returned | Không lưu gì, trạng thái giữ nguyên | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-21 | Sau khi kết nối lại, màn hình có tự cập nhật không, lịch sử trạng thái có cập nhật không | 4.0.E1, ROB-1 | Tự cập nhật, không cần tải lại trang, kể cả lịch sử trạng thái | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-22 | Mật khẩu chỉ gồm khoảng trắng, trong khi §4.2 cho phép mọi ký tự | Account.Register.Required, §4.2 | Coi là thiếu; "mọi ký tự" áp cho mật khẩu có ký tự khác khoảng trắng | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-23 | Email có được bỏ khoảng trắng hai đầu trước khi kiểm định dạng không | Account.Register.Email | Có, giống cách so khớp ở Account.Register.Unique | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-24 | Mật khẩu có phân biệt chữ hoa, chữ thường không; đăng nhập khi để trống email hoặc mật khẩu thì sao | Account.Login.Credentials, Account.Login.Fail | Phân biệt chữ hoa, chữ thường; để trống thì chỉ ra trường còn thiếu | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-25 | Gửi yêu cầu hoàn hàng sai nhiều điều kiện cùng lúc thì báo lỗi nào | 5.0.E1, 5.0.E2, 5.0.E4 | Báo lỗi đầu tiên theo thứ tự kiểm ở UC-05: trạng thái, rồi thời hạn, rồi đã có yêu cầu | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-26 | Có mô tả kèm một lý do khác "Khác" thì sao | Return.Request.Reason | Không bắt buộc; có thì vẫn lưu | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-27 | Mốc 15 ngày tính chính xác tới phút hay tới giây | BR-03 | Tới phút, khớp định dạng hiển thị dd/MM/yyyy HH:mm | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-28 | Đơn đã có 3 sự cố "Giao không thành công": ghi kết quả cho sự cố thứ 1, thứ 2 có bị chặn không; một sự cố có được ghi kết quả hai lần không | Issue.Resolve.Result, BR-06 | Chặn mọi sự cố loại đó của đơn cho tới khi đơn sang "Đang hoàn hàng"; mỗi sự cố chỉ ghi kết quả một lần | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-29 | Request đăng ký gửi kèm trường vai trò | Account.Register.Role | Bỏ qua trường đó, vẫn gán Customer | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-30 | Request đăng nhập sai gửi thẳng tới server: phản hồi có phải giống nhau cả ở mã trạng thái không | SEC-11 | Cùng mã trạng thái và cùng thông báo; không đo thời gian | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-31 | DI-1 áp cho kênh nào | DI-1 | Mọi kênh: giao diện không có chức năng sửa, xóa; server từ chối request sửa, xóa | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-32 | Nhiều trường cùng vượt độ dài thì sao | DI-2 | Chỉ ra tất cả, giống C-17 | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-33 | Request tạo đơn có kèm trạng thái đích | BR-01, Track.Update.Valid | Bỏ qua, đơn luôn bắt đầu ở "Chờ xác nhận" | Đã chốt 13/11/2026, ghi vào bản 1.1 |
-| C-34 | Số điện thoại vừa sai định dạng vừa dài hơn độ dài ở §4.2 (ví dụ 11 chữ số) thì báo lỗi định dạng hay lỗi vượt độ dài | Order.Create.Phone, Account.Register.Phone, DI-2, §4.2 | Báo lỗi định dạng; DI-2 không áp cho số điện thoại vì quy tắc định dạng đã cố định độ dài | Đã chốt 24/12/2026, ghi vào bản 1.1 |
-| C-35 | Order.Done.Success (hiển thị thông báo thành công) là một bước của giao dịch Order.Done nhưng chạy sau khi đơn đã lưu; lỗi ở bước này có phải hoàn tác đơn không | Order.Done.Success, Order.Done.Failure | Hoàn tác khi lỗi xảy ra trước lúc server trả kết quả; đơn đã lưu mà trình duyệt không hiển thị được thông báo thì giữ đơn | Đã chốt 24/12/2026, ghi vào bản 1.1 |
-| C-36 | Độ dài ở §4.2 đếm theo đơn vị nào (ký tự, code point hay byte), và đếm trước hay sau khi bỏ khoảng trắng hai đầu | §4.2, DI-2, Account.Register.Password, Account.Login.Credentials, SEC-10 | Đếm số ký tự Unicode (code point) sau khi bỏ khoảng trắng hai đầu và chuẩn hóa NFC; riêng mật khẩu giữ nguyên khoảng trắng và tính cả khoảng trắng vào độ dài, chuẩn hóa NFC trước khi đếm và trước khi băm, ở cả đăng ký và đăng nhập; giao diện và server đếm giống nhau | Đã chốt 24/12/2026, ghi vào bản 1.1 |
-| C-37 | Request gửi yêu cầu hoàn hàng kèm trạng thái đích khác "Chờ duyệt" thì hệ thống từ chối hay bỏ qua trạng thái đó | BR-01, Return.Request.Store, Return.Review.Valid | Bỏ qua trạng thái gửi kèm, giống C-33; yêu cầu luôn bắt đầu ở "Chờ duyệt" | Đã chốt 24/12/2026, ghi vào bản 1.1 |
+Phiên bản này không còn vấn đề mở.
