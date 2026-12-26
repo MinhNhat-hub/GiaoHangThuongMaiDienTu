@@ -3,8 +3,8 @@
 - **Môn học:** Kiểm chứng phần mềm (SE113)
 - **Đề tài:** Hệ thống Quản lý Dịch vụ Giao hàng Thương mại Điện tử
 - **Người thực hiện:** TV4 (`@prime-2k12`)
-- **Commit kiểm thử:** `efcf042` (30 TC API thủ công), `6b00426` (7 TC biên 15 ngày 19/12/2026) và `fa9652b` (chạy trọn bộ 133 TC Playwright RET + ISS 21/12/2026)
-- **Ngày cập nhật:** 21/12/2026
+- **Commit kiểm thử:** `efcf042` (30 TC API thủ công), `6b00426` (7 TC biên 15 ngày 19/12/2026) và `fa9652b` (chạy trọn bộ 133 TC Playwright RET + ISS 21/12/2026), `e9d04b7` kèm thay đổi testid của nút Hủy bỏ ở màn hình phân công (chạy lại 3 ca RET ngày 24/12/2026).
+- **Ngày cập nhật:** 24/12/2026
 
 ## 1. Phạm vi và cách tách biệt Unit Test với System Test
 
@@ -20,9 +20,9 @@ Theo [test-assignment.xlsx](./test-assignment.xlsx) và Test Plan §3.2–§3.3,
 
 | Module | Tổng TC | Pass | Fail | Untested | Trạng thái | Ghi chú phạm vi |
 |---|---:|---:|---:|---:|---|---|
-| **RET** | 100 | **97** | **3** | **0** | Hoàn thành chạy (còn 3 ca 6.0.E1) | 22/22 TC thủ công Pass; 75/78 TC Playwright Pass (gồm `@isolated`); 3 ca `TC-RET-095..097` (`return.spec.ts:646, :662, :675`) Fail do SSE realtime ẩn nút ở tab Admin 2 trước khi test kịp bấm. |
+| **RET** | 100 | **100** | **0** | **0** | Hoàn thành | 22 ca thủ công và 78 ca Playwright đạt. Ba ca chạy lại sau PR #97 được ghi ở mục 5. |
 | **ISS** | 70 | **70** | **0** | **0** | Hoàn thành (100% Pass) | 15/15 TC thủ công gọi API trực tiếp Pass; 55/55 TC Playwright Pass (gồm `@isolated`). |
-| **Tổng cộng** | **170** | **167** | **3** | **0** | **100% đã chạy** | Đạt **98,2%** Pass (`167/170`); không còn TC nào ở trạng thái `Untested`. |
+| **Tổng cộng** | **170** | **170** | **0** | **0** | **100% đã chạy** | Kết quả gần nhất của từng ca qua các đợt kiểm thử. |
 
 ## 3. Chi tiết 37 TC thủ công đã chạy (02/12/2026 và 19/12/2026)
 
@@ -72,4 +72,16 @@ Môi trường chạy: `E2E_API_COMMAND="npm run server"`, `E2E_API_URL="http://
   - `tests/e2e/return.spec.ts:353` (`@isolated`) → **PASS**.
 - **Phân tích nguyên nhân 3 ca Fail duy nhất (`TC-RET-095`, `TC-RET-096`, `TC-RET-097` — `return.spec.ts:646, :662, :675`, ngoại lệ `6.0.E1`):**
   - Khi Admin 1 bấm Chấp nhận hoặc Từ chối yêu cầu hoàn hàng đang `Chờ duyệt`, server lập tức đẩy sự kiện SSE realtime sang tab Admin 2 (đúng `RT-2`), làm nút `admin-approve-return-btn` / `admin-reject-return-btn` trên hàng tương ứng của Admin 2 biến mất ngay trước khi kịch bản test kịp bấm vào nút cũ → timeout 240s ở `helpers/return-flows.ts:186, :202`.
-  - Theo `AGENTS.md`, TV4 không tự sửa kịch bản test `return.spec.ts` của TV1 và ghi trung thực trạng thái `Fail` kèm nguyên nhân cho 3 ca này trong `system-test-cases.xlsx` để TV1/TV2 thống nhất cách kiểm `6.0.E1` (ví dụ gọi API trực tiếp hoặc tạm ngắt SSE trước thao tác Admin 2).
+  - Ngày 21/12, ba ca này được ghi Fail trong workbook (PR #93).
+
+## 5. Chạy lại ba ca có hai Admin cùng xử lý một yêu cầu (24/12/2026)
+
+PR #97 giữ danh sách cũ trên tab Admin thứ hai bằng cách tạm giữ kết nối SSE của tab đó. Cả hai thao tác vẫn gửi tới API thật trên server cục bộ. Lần chạy này dùng thêm một tài khoản Admin tạm trong bộ nhớ.
+
+`npm run test:e2e -- tests/e2e/return.spec.ts:647 tests/e2e/return.spec.ts:664 tests/e2e/return.spec.ts:678 --reporter=list` cho kết quả **3 passed (1.9m)**.
+
+| Ca | Admin thứ nhất | Admin thứ hai | Kết quả |
+|---|---|---|---|
+| TC-RET-095 | Chấp nhận | Chấp nhận | Báo lỗi ở tab thứ hai. Lịch sử chỉ ghi một lần chuyển sang Hư hỏng. |
+| TC-RET-096 | Chấp nhận | Từ chối | Báo lỗi ở tab thứ hai. Yêu cầu vẫn ở trạng thái Đã chấp nhận. |
+| TC-RET-097 | Từ chối | Chấp nhận | Báo lỗi ở tab thứ hai. Yêu cầu vẫn bị từ chối và đơn vẫn ở trạng thái Đã giao. |
