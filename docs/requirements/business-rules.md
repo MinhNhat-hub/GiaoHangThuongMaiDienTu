@@ -1,6 +1,6 @@
 # Quy tắc nghiệp vụ của Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử
 
-| **Mã** | **Định nghĩa** | **Loại** | **Tĩnh hay động** | **Nguồn** |
+| **ID** | **Rule Definition** | **Type of Rule** | **Static or Dynamic** | **Source** |
 |---|---|---|---|---|
 | BR-01 | Trạng thái đơn hàng và trạng thái yêu cầu hoàn hàng chỉ được chuyển theo các bước chuyển trên Hình 3. | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1, S2, S5 |
 | BR-02 | Chỉ được yêu cầu hoàn hàng cho đơn hàng ở trạng thái "Đã giao". | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1 |

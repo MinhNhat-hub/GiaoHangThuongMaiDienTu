@@ -14,7 +14,7 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 |---|---|---|---|
 | TV1 | 27/12/2026 | Bản nháp đầu tiên, lập từ SRS phiên bản 1.2 | 1.0 nháp 1 |
 | TV1 | 27/12/2026 | Sửa theo góp ý ở PR #144 | 1.0 |
-| TV1 | 27/12/2026 | Đổi tham chiếu theo SRS 1.3 | 1.1 |
+| TV1 | 27/12/2026 | Đổi tham chiếu theo SRS 1.3; tiêu đề cột các bảng ở mục 2 và 3 viết bằng tiếng Anh như mẫu COS | 1.1 |
 
 ## 1 Yêu cầu nghiệp vụ
 
@@ -107,7 +107,7 @@ Phiên bản này không có phụ thuộc bên ngoài (xem 5.2).
 
 ### 2.2 Phạm vi của phiên bản đầu và các phiên bản sau
 
-| **Tính năng** | **Phiên bản 1.0** | **Để ngoài phiên bản 1.0** | **Các phiên bản sau** |
+| **Feature** | **Release 1.0** | **Not in Release 1.0** | **Later Releases** |
 |---|---|---|---|
 | FE-1, Tạo đơn hàng | Đơn có một hoặc nhiều sản phẩm; sửa hoặc hủy thao tác tạo đơn trước khi xác nhận | Sửa, hủy, tìm kiếm đơn hàng đã lưu (A35–A37); thanh toán | Chưa có kế hoạch |
 | FE-2, Theo dõi tình trạng vận chuyển | Tạo vận đơn, phân công Shipper, cập nhật và xem trạng thái, lịch sử trạng thái, thông báo trong ứng dụng | Kho trung chuyển | Chưa có kế hoạch |
@@ -139,7 +139,7 @@ Các phần sau nằm ngoài phạm vi phiên bản 1.0 (mã A trong ngoặc là
 
 ### 3.1 Các bên liên quan
 
-| **Bên liên quan** | **Giá trị chính** | **Thái độ** | **Mối quan tâm chính** | **Ràng buộc** |
+| **Stakeholder** | **Major Value** | **Attitudes** | **Major Interests** | **Constraints** |
 |---|---|---|---|---|
 | Cửa hàng (Admin) | Phân công đơn, duyệt hoàn hàng và xử lý sự cố trên cùng một hệ thống | Chưa có số liệu | Danh sách đơn ở mọi trạng thái; lịch sử trạng thái; kết quả xử lý sự cố | Tài khoản Admin có sẵn; mọi Admin thuộc cùng một cửa hàng (AS-1, AS-2) |
 | Customer | Tự tạo đơn, theo dõi đơn và yêu cầu hoàn hàng | Chưa có số liệu | Trạng thái đơn mới nhất; kết quả yêu cầu hoàn hàng | Phải đăng ký tài khoản; chỉ xem được đơn của mình (AS-2, SEC-2) |
@@ -148,7 +148,7 @@ Các phần sau nằm ngoài phạm vi phiên bản 1.0 (mã A trong ngoặc là
 
 ### 3.2 Ưu tiên của dự án
 
-| **Khía cạnh** | **Ràng buộc** | **Động lực** | **Mức linh hoạt** |
+| **Dimension** | **Constraint** | **Driver** | **Degree of Freedom** |
 |---|---|---|---|
 | Tính năng | Cả 4 tính năng FE-1 đến FE-4 phải có trong phiên bản 1.0, vì đề bài bắt buộc |  |  |
 | Chất lượng | Đạt SM-1 đến SM-4 |  |  |

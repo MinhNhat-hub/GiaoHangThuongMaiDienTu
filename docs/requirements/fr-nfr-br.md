@@ -14,7 +14,7 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 |---|---|---|---|
 | TV1 | 27/12/2026 | Bản nháp đầu tiên, lập từ SRS phiên bản 1.2 | 1.0 nháp 1 |
 | TV1 | 27/12/2026 | Chốt phiên bản 1.0 sau khi nhóm duyệt PR #144 | 1.0 |
-| TV1 | 27/12/2026 | Lập lại theo SRS 1.3: FR-13, UI-1, tên cột ở DI-2 và số hình | 1.1 |
+| TV1 | 27/12/2026 | Lập lại theo SRS 1.3: FR-13, UI-1, tên cột ở DI-2, tiêu đề cột bảng quy tắc nghiệp vụ và số hình | 1.1 |
 
 ## 1 Yêu cầu chức năng
 
@@ -195,7 +195,7 @@ Các thuộc tính chất lượng khác (hiệu năng, khả dụng, an toàn, 
 
 ## 3 Quy tắc nghiệp vụ
 
-| **Mã** | **Định nghĩa** | **Loại** | **Tĩnh hay động** | **Nguồn** |
+| **ID** | **Rule Definition** | **Type of Rule** | **Static or Dynamic** | **Source** |
 |---|---|---|---|---|
 | BR-01 | Trạng thái đơn hàng và trạng thái yêu cầu hoàn hàng chỉ được chuyển theo các bước chuyển trên Hình 3. | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1, S2, S5 |
 | BR-02 | Chỉ được yêu cầu hoàn hàng cho đơn hàng ở trạng thái "Đã giao". | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1 |

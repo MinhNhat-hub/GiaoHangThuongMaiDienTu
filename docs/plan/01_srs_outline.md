@@ -76,7 +76,7 @@ Số từ ghi trong ngoặc là số đo trong mẫu COS, dùng để biết m�
 | 6.3 Yêu cầu về bảo mật | SEC-x: bắt buộc đăng nhập; quyền theo vai trò (Customer chỉ xem/tạo đơn của mình; Shipper chỉ cập nhật đơn được phân cho mình; chỉ Admin phân công, duyệt hoàn, xử lý sự cố) | COS 6.3 (72) |
 | 6.6 Yêu cầu về độ bền vững | ROB-x: mất kết nối rồi vào lại vẫn thấy trạng thái mới nhất | COS 6.6 ROB-1 (40) |
 | 6.1, 6.4, 6.5 | Dễ dùng, an toàn, khả dụng: 1 câu, chưa có yêu cầu đo được ở phiên bản này | COS 6.1, 6.4, 6.5 |
-| **Business Rules** (`business-rules.md`) | Bảng 5 cột như COS: Mã / Định nghĩa / Loại (Dữ kiện, Ràng buộc, Tính toán: dịch từ Fact, Constraint, Computation) / Tĩnh hay động / Nguồn | COS BR (267 từ / 10 luật) + Pearls mục 6 |
+| **Business Rules** (`business-rules.md`) | Bảng 5 cột như COS: ID / Rule Definition / Type of Rule (Dữ kiện, Ràng buộc, Tính toán: dịch từ Fact, Constraint, Computation) / Static or Dynamic / Source | COS BR (267 từ / 10 luật) + Pearls mục 6 |
 | **Phụ lục A Mô hình phân tích** | Hình 3, sơ đồ trạng thái đơn hàng và yêu cầu hoàn hàng, kèm bảng chuyển trạng thái. Sơ đồ Use Case ở `use-cases.md` | COS Appendix A, Figure 3 |
 | **Phụ lục B Thuật ngữ** | Bảng: Thuật ngữ / Tiếng Anh / Từ Shopee tương ứng / Định nghĩa. Bắt buộc có định nghĩa "Hoàn hàng" và "Trả lại" theo file 03 mục 3.3 | — |
 
