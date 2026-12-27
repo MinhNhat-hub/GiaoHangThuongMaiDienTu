@@ -48,7 +48,7 @@ Nguồn đối chiếu: `srs/source/00_id_index.md` bản 02/11/2026 (61 FR, C-1
 
 - Hai phần tử dữ liệu "Admin xử lý", "thời điểm xử lý" (§4.2, ERD): bỏ vì không FR nào tạo ra. Không phải ID, chỉ ảnh hưởng ca kiểm dữ liệu nếu đã viết.
 
-## 4. Đổi mã yêu cầu chức năng ở SRS 1.2 (27/12/2026)
+## 4. Đổi mã yêu cầu chức năng ở SRS 1.2 (22/12/2026)
 
 Mọi mã dạng Nhóm.Việc.ChiTiết đổi sang FR-x, đánh số theo thứ tự ở mục 3 của SRS. Nội dung yêu cầu không đổi. Bản ghi cũ (lịch sử sửa đổi, Issue, PR trước ngày này) vẫn dùng mã cũ.
 
@@ -132,3 +132,16 @@ Dẫn chiếu cả nhóm đổi thành dải mã:
 | Issue.Resolve | FR-44 đến FR-50 |
 | Account.Register | FR-51 đến FR-57 |
 | Account.Login | FR-58, FR-59 |
+
+## 5. Tách Use Case và quy tắc nghiệp vụ ra file riêng (22/12/2026)
+
+Không ID nào đổi. SRS ghi lại mã Nhóm.Việc.ChiTiết ở mục 3, kèm mã FR-x theo bảng ở mục 4. Ngoài ra chỉ đổi chỗ đặt nội dung và số mục; bảng ở mục 1 đến mục 3 phía trên ghi số mục cũ.
+
+| Mục trước khi tách | Sau khi tách |
+|---|---|
+| 3.1.2, 3.2.2, 3.3.2, 3.4.2.2 Use Case | `docs/requirements/use-cases.md` |
+| 3.1.3, 3.2.3, 3.3.3 Yêu cầu chức năng | 3.1.2, 3.2.2, 3.3.2 |
+| 3.4.2.3 Yêu cầu chức năng | 3.4.2.2 |
+| 7 Quy tắc nghiệp vụ | `docs/requirements/business-rules.md` |
+
+Hình A.2 trong `docs/srs/SRS.md` là Hình 3 trong `docs/requirements/srs.md`; Hình A.1 là sơ đồ Use Case trong `docs/requirements/use-cases.md`.

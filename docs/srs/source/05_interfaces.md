@@ -1,22 +1,21 @@
-# 5 Yêu cầu giao tiếp bên ngoài
+# 5. External Interface Requirements
 
-## 5.1 Giao diện người dùng
+## 5.1 User Interfaces
 
-- **UI-1:** Hệ thống phải cung cấp các màn hình: Đăng nhập, Đăng ký, Trang chủ Customer, Tạo đơn hàng, Chi tiết đơn hàng, Yêu cầu hoàn hàng, Theo dõi vận chuyển, Bảng điều khiển Admin, Màn hình giao hàng của Shipper.
+- **UI-1:** Hệ thống phải cung cấp các màn hình: Đăng nhập, Đăng ký, Trang chủ Customer, Tạo đơn hàng, Chi tiết đơn hàng, Yêu cầu hoàn hàng, Theo dõi vận chuyển, Bảng điều khiển Admin, Màn hình giao hàng của Shipper. Bố cục từng màn hình theo mockup [21].
 
-> [Ghi chú: Bố cục chi tiết của từng màn hình theo mockup ở giai đoạn 2.]
 
-## 5.2 Giao diện phần mềm
+## 5.2 Software Interfaces
 
 Không có.
 
 > [Ghi chú: Hệ thống không kết nối với hệ thống phần mềm bên ngoài. Thông báo cho Customer nằm trong ứng dụng (xem CI-1).]
 
-## 5.3 Giao diện phần cứng
+## 5.3 Hardware Interfaces
 
 Không có.
 
-## 5.4 Giao diện truyền thông
+## 5.4 Communications Interfaces
 
 - **CI-1:** Hệ thống phải hiển thị thông báo trong ứng dụng cho Customer đang đăng nhập, ở bất kỳ màn hình nào, mỗi khi trạng thái một đơn hàng của Customer đó thay đổi.
 

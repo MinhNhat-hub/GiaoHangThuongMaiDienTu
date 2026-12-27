@@ -1,6 +1,6 @@
-# Khung ID của SRS (cập nhật 27/12/2026)
+# Khung ID của SRS (cập nhật 22/12/2026)
 
-`docs/srs/SRS.md` là bản gốc của SRS. File này ghi **nguồn** của từng ID, trạng thái, BR và vấn đề mở trong SRS.md. Thêm, đổi hay bỏ ID trong SRS.md thì sửa file này và chương tương ứng trong `source/` trong cùng PR. Không tự thêm ID, trạng thái, BR hay con số khi chưa có nguồn. Bản đầu của file này là **danh sách ID gửi TV2** (mốc M1 31/10, kế hoạch mục 4).
+`docs/srs/SRS.md` là bản gốc của SRS; bản gốc của Use Case là `docs/requirements/use-cases.md` và của quy tắc nghiệp vụ là `docs/requirements/business-rules.md`. File này ghi **nguồn** của từng ID, trạng thái, BR và vấn đề mở trong SRS.md. Thêm, đổi hay bỏ ID trong SRS.md thì sửa file này và chương tương ứng trong `source/` trong cùng PR. Không tự thêm ID, trạng thái, BR hay con số khi chưa có nguồn. Bản đầu của file này là **danh sách ID gửi TV2** (mốc M1 31/10, kế hoạch mục 4).
 
 ## 0. Mã nguồn dùng trong file này
 
@@ -13,7 +13,7 @@
 | A-xx | Dòng backlog `BackLogPlan.xlsx`, ánh xạ ở `docs/plan/04_backlog_assignment.md` |
 | S1–S13 | Nguồn tham khảo bên ngoài. S1–S5: Shopee/SPX, danh sách ở 03 §1. S6–S13: thêm ngày 10/11/2026 (GHN, GHTK, Quyết định 798/QĐ-BTTTT, WHATWG HTML, OWASP Authentication, OWASP Password Storage, RFC 5321, Luật 91/2025/QH15), danh sách ở SRS §1.4 |
 | COS | Bộ mẫu `COS_Document_Example` (học format, không phải nguồn nghiệp vụ) |
-| PL-C | Quyết định khi chốt vấn đề ở Phụ lục C; mã C-x sau PL-C là vấn đề được chốt. Ngày và người chốt: nhóm chốt C-1 đến C-14 (10/11/2026), C-16 đến C-33 (13/11/2026), C-34 đến C-37 (24/12/2026); TV1 quyết định C-38, C-39 (26/12/2026), nhóm xác nhận qua review PR. Xem mục 9 |
+| PL-C | Quyết định khi chốt vấn đề ở Phụ lục C; mã C-x sau PL-C là vấn đề được chốt. Ngày và người chốt: nhóm chốt C-1 đến C-14 (10/11/2026), C-16 đến C-33 (13/11/2026), C-34 đến C-37 (19/12/2026); TV1 quyết định C-38, C-39 (21/12/2026), nhóm xác nhận qua review PR. Xem mục 9 |
 
 Cột "Nguồn" của BR ghi đúng luật 01 §1: "Đề bài", hoặc "Quyết định nhóm ngày …", kèm mã S nếu lấy ý từ Shopee/SPX.
 
@@ -86,7 +86,7 @@ Không có "Đã hủy" (hủy đơn ngoài phạm vi, 03 §4). Không có trạ
 
 Trạng thái kết thúc: `Bị từ chối`, `Hoàn tất`.
 
-## 4. Use Case (SRS §3, Phụ lục A.1) — nguồn 01 §1, §2; TV1_SRS "Xong khi"
+## 4. Use Case (`docs/requirements/use-cases.md`, SRS Phụ lục A.1) — nguồn 01 §1, §2; TV1_SRS "Xong khi"
 
 Mỗi UC có `PRE-1: Người dùng đã đăng nhập với vai trò …`. Người tạo: **TV1**. Ngày tạo: **31/10/2026**. Độ ưu tiên: **Cao** (mục 2). Tần suất sử dụng: **Chưa có số liệu** (01 §2).
 
@@ -122,7 +122,7 @@ Mỗi UC có `PRE-1: Người dùng đã đăng nhập với vai trò …`. Ngư
 | Trả lại — 3.0.E2 + UC-07 | Shipper không giao được cho người nhận khi đơn ở `Đang giao` | Shipper | Ghi sự cố loại "Giao không thành công"; nếu chưa đạt BR-06 thì cho giao lại (3.1); nếu đạt thì Admin chuyển trả lại (UC-07) | `Giao không thành công` (T5) → `Đang giao` (T6) hoặc `Đang hoàn hàng` (T7) → `Đã hoàn về người bán` (T8) |
 | Thất lạc — 3.0.E3 + 7.1 | Không tìm thấy hàng khi đơn ở `Đang giao` | Shipper, hoặc Admin | Ghi sự cố loại "Thất lạc", đổi trạng thái, hiển thị cho Admin (RT-2) | `Thất lạc` (T10). Ngả người mua: T12 |
 
-## 5. Yêu cầu chức năng (SRS §3) — mã `FR-x`, đánh số liên tục từ SRS 1.2; trước đó là `Nhóm.Việc.ChiTiết` (01 §0, §3), đối chiếu ở `srs_id_changes.md` mục 4
+## 5. Yêu cầu chức năng (SRS §3) — mã `FR-x`, đánh số liên tục từ SRS 1.2, ghi kèm mã `Nhóm.Việc.ChiTiết` (01 §0, §3), đối chiếu ở `srs_id_changes.md` mục 4
 
 Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung phải viết, không phải câu cuối cùng.
 
@@ -145,7 +145,7 @@ Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung ph�
 | FR-10 | Gán mã đơn hàng duy nhất và lưu đơn với trạng thái `Chờ xác nhận` (Hình A.2); bỏ qua trạng thái đích gửi kèm request | 03 §4, T1; PL-C (C-33) |
 | FR-11 | Ghi bản ghi đầu tiên vào lịch sử trạng thái của đơn (xem FR-24) | 01 §3 |
 | FR-12 | Hiển thị thông báo tạo đơn thành công kèm mã đơn hàng; đơn đã lưu mà trình duyệt không hiển thị được thông báo thì giữ đơn | COS Order.Pay.OK; PL-C (C-35) |
-| FR-13 | Nếu bước nào của FR-10 đến FR-14 lỗi trước khi server trả kết quả: hoàn tác (rollback) giao dịch | 01 §4.1, COS Order.Done.Failure; PL-C (C-35) |
+| FR-13 | Nếu bước nào của FR-10 đến FR-12 lỗi trước khi server trả kết quả: hoàn tác (rollback) giao dịch | 01 §4.1, COS Order.Done.Failure; PL-C (C-35) |
 | FR-14 | Khi FR-13 xảy ra: báo Customer tạo đơn không thành công kèm lý do | 01 §4.1, COS Order.Done.Failure |
 
 ### 3.2 Theo dõi tình trạng vận chuyển — UC-02, UC-03, UC-04
@@ -244,7 +244,7 @@ Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung ph�
 | AS-5 | Cửa hàng đặt thời hạn lưu và xóa dữ liệu cá nhân theo Luật 91/2025/QH15; phiên bản 1.0 không có chức năng xóa dữ liệu cá nhân | S13, quyết định nhóm 11/11/2026 |
 | DI-1 | Bản ghi lịch sử trạng thái chỉ được thêm, không được sửa hay xóa. Thời hạn lưu: chưa có số liệu. Áp cho mọi kênh: giao diện không có chức năng sửa, xóa; server từ chối request sửa, xóa | 01 §1 (4.4); PL-C (C-31) |
 | DI-2 | Hệ thống từ chối lưu chuỗi do người dùng nhập dài hơn độ dài ở 4.2 và chỉ ra tất cả các trường vượt độ dài; không áp cho số điện thoại | Quyết định ngày 13/11/2026 (TV1); nhóm xác nhận qua review PR; PL-C (C-32, C-34, C-36) |
-| UI-1 | Có các màn hình: Đăng nhập, Đăng ký, Trang chủ Customer, Tạo đơn hàng, Chi tiết đơn hàng, Yêu cầu hoàn hàng, Theo dõi vận chuyển, Bảng điều khiển Admin, Màn hình giao hàng của Shipper. Bố cục chi tiết theo mockup ở giai đoạn 2 | A8–A16, KH 1.4 |
+| UI-1 | Có các màn hình: Đăng nhập, Đăng ký, Trang chủ Customer, Tạo đơn hàng, Chi tiết đơn hàng, Yêu cầu hoàn hàng, Theo dõi vận chuyển, Bảng điều khiển Admin, Màn hình giao hàng của Shipper. Bố cục từng màn hình theo mockup | A8–A16, KH 1.4 |
 | SI | Không có (không kết nối hệ thống ngoài; thông báo nằm trong ứng dụng, xem CI-1) | 01 §1 (5.2); PL-C (C-2) |
 | (5.3) | Không có giao diện phần cứng | 01 §1 (5.3) |
 | CI-1 | Thông báo trong ứng dụng cho Customer đang đăng nhập, ở bất kỳ màn hình nào, khi trạng thái đơn của Customer thay đổi; không lưu danh sách thông báo | A53, 01 §1 (5.4); PL-C (C-2) |
@@ -267,7 +267,7 @@ Dòng cuối §6: các thuộc tính chất lượng khác (hiệu năng, khả 
 
 §4.3 Báo cáo: "Không thuộc phiên bản này" (KH 1.1).
 
-## 7. Quy tắc nghiệp vụ (SRS §7) — bảng 5 cột như COS
+## 7. Quy tắc nghiệp vụ (`docs/requirements/business-rules.md`) — bảng 5 cột như COS
 
 | ID | Định nghĩa | Loại | Tĩnh / Động | Nguồn | Được tham chiếu bởi |
 |---|---|---|---|---|---|
@@ -297,11 +297,11 @@ Dòng cuối §6: các thuộc tính chất lượng khác (hiệu năng, khả 
 | trạng thái đơn hàng | chuỗi | 9 giá trị ở mục 3a, chép từ Hình A.2 |
 | vận đơn | mã vận đơn + Shipper được phân công + thời điểm tạo vận đơn | |
 | lịch sử trạng thái | đơn hàng + người đổi + thời điểm + trạng thái cũ + trạng thái mới | Chỉ thêm (DI-1). Bản ghi đầu tiên: trạng thái cũ để trống |
-| yêu cầu hoàn hàng | mã yêu cầu + đơn hàng + lý do hoàn hàng + mô tả lý do + trạng thái yêu cầu hoàn hàng + thời điểm gửi + lý do từ chối | Lý do từ chối bắt buộc khi bị từ chối (PL-C, C-6). Mỗi đơn tối đa 1 yêu cầu (PL-C, C-12) |
+| yêu cầu hoàn hàng | mã yêu cầu + đơn hàng + lý do hoàn hàng + 0:1{mô tả lý do} + trạng thái yêu cầu hoàn hàng + thời điểm gửi + 0:1{lý do từ chối} | Lý do từ chối bắt buộc khi bị từ chối (PL-C, C-6). Mỗi đơn tối đa 1 yêu cầu (PL-C, C-12) |
 | lý do hoàn hàng | chuỗi | Giá trị ở BR-04 |
 | mô tả lý do | chuỗi | Bắt buộc khi lý do là "Khác" (PL-C, C-5) |
 | trạng thái yêu cầu hoàn hàng | chuỗi | 4 giá trị ở mục 3b, chép từ Hình A.2 |
-| sự cố | mã sự cố + đơn hàng + loại sự cố + người báo + thời điểm báo + kết quả xử lý | |
+| sự cố | mã sự cố + đơn hàng + loại sự cố + người báo + thời điểm báo + 0:1{kết quả xử lý} | |
 | loại sự cố | chuỗi | Hàng hỏng, Giao không thành công, Thất lạc |
 | kết quả xử lý | chuỗi do Admin nhập | BR-07. Bắt buộc, không rỗng (PL-C, C-14) |
 | số lần giao không thành công | số nguyên, tính ra, không lưu | Theo BR-06 |
@@ -312,7 +312,7 @@ Dòng cuối §6: các thuộc tính chất lượng khác (hiệu năng, khả 
 
 ## 9. Phụ lục C — vấn đề đã chốt và vấn đề mở
 
-Nhóm chốt C-1 đến C-14 ngày 10/11/2026 (mã PL-C ở mục 0). C-15 (ngày ghi ở cột Nguồn của BR) đã đóng ở bản 1.0 nháp 3 với "Quyết định nhóm ngày 31/10/2026". SRS 1.0.1 thêm C-16 đến C-37 vào Phụ lục C (bảng thứ hai bên dưới); SRS 1.0.3 chốt C-34 đến C-37 ngày 24/12/2026; SRS 1.0.4 ghi rõ cách chuẩn hóa mật khẩu ở C-36; SRS 1.1 ghi C-16 đến C-37 vào các mục liên quan, thêm FR-28 theo C-38, ghi C-39 vào FR-4 (TV1 quyết định 26/12/2026, nhóm xác nhận qua review PR) và không còn vấn đề mở.
+Nhóm chốt C-1 đến C-14 ngày 10/11/2026 (mã PL-C ở mục 0). C-15 (ngày ghi ở cột Nguồn của BR) đã đóng ở bản 1.0 nháp 3 với "Quyết định nhóm ngày 31/10/2026". SRS 1.0.1 thêm C-16 đến C-37 vào Phụ lục C (bảng thứ hai bên dưới); SRS 1.0.3 chốt C-34 đến C-37 ngày 19/12/2026; SRS 1.0.4 ghi rõ cách chuẩn hóa mật khẩu ở C-36; SRS 1.1 ghi C-16 đến C-37 vào các mục liên quan, thêm FR-28 theo C-38, ghi C-39 vào FR-4 (TV1 quyết định 21/12/2026, nhóm xác nhận qua review PR) và không còn vấn đề mở.
 
 | ID | Vấn đề | Kết quả | Nguồn tham khảo |
 |---|---|---|---|
@@ -353,12 +353,12 @@ C-16 đến C-37 được tìm ra ngày 13/11/2026, khi viết Test Specificatio
 | C-31 | DI-1 áp cho kênh nào | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
 | C-32 | Nhiều trường cùng vượt độ dài thì sao | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
 | C-33 | Request tạo đơn có kèm trạng thái đích | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
-| C-34 | Số điện thoại vừa sai định dạng vừa dài hơn độ dài ở §4.2 (ví dụ 11 chữ số) thì báo lỗi định dạng hay lỗi vượt độ dài | Đã chốt 24/12/2026, đã ghi vào bản 1.1 |
-| C-35 | FR-12 (hiển thị thông báo thành công) là một bước của giao dịch FR-10 đến FR-14 nhưng chạy sau khi đơn đã lưu; lỗi ở bước này có phải hoàn tác đơn không | Đã chốt 24/12/2026, đã ghi vào bản 1.1 |
-| C-36 | Độ dài ở §4.2 đếm theo đơn vị nào (ký tự, code point hay byte), và đếm trước hay sau khi bỏ khoảng trắng hai đầu | Đã chốt 24/12/2026, đã ghi vào bản 1.1 |
-| C-37 | Request gửi yêu cầu hoàn hàng kèm trạng thái đích khác "Chờ duyệt" thì hệ thống từ chối hay bỏ qua trạng thái đó | Đã chốt 24/12/2026, đã ghi vào bản 1.1 |
+| C-34 | Số điện thoại vừa sai định dạng vừa dài hơn độ dài ở §4.2 (ví dụ 11 chữ số) thì báo lỗi định dạng hay lỗi vượt độ dài | Đã chốt 19/12/2026, đã ghi vào bản 1.1 |
+| C-35 | FR-12 (hiển thị thông báo thành công) là một bước của giao dịch FR-10 đến FR-14 nhưng chạy sau khi đơn đã lưu; lỗi ở bước này có phải hoàn tác đơn không | Đã chốt 19/12/2026, đã ghi vào bản 1.1 |
+| C-36 | Độ dài ở §4.2 đếm theo đơn vị nào (ký tự, code point hay byte), và đếm trước hay sau khi bỏ khoảng trắng hai đầu | Đã chốt 19/12/2026, đã ghi vào bản 1.1 |
+| C-37 | Request gửi yêu cầu hoàn hàng kèm trạng thái đích khác "Chờ duyệt" thì hệ thống từ chối hay bỏ qua trạng thái đó | Đã chốt 19/12/2026, đã ghi vào bản 1.1 |
 
-C-38 và C-39 được nêu khi review PR. TV1 quyết định ngày 26/12/2026, nhóm xác nhận qua review PR.
+C-38 và C-39 được nêu khi review PR. TV1 quyết định ngày 21/12/2026, nhóm xác nhận qua review PR.
 
 | ID | Vấn đề | Kết quả | Nguồn |
 |---|---|---|---|
