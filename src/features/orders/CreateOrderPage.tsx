@@ -254,10 +254,16 @@ export const CreateOrderPage: React.FC = () => {
             </p>
           ) : (
             <div className="space-y-3">
-              {lines.map((line, index) => (
+              {lines.map((line, index) => {
+                const lineDuplicateError = lineErrors.duplicateLineErrors?.[index];
+                return (
                 <div
                   key={line.key}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end bg-mint-neutral/40 p-3.5 rounded-xl border border-mint-secondary/15"
+                  className={`grid grid-cols-1 sm:grid-cols-12 gap-3 items-end p-3.5 rounded-xl border ${
+                    lineDuplicateError
+                      ? 'bg-red-50/40 border-red-400'
+                      : 'bg-mint-neutral/40 border-mint-secondary/15'
+                  }`}
                 >
                   <div className="sm:col-span-7 space-y-1">
                     <label className="block text-xs font-semibold text-mint-primary">
@@ -265,11 +271,16 @@ export const CreateOrderPage: React.FC = () => {
                     </label>
                     <select
                       data-testid={TEST_IDS.ORDER.PRODUCT_SELECT}
+                      aria-invalid={Boolean(lineDuplicateError)}
                       value={line.productId}
                       onChange={(event) =>
                         handleLineChange(line.key, 'productId', event.target.value)
                       }
-                      className="w-full px-3 py-2 text-sm rounded-lg border border-mint-secondary/30 bg-card text-mint-primary focus:outline-none focus:ring-2 focus:ring-mint-tertiary"
+                      className={`w-full px-3 py-2 text-sm rounded-lg border bg-card text-mint-primary focus:outline-none focus:ring-2 ${
+                        lineDuplicateError
+                          ? 'border-red-500 focus:ring-red-500'
+                          : 'border-mint-secondary/30 focus:ring-mint-tertiary'
+                      }`}
                     >
                       <option value="">-- Chọn sản phẩm --</option>
                       {products.map((product) => (
@@ -278,6 +289,11 @@ export const CreateOrderPage: React.FC = () => {
                         </option>
                       ))}
                     </select>
+                    {lineDuplicateError && (
+                      <p role="alert" className="text-xs font-medium text-red-600">
+                        {lineDuplicateError}
+                      </p>
+                    )}
                   </div>
 
                   <div className="sm:col-span-3 space-y-1">
@@ -309,7 +325,8 @@ export const CreateOrderPage: React.FC = () => {
                     </button>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
 

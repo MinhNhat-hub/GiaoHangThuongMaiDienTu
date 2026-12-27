@@ -38,6 +38,8 @@ export interface OrderRecipientInput {
 export interface OrderLineErrors {
   productError?: string;
   quantityError?: string;
+  duplicateLineIndices?: number[];
+  duplicateLineErrors?: Record<number, string>;
 }
 
 export interface OrderRecipientErrors {
@@ -117,15 +119,20 @@ export function validateOrderLines(lines: OrderLineInput[]): OrderLineErrors {
     return errors;
   }
 
-  const seenProducts = new Set<string>();
-  for (const line of lines) {
+  let hasMissingProduct = false;
+  const productLineIndices = new Map<string, number[]>();
+
+  lines.forEach((line, index) => {
     const productId = line.productId.trim();
     if (!productId) {
-      errors.productError = 'Vui lòng chọn sản phẩm cho tất cả các dòng.';
-    } else if (seenProducts.has(productId)) {
-      errors.productError = 'Không được chọn trùng cùng một sản phẩm trên nhiều dòng.';
+      hasMissingProduct = true;
     } else {
-      seenProducts.add(productId);
+      const existing = productLineIndices.get(productId);
+      if (existing) {
+        existing.push(index);
+      } else {
+        productLineIndices.set(productId, [index]);
+      }
     }
 
     const rawQty = line.quantity.trim();
@@ -134,6 +141,40 @@ export function validateOrderLines(lines: OrderLineInput[]): OrderLineErrors {
     } else if (!/^\d+$/.test(rawQty) || Number(rawQty) < APP_CONFIG.VALIDATION.MIN_ITEM_QUANTITY) {
       errors.quantityError = 'Số lượng phải là số nguyên lớn hơn hoặc bằng 1.';
     }
+  });
+
+  const duplicateGroups = Array.from(productLineIndices.values()).filter(
+    (indices) => indices.length > 1
+  );
+
+  if (duplicateGroups.length > 0) {
+    const duplicateLineIndices: number[] = [];
+    const duplicateLineErrors: Record<number, string> = {};
+
+    for (const group of duplicateGroups) {
+      for (const lineIndex of group) {
+        duplicateLineIndices.push(lineIndex);
+        const otherLines = group
+          .filter((idx) => idx !== lineIndex)
+          .map((idx) => idx + 1)
+          .join(', ');
+        duplicateLineErrors[lineIndex] = `Trùng sản phẩm với dòng ${otherLines}.`;
+      }
+    }
+
+    duplicateLineIndices.sort((a, b) => a - b);
+    errors.duplicateLineIndices = duplicateLineIndices;
+    errors.duplicateLineErrors = duplicateLineErrors;
+
+    const duplicateSummary = duplicateGroups
+      .map((group) => `dòng ${group.map((idx) => idx + 1).join(', ')}`)
+      .join('; ');
+
+    errors.productError = hasMissingProduct
+      ? `Vui lòng chọn sản phẩm cho tất cả các dòng và không chọn trùng sản phẩm (${duplicateSummary}).`
+      : `Không được chọn trùng cùng một sản phẩm (${duplicateSummary}).`;
+  } else if (hasMissingProduct) {
+    errors.productError = 'Vui lòng chọn sản phẩm cho tất cả các dòng.';
   }
 
   return errors;
