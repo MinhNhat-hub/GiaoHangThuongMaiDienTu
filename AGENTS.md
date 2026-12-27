@@ -33,7 +33,7 @@ Agent đọc tệp này trước khi làm việc trong kho. Agent xuyên qua ran
 - **Server** (`src/server/`): Node.js `http`, TypeScript, API REST ở `/api/v1`, đẩy cập nhật trạng thái qua SSE ở `/api/v1/events`.
   - `router.ts`: chỉ xác thực và phân quyền theo vai trò (SEC-x), đọc request, gọi `storage.ts` và trả mã lỗi HTTP.
   - `storage.ts`: dữ liệu và quy tắc nghiệp vụ. Quy tắc nghiệp vụ và mọi bước chuyển trạng thái (Hình 3 của SRS, BR-01, BR-02 đến BR-07) phải đặt ở đây.
-  - `auth.ts`: băm mật khẩu bằng scrypt (SEC-10). `events.ts`: kênh SSE. `seedData.ts`: dữ liệu seed. `failureInjection.ts`: giả lỗi lưu cho test, bật bằng header `X-Simulate-Failure`.
+  - `auth.ts`: băm mật khẩu bằng scrypt (SEC-10). `events.ts`: kênh SSE. `seedData.ts`: dữ liệu seed. `failureInjection.ts`: giả lỗi lưu cho test, bật bằng header `X-Simulate-Failure`. `staticFiles.ts`: phục vụ client đã build khi `SERVE_CLIENT=true`.
 - **Dữ liệu** giữ trong bộ nhớ của server, không có database server. Khởi động lại server thì dữ liệu nạp lại từ seed.
 - Ranh giới: không đưa quy tắc nghiệp vụ hay kiểm tra phân quyền chỉ vào client. Không sửa `seedData.ts` hay `failureInjection.ts` để test qua.
 

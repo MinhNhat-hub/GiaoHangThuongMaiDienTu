@@ -11,7 +11,7 @@ export interface UserAccount extends UserProfile {
   passwordHash: string;
 }
 
-const defaultPasswordHash = hashPassword('Password123!');
+const defaultPasswordHash = hashPassword(process.env.SEED_ACCOUNT_PASSWORD || 'Password123!');
 
 export const SEED_USERS: UserAccount[] = [
   {

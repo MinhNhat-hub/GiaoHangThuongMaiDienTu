@@ -130,3 +130,20 @@ Hai test gắn thẻ `@isolated` xóa hết danh sách sự cố hoặc yêu c�
 ```
 npx playwright test --grep @isolated
 ```
+
+### Deploy lên Render
+
+`render.yaml` khai báo một web service gói Free. Service này build client rồi chạy server Node với `SERVE_CLIENT=true`, nên giao diện và API dùng chung một địa chỉ.
+
+1. Trong Render Dashboard, chọn New > Blueprint rồi chọn repo này.
+2. Bấm Deploy Blueprint. Render tự tạo giá trị cho `SEED_ACCOUNT_PASSWORD`.
+3. Mở tab Environment của service để lấy `SEED_ACCOUNT_PASSWORD`. Đây là mật khẩu chung của các tài khoản seed trên bản deploy, không commit giá trị này.
+
+Gói Free tắt service sau 15 phút không có request và cần khoảng một phút để chạy lại. Mỗi lần service khởi động lại hoặc deploy lại, dữ liệu trở về seed và người dùng phải đăng nhập lại.
+
+Chạy thử bản này trên máy (PowerShell), rồi mở `http://localhost:3000`:
+
+```
+npm run build
+$env:SERVE_CLIENT="true"; npm run server
+```
