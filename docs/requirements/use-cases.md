@@ -1,6 +1,6 @@
 # Use Case cho Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử, phiên bản 1.0
 
-Phiên bản 1.0 nháp 1
+Phiên bản 1.0
 
 Soạn bởi TV1
 
@@ -13,6 +13,7 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 | **Tên** | **Ngày** | **Lý do thay đổi** | **Phiên bản** |
 |---|---|---|---|
 | TV1 | 27/12/2026 | Bản nháp đầu tiên, lập từ SRS phiên bản 1.2 | 1.0 nháp 1 |
+| TV1 | 27/12/2026 | Sửa theo góp ý ở PR #144 | 1.0 |
 
 Các lớp người dùng (mục 2.2 của SRS) cho ra các tác nhân chính và Use Case sau của Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử:
 
