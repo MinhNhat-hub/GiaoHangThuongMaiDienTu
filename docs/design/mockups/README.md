@@ -31,7 +31,8 @@ Bộ 9 mockup giao diện người dùng (thiết kế theo hệ thống thiết
 
 ### A9 — Đăng ký (`02-register-screen.svg`)
 ![Đăng ký](02-register-screen.svg)
-- **Trường nhập**: Họ tên (tối đa 100 ký tự), Số điện thoại (10 chữ số bắt đầu bằng `0`), Email (tối đa 254 ký tự), Mật khẩu (8–64 ký tự).
+- **Bố cục**: Thanh đầu trang, vùng ảnh giới thiệu bên trái, khung đăng ký bên phải và thanh chân trang.
+- **Trường nhập**: Họ và Tên (tối đa 100 ký tự), Số điện thoại (10 chữ số bắt đầu bằng `0`), Địa chỉ Email (tối đa 254 ký tự), Mật khẩu (8–64 ký tự).
 - **Hành động**: Nút `Đăng ký`; liên kết quay lại `Đăng nhập` (`/login`).
 
 ### A10 — Bảng điều khiển Admin (`03-admin-dashboard.svg`)
