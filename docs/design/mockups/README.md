@@ -26,8 +26,9 @@ Bộ 9 mockup giao diện người dùng (thiết kế theo hệ thống thiết
 
 ### A8 — Đăng nhập (`01-login-screen.svg`)
 ![Đăng nhập](01-login-screen.svg)
+- **Bố cục**: Thanh đầu trang, vùng ảnh giới thiệu bên trái, khung đăng nhập bên phải và thanh chân trang.
 - **Trường nhập**: Email, Mật khẩu.
-- **Hành động**: Nút `Đăng nhập`; liên kết điều hướng `Đăng ký tài khoản Customer` sang màn hình Đăng ký (`/register`).
+- **Hành động**: Nút `Đăng nhập`; liên kết `Đăng ký` sang màn hình Đăng ký (`/register`).
 
 ### A9 — Đăng ký (`02-register-screen.svg`)
 ![Đăng ký](02-register-screen.svg)
