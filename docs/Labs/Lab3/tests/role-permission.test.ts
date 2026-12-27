@@ -66,7 +66,9 @@ describe('Function20 RolePermission', () => {
 
   it('UTCID02: a customer cannot create an order in the name of another customer', async () => {
     const before = defaultStorage.listOrders({ customerId: otherCustomer.id }).total;
-    await send(scenario.customer, 'POST', '/orders', { ...NEW_ORDER, customerId: otherCustomer.id });
+    const response = await send(scenario.customer, 'POST', '/orders', { ...NEW_ORDER, customerId: otherCustomer.id });
+    expect(response.status).toBe(201);
+    expect(((await response.json()) as { data: Order }).data.customerId).toBe(scenario.customer.id);
     expect(defaultStorage.listOrders({ customerId: otherCustomer.id }).total).toBe(before);
   });
 
@@ -78,7 +80,8 @@ describe('Function20 RolePermission', () => {
   it('UTCID04: a customer cannot request a return for the order of another customer', async () => {
     const order = scenario.delivered();
     const response = await requestReturn(otherCustomer, order.id);
-    expect(response.ok).toBe(false);
+    expect(response.status).toBe(400);
+    expect(((await response.json()) as { error: { message: string } }).error.message).toContain('không có quyền');
     expect(defaultStorage.listReturns().filter((request) => request.orderId === order.id)).toHaveLength(0);
   });
 

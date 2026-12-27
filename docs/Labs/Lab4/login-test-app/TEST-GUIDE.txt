@@ -12,7 +12,7 @@ Customer A, Customer B và tài khoản an@gmail.com phải đăng ký trước;
 ======================================================================
 1. CHẠY ỨNG DỤNG
 ======================================================================
-Cần: máy đã cài Node.js 18 trở lên (kiểm bằng lệnh: node -v; nếu chưa có thì cài bản LTS
+Cần: máy đã cài Node.js 20 trở lên (kiểm bằng lệnh: node -v; nếu chưa có thì cài bản LTS
 tại nodejs.org). Không cần npm install, không cần mạng.
 
 1. Mở thư mục login-test-app (trong repo: docs/Labs/Lab4/login-test-app).
