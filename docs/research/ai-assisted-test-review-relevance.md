@@ -5,7 +5,7 @@ Tài liệu này xét xem 7 repo trong [repo-summaries.md](repo-summaries.md) gi
 1. Đề tài nghiên cứu của nhóm 10: *AI-Assisted Unit Test Review: Can AI improve the quality of human-written unit tests?* Khoảng trống: sinh test bằng AI đã được nghiên cứu nhiều hơn review test bằng AI. Phương pháp dự kiến: AI reviewer + quality rubric + human evaluation. Hội nghị tham khảo: ICST, ESEM, APSEC.
 2. Dự án nền: web Quản lý Dịch vụ Giao hàng TMĐT (Customer, Admin, Shipper; đơn hàng, vận đơn, hoàn hàng, sự cố, cập nhật real-time). Đây là nơi lấy unit test do người viết để AI review.
 
-Các phần sau dựa trên README của repo và tài liệu trong kho (SRS §7, kế hoạch RES-01…RES-16). Chỗ nào là suy luận của người viết thì ghi rõ "đề xuất".
+Các phần sau dựa trên README của repo và tài liệu trong kho (`docs/requirements/business-rules.md`, kế hoạch RES-01…RES-16). Chỗ nào là suy luận của người viết thì ghi rõ "đề xuất".
 
 ## 1. Kết luận ngắn
 
@@ -99,7 +99,7 @@ Với RES-02, STORM/Co-STORM có thể sinh bản tổng quan ban đầu về "L
 
 ## 5. Liên hệ với dự án giao hàng
 
-Unit test cần review nằm ở phần nghiệp vụ của dự án; luật trong SRS §7 là nơi AI reviewer dễ tìm thiếu sót nhất:
+Unit test cần review nằm ở phần nghiệp vụ của dự án; luật trong `docs/requirements/business-rules.md` là nơi AI reviewer dễ tìm thiếu sót nhất:
 
 | Luật | Điểm test hay thiếu (ví dụ để rubric bám vào) |
 |---|---|

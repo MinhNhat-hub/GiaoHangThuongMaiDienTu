@@ -6,17 +6,17 @@ Soạn bởi TV1
 
 Nhóm 10 – SE113 Kiểm chứng phần mềm
 
-27/12/2026
+22/12/2026
 
 ## Lịch sử sửa đổi
 
 | **Tên** | **Ngày** | **Lý do thay đổi** | **Phiên bản** |
 |---|---|---|---|
-| TV1 | 27/12/2026 | Bản nháp đầu tiên, lập từ SRS phiên bản 1.2 | 1.0 nháp 1 |
+| TV1 | 22/12/2026 | Bản nháp đầu tiên, lập từ SRS phiên bản 1.2 | 1.0 nháp 1 |
 
 ## 1 Yêu cầu chức năng
 
-Số mục, Hình, mã nguồn S1–S13 và các mã không định nghĩa ở đây (FR, SEC, RT…) xem trong `docs/srs/SRS.md`, phiên bản 1.2.
+Use Case (UC) xem trong tài liệu Use Case, quy tắc nghiệp vụ (BR) xem trong tài liệu Quy tắc nghiệp vụ. Số mục, Hình, mã nguồn S1–S13 và các mã khác (FR, SEC, RT…) xem trong SRS phiên bản 1.2.
 
 ### 1.1 Tạo đơn hàng
 
@@ -135,7 +135,7 @@ Số mục, Hình, mã nguồn S1–S13 và các mã không định nghĩa ở �
 
 **DI-1:** Hệ thống phải chỉ cho phép thêm bản ghi lịch sử trạng thái, không cho phép sửa hay xóa bản ghi đã có. Yêu cầu này áp cho mọi kênh: giao diện không có chức năng sửa, xóa bản ghi lịch sử trạng thái, và server từ chối mọi request sửa, xóa.
 
-**DI-2:** Hệ thống phải từ chối lưu chuỗi do người dùng nhập dài hơn giá trị ở cột Độ dài của mục 4.2 và chỉ ra tất cả các trường vượt độ dài. Số điện thoại sai độ dài được báo là sai định dạng (xem FR-4, FR-56), không áp yêu cầu này.
+**DI-2:** Hệ thống phải từ chối lưu chuỗi do người dùng nhập dài hơn giá trị ở cột Length của mục 4.2 và chỉ ra tất cả các trường vượt độ dài. Số điện thoại sai độ dài được báo là sai định dạng (xem FR-4, FR-56), không áp yêu cầu này.
 
 ### 2.4 Giao diện người dùng
 

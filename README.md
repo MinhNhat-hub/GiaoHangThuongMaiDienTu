@@ -16,7 +16,7 @@ Xem `MEMBERS.md`. Phân công công việc ở `docs/plan/04_backlog_assignment.
 
 ```
 docs/srs/         SRS: SRS.md (bản gốc), SRS.docx (xuất từ SRS.md, chỉ để đọc và nộp), bản chia theo chương, giữ khớp với SRS.md (source/), nguồn của từng ID (source/00_id_index.md), sơ đồ draw.io (diagrams/)
-docs/requirements/ bản tách riêng theo mẫu COS, lập từ SRS.md: Use Case, Vision and Scope, Business Rules, FR/NFR/BR (mỗi tài liệu có .md và .docx); SRS.md vẫn là bản gốc, SRS.md đổi thì lập lại
+docs/requirements/ tài liệu theo mẫu COS (mỗi tài liệu có .md và .docx): use-cases.md và business-rules.md là bản gốc của Use Case và quy tắc nghiệp vụ; vision-and-scope.md; fr-nfr-br.md tổng hợp FR/NFR từ SRS.md và BR từ business-rules.md, hai tệp đó đổi thì lập lại
 docs/plan/        kế hoạch SRS, Test Plan, phân công theo backlog
 docs/test-plan/   Test Plan: test_plan.md (bản gốc), TestPlan.docx (xuất từ test_plan.md, chỉ để đọc và nộp)
 docs/testing/     Test Specification: test-specification.md (thiết kế test, nguồn của mọi test case), quy ước data-testid

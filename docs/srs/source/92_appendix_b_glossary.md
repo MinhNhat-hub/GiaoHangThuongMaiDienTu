@@ -1,6 +1,6 @@
-# Phụ lục B Thuật ngữ
+# Appendix B: Glossary
 
-| Thuật ngữ | Tiếng Anh | Từ Shopee tương ứng | Định nghĩa |
+| Term | English | Shopee Equivalent | Definition |
 |---|---|---|---|
 | Admin | — | Người bán + Sàn | Nhân viên cửa hàng, gộp vai trò người bán và sàn của Shopee. Có thể có nhiều tài khoản Admin, cùng thuộc một cửa hàng (xem 2.2). |
 | Cập nhật theo sự kiện (real-time) | Real-time Order Status Update | — | Khi trạng thái đơn hàng thay đổi, hệ thống hiển thị trạng thái mới trên màn hình người dùng đang mở mà không cần tải lại trang; không dùng cơ chế tự tải lại theo chu kỳ (xem CO-1, RT-1, RT-2). |

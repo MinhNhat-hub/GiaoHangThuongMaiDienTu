@@ -3,19 +3,19 @@
 
 **SRS để làm gì:** mô tả yêu cầu chức năng và phi chức năng của hệ thống. Người làm web dựa vào đó để làm, người kiểm thử dựa vào đó để kiểm (COS SRS §1.1). Test Plan §2 cũng lấy yêu cầu từ SRS.
 
-**Bộ mẫu có 5 tài liệu. Nhóm mình gộp lại thành 1 file SRS:**
+**Bộ mẫu có 5 tài liệu. Nhóm mình tách theo bộ mẫu:**
 
 | Tài liệu mẫu | Nhiệm vụ của tài liệu (theo nội dung file mẫu) | Nhóm mình đặt ở đâu |
 |---|---|---|
 | `COS Vision and Scope.docx` | Yêu cầu nghiệp vụ: bối cảnh, mục tiêu, tính năng chính, phạm vi và giới hạn | SRS §1.3. Bản riêng: `docs/requirements/vision-and-scope.md` |
-| `COS Use Cases.docx` | Yêu cầu người dùng: tác nhân nào làm việc gì với hệ thống | SRS §3, mỗi tính năng kèm UC của nó |
-| `COS Business Rules.docx` | Quy tắc nghiệp vụ mà yêu cầu phải tuân theo | SRS §7 |
-| `COS SRS.docx` | Yêu cầu phần mềm: chức năng, dữ liệu, giao tiếp, chất lượng | Khung chính của file nộp |
-| `PearlsFromSand.com SRS Example.docx` | Ví dụ SRS gom Use Case (§3) và Business Rules (mục 6) vào cùng 1 file | Mẫu cho cách gộp |
+| `COS Use Cases.docx` | Yêu cầu người dùng: tác nhân nào làm việc gì với hệ thống | `docs/requirements/use-cases.md` (bản gốc). SRS §3 chỉ dẫn tới mã UC |
+| `COS Business Rules.docx` | Quy tắc nghiệp vụ mà yêu cầu phải tuân theo | `docs/requirements/business-rules.md` (bản gốc) |
+| `COS SRS.docx` | Yêu cầu phần mềm: chức năng, dữ liệu, giao tiếp, chất lượng | `docs/srs/SRS.md` (bản gốc) |
+| `PearlsFromSand.com SRS Example.docx` | Ví dụ SRS gom Use Case (§3) và Business Rules (mục 6) vào cùng 1 file | Mẫu cho cách gộp dùng trước khi tách |
 
-Khung theo `COS SRS.docx`. Use Case đặt ngay trong §3, học theo `PearlsFromSand.com SRS Example.docx`, để chỉ phải nộp **1 file**. Bảng Business Rules để thành 1 mục riêng trong SRS (Pearls mục 6).
+Khung theo `COS SRS.docx`. Trước khi tách, Use Case nằm trong §3 và Business Rules ở §7 để chỉ phải nộp 1 file. Hai phần này nay ở file riêng như bộ mẫu COS, nên khi nộp phải kèm cả ba file.
 
-Ngoài file SRS, `docs/requirements/` có bản tách riêng theo từng tài liệu mẫu. `docs/srs/SRS.md` vẫn là bản gốc; khi SRS đổi thì lập lại các bản này.
+`docs/requirements/fr-nfr-br.md` là bản tổng hợp FR, NFR từ SRS và BR từ `business-rules.md`; bản gốc đổi thì lập lại.
 
 Số từ ghi trong ngoặc là số đo trong mẫu COS, dùng để biết mục đó dài cỡ nào.
 
@@ -58,7 +58,7 @@ Số từ ghi trong ngoặc là số đo trong mẫu COS, dùng để biết m�
 | 2.3 Môi trường hoạt động | OE-x: ứng dụng web, trình duyệt hỗ trợ | COS 2.3 (90) |
 | 2.4 Ràng buộc thiết kế và cài đặt | CO-x: ví dụ giao diện tiếng Việt | COS 2.4 (52) |
 | 2.5 Giả định và phụ thuộc | AS-x / DE-x: hệ thống phục vụ một cửa hàng (file 03 mục 3.2); tài khoản Admin và Shipper đã có sẵn, Customer tự đăng ký; danh sách sản phẩm có sẵn dưới dạng dữ liệu mẫu; thanh toán ngoài phạm vi (file 03 mục 3.5) | COS 2.5 (82) |
-| **3 Tính năng hệ thống** | 3.1–3.3 mỗi mục gồm: x.1 Mô tả và độ ưu tiên · x.2 Use Case · x.3 Yêu cầu chức năng. Riêng 3.4 chia 2 phần: 3.4.1 báo sự cố, 3.4.2 xử lý sự cố; mỗi phần có mô tả ngắn, UC (nếu có) và FR | |
+| **3 Tính năng hệ thống** | 3.1–3.3 mỗi mục gồm: x.1 Mô tả và độ ưu tiên (kèm mã UC liên quan) · x.2 Yêu cầu chức năng. Nội dung UC viết ở `docs/requirements/use-cases.md`. Riêng 3.4 chia 2 phần: 3.4.1 báo sự cố, 3.4.2 xử lý sự cố; mỗi phần có mô tả ngắn, UC (nếu có) và FR | |
 | 3.1 Tạo đơn hàng | UC-01 Tạo đơn hàng (Customer là người mua đặt hàng, file 03 mục 3.1; UC đầy đủ). FR nhóm `Order.*` | COS 3.1 (838) + UC-1 (669) |
 | 3.2 Theo dõi tình trạng vận chuyển | UC-02 Phân công đơn cho Shipper (Admin, đơn giản; gồm tạo vận đơn A26 và phân công A27). UC-03 Cập nhật trạng thái giao hàng (Shipper, đầy đủ; **ngoại lệ hỏng / thất lạc / giao thất bại nằm ở UC này**). UC-04 Theo dõi đơn hàng (Customer, đơn giản). FR nhóm `Track.*` | COS 3.1 + UC-1; UC-5 (243) cho UC đơn giản |
 | 3.3 Hoàn hàng | Theo luồng "Trả hàng / Hoàn tiền" của Shopee (file 03 mục 2.3). UC-05 Yêu cầu hoàn hàng (Customer, đầy đủ). UC-06 Duyệt / từ chối yêu cầu hoàn (Admin, đơn giản). FR nhóm `Return.*` | Như 3.2 |
@@ -80,7 +80,7 @@ Số từ ghi trong ngoặc là số đo trong mẫu COS, dùng để biết m�
 | 6.2 Bảo mật | SEC-x: bắt buộc đăng nhập; quyền theo vai trò (Customer chỉ xem/tạo đơn của mình; Shipper chỉ cập nhật đơn được phân cho mình; chỉ Admin phân công, duyệt hoàn, xử lý sự cố) | COS 6.3 (72) |
 | 6.3 Độ bền vững | ROB-x: mất kết nối rồi vào lại vẫn thấy trạng thái mới nhất | COS 6.6 ROB-1 (40) |
 | Dòng cuối §6 | 1 câu: các thuộc tính khác chưa có yêu cầu đo được ở phiên bản này | — |
-| **7 Quy tắc nghiệp vụ** | Bảng 5 cột như COS: Mã / Định nghĩa / Loại (Dữ kiện, Ràng buộc, Tính toán: dịch từ Fact, Constraint, Computation) / Tĩnh hay động / Nguồn | COS BR (267 từ / 10 luật) + Pearls mục 6 |
+| **Quy tắc nghiệp vụ** (file riêng `docs/requirements/business-rules.md`) | Bảng 5 cột như COS: Mã / Định nghĩa / Loại (Dữ kiện, Ràng buộc, Tính toán: dịch từ Fact, Constraint, Computation) / Tĩnh hay động / Nguồn | COS BR (267 từ / 10 luật) + Pearls mục 6 |
 | **Phụ lục A Mô hình phân tích** | A.1 Sơ đồ Use Case · A.2 Sơ đồ trạng thái đơn hàng | COS Appendix A, Figure 3 |
 | **Phụ lục B Thuật ngữ** | Bảng: Thuật ngữ / Tiếng Anh / Từ Shopee tương ứng / Định nghĩa. Bắt buộc có định nghĩa "Hoàn hàng" và "Trả lại" theo file 03 mục 3.3 | — |
 | **Phụ lục C Danh sách vấn đề mở** | Việc chưa chốt, ai chốt, hạn | Pearls "Appendix B: Issues List" |

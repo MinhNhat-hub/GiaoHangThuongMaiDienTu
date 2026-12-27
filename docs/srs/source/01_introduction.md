@@ -1,26 +1,28 @@
-# 1 Giới thiệu
+# 1. Introduction
 
-## 1.1 Mục đích
+## 1.1 Purpose
 
 Tài liệu này đặc tả yêu cầu phần mềm (Software Requirements Specification, SRS) cho phiên bản 1.0 của Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử. Tài liệu mô tả các yêu cầu chức năng và phi chức năng của hệ thống.
 
-Người dùng tài liệu gồm người phát triển web, người kiểm thử và giảng viên. Người phát triển web dựa vào tài liệu để xây dựng hệ thống. Người kiểm thử dựa vào tài liệu để kiểm tra hệ thống hoạt động đúng. Test Plan §2 lấy ID yêu cầu từ tài liệu này.
+Người dùng tài liệu gồm người phát triển web, người kiểm thử và giảng viên. Người phát triển web dựa vào tài liệu để xây dựng hệ thống. Người kiểm thử dựa vào tài liệu để kiểm tra hệ thống hoạt động đúng. Test Plan mục 2 lấy ID yêu cầu từ tài liệu này.
 
-## 1.2 Quy ước tài liệu
+## 1.2 Document Conventions
 
-| Loại | Định dạng | Ví dụ |
+| Type | Format | Example |
 |---|---|---|
 | Tính năng | FE-x (như bộ mẫu COS [3]) | FE-1 |
-| Use Case | UC-xx, đánh số liên tục | UC-01 |
-| Yêu cầu chức năng | FR-x, đánh số liên tục. FR-1 đến FR-14 (3.1), FR-15 đến FR-29 (3.2), FR-30 đến FR-40 (3.3), FR-41 đến FR-43 (3.4.1), FR-44 đến FR-50 (3.4.2), FR-51 đến FR-59 (3.5) | FR-3 |
+| Use Case | UC-xx, đánh số liên tục, định nghĩa ở [18] | UC-01 |
+| Yêu cầu chức năng | Nhóm.Việc.ChiTiết (như bộ mẫu COS [3]), kèm mã FR-x trong ngoặc để truy vết. FR-1 đến FR-14 (3.1), FR-15 đến FR-29 (3.2), FR-30 đến FR-40 (3.3), FR-41 đến FR-43 (3.4.1), FR-44 đến FR-50 (3.4.2), FR-51 đến FR-59 (3.5) | Order.Create.Receiver (FR-3) |
 | Ngoại lệ trong UC | x.0.Ey (như bộ mẫu COS [3]) | 3.0.E2 |
-| Quy tắc nghiệp vụ | BR-xx, đánh số liên tục | BR-01 |
+| Quy tắc nghiệp vụ | BR-xx, đánh số liên tục, định nghĩa ở [19] | BR-01 |
 | Yêu cầu phi chức năng | RT-x, SEC-x, ROB-x | RT-1 |
 | Giao diện | UI-x, SI-x, CI-x | CI-1 |
 | Môi trường / Ràng buộc / Giả định / Phụ thuộc | OE-x, CO-x, AS-x, DE-x | AS-1 |
 | Dữ liệu | DI-x | DI-1 |
 
-Yêu cầu chức năng là các mã FR-x ở mục 3. Yêu cầu phi chức năng gồm các mã OE, CO, UI, SI, CI, DI, RT, SEC, ROB. Mã AS, DE là giả định và phụ thuộc, không phải yêu cầu.
+Yêu cầu chức năng nằm ở mục 3. Tiêu đề nhóm ghi phần Nhóm.Việc, mỗi yêu cầu ghi phần .ChiTiết (cột ID) và đúng một mã FR-x (cột FR); ví dụ .Receiver, FR-3 trong nhóm Order.Create là Order.Create.Receiver. Use Case, Test Plan và Test Specification dẫn tới mã FR-x. Yêu cầu phi chức năng gồm các mã OE, CO, UI, SI, CI, DI, RT, SEC, ROB. Mã AS, DE là giả định và phụ thuộc, không phải yêu cầu.
+
+Use Case (UC-xx, kể cả luồng và ngoại lệ) được định nghĩa ở tài liệu [18], quy tắc nghiệp vụ (BR-xx) ở tài liệu [19] (xem mục 1.4). SRS chỉ dẫn tới mã, không viết lại nội dung.
 
 Luật viết:
 
@@ -31,7 +33,7 @@ Luật viết:
 
 Chỗ nhóm chưa chốt ghi TBD (xem C-x); mọi vấn đề này được liệt kê ở Phụ lục C. Phiên bản này không còn chỗ TBD.
 
-## 1.3 Phạm vi dự án và tính năng
+## 1.3 Project Scope and Product Features
 
 Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử là web riêng của một cửa hàng, không phải sàn có nhiều người bán. Customer (người mua) tạo đơn hàng, theo dõi tình trạng vận chuyển và yêu cầu hoàn hàng; Admin (nhân viên cửa hàng) tạo vận đơn, phân công Shipper, duyệt yêu cầu hoàn hàng và xử lý sự cố; Shipper giao hàng và cập nhật trạng thái. Trạng thái đơn hàng được cập nhật theo sự kiện (real-time) trên màn hình người dùng đang mở, không cần tải lại trang (xem RT-1).
 
@@ -55,12 +57,12 @@ Ngoài phạm vi phiên bản 1.0 (mã trong ngoặc là dòng backlog, xem [2])
 
 Đăng ký, đăng nhập, đăng xuất không thuộc 4 tính năng của đề bài. Yêu cầu của chúng nằm ở mục 3.5 (Tài khoản), SEC-1, SEC-9 đến SEC-11 và PRE-1 của các Use Case.
 
-## 1.4 Tài liệu tham khảo
+## 1.4 References
 
-1. Đề tài 20: Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử. Đề đồ án cuối kỳ, môn SE113 Kiểm chứng phần mềm, Trường Đại học Công nghệ Thông tin.
-2. Nhóm 10. Backlog dự án (BackLogPlan.xlsx), Bài tập 1, môn SE113 Kiểm chứng phần mềm, 09/2026.
-3. Wiegers, Karl. Cafeteria Ordering System, Release 1.0: Vision and Scope Document, Use Cases, Software Requirements Specification (Version 1.0 approved) và Business Rules. Process Impact, 2013. Kèm ví dụ cùng tác giả: Software Requirements Specification for PearlsFromSand.com, Version 1.1 approved, 2013.
-4. Giảng viên. Test Plan, slide bài giảng môn SE113 Kiểm chứng phần mềm, Trường Đại học Công nghệ Thông tin, cập nhật 03/2014.
+1. E-commerce Shipping Service Management.png
+2. BackLogPlan.xlsx
+3. COS Vision and Scope.docx; COS Use Cases.docx; COS SRS.docx; COS Business Rules.docx; PearlsFromSand.com SRS Example.docx
+4. 4_Test-Plan_v1.0.pdf
 5. (S1) Shopee Blog – Cách trả hàng hoàn tiền trên Shopee. https://shopee.vn/blog/cach-tra-hang-hoan-tien-tren-shopee/
 6. (S2) Shopee Blog – Kiểm tra đơn hàng Shopee. https://shopee.vn/blog/kiem-tra-don-hang-shopee/
 7. (S3) Công ty TNHH Shopee Express – Điều khoản sử dụng SPX Express. https://spx.vn/T&C.pdf
@@ -74,5 +76,7 @@ Ngoài phạm vi phiên bản 1.0 (mã trong ngoặc là dòng backlog, xem [2])
 15. (S11) OWASP Cheat Sheet Series – Password Storage Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
 16. (S12) IETF – RFC 5321 Simple Mail Transfer Protocol, mục 4.5.3.1.3 (độ dài đường dẫn 256 octet), và errata 1690 của RFC 3696 (địa chỉ email tối đa 254 ký tự). https://www.rfc-editor.org/rfc/rfc5321 ; https://www.rfc-editor.org/errata/eid1690
 17. (S13) Quốc hội – Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, hiệu lực từ 01/01/2026. https://chinhphu.vn/?pageid=27160&docid=214590&classid=1&typegroupid=3
+18. use-cases.docx
+19. business-rules.docx
 
-Các nguồn S1–S13 chỉ dùng để tham khảo nghiệp vụ và kỹ thuật. Mọi con số trong tài liệu là quyết định của nhóm; nguồn tham khảo của con số ghi ở cột Nguồn của quy tắc nghiệp vụ (xem mục 7) hoặc ở từ điển dữ liệu (xem mục 4.2).
+Các nguồn S1–S13 chỉ dùng để tham khảo nghiệp vụ và kỹ thuật. Mọi con số trong tài liệu là quyết định của nhóm; nguồn tham khảo của con số ghi ở cột Source của quy tắc nghiệp vụ (xem [19]) hoặc ở từ điển dữ liệu (xem mục 4.2).

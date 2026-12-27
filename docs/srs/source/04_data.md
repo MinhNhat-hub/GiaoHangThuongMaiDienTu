@@ -1,6 +1,6 @@
-# 4 Yêu cầu dữ liệu
+# 4. Data Requirements
 
-## 4.1 Mô hình dữ liệu logic
+## 4.1 Logical Data Model
 
 Hình 2 thể hiện các thực thể dữ liệu của hệ thống và quan hệ giữa chúng. Mô hình không có thực thể Cửa hàng vì hệ thống chỉ phục vụ một cửa hàng (xem AS-1).
 
@@ -8,11 +8,11 @@ Hình 2 thể hiện các thực thể dữ liệu của hệ thống và quan h
 
 Một đơn hàng có một hoặc nhiều dòng đơn hàng (xem FR-1) và có tối đa một yêu cầu hoàn hàng (xem FR-30).
 
-## 4.2 Từ điển dữ liệu
+## 4.2 Data Dictionary
 
-Cột Độ dài đếm số ký tự Unicode (code point) sau khi bỏ khoảng trắng hai đầu và chuẩn hóa NFC. Riêng mật khẩu giữ nguyên khoảng trắng: chỉ chuẩn hóa NFC, và khoảng trắng tính vào độ dài. Giao diện và server đếm giống nhau.
+Cột Length đếm số ký tự Unicode (code point) sau khi bỏ khoảng trắng hai đầu và chuẩn hóa NFC. Riêng mật khẩu giữ nguyên khoảng trắng: chỉ chuẩn hóa NFC, và khoảng trắng tính vào độ dài. Giao diện và server đếm giống nhau.
 
-| Phần tử dữ liệu | Mô tả | Kiểu hoặc thành phần | Độ dài | Giá trị |
+| Data Element | Description | Composition or Data Type | Length | Values |
 |---|---|---|---|---|
 | Customer đặt | Customer đã tạo đơn hàng | mã người dùng | | Người dùng có vai trò Customer |
 | dòng đơn hàng | một sản phẩm trong đơn hàng, kèm số lượng đặt | sản phẩm<br>+ số lượng | | |
@@ -60,14 +60,14 @@ Cột Độ dài đếm số ký tự Unicode (code point) sau khi bỏ khoảng
 | vận đơn | thông tin Admin tạo cho một đơn hàng khi phân công Shipper | mã vận đơn<br>+ Shipper được phân công<br>+ thời điểm tạo vận đơn | | |
 | yêu cầu hoàn hàng | yêu cầu Customer gửi để hoàn hàng cho một đơn hàng đã giao | mã yêu cầu<br>+ đơn hàng<br>+ lý do hoàn hàng<br>+ mô tả lý do<br>+ trạng thái yêu cầu hoàn hàng<br>+ thời điểm gửi<br>+ lý do từ chối | | Mỗi đơn hàng có tối đa một yêu cầu hoàn hàng (xem FR-30) |
 
-## 4.3 Báo cáo
+## 4.3 Reports
 
 Không thuộc phiên bản này. Đề bài không yêu cầu báo cáo thống kê nên báo cáo nằm ngoài phạm vi (xem mục 1.3).
 
-## 4.4 Toàn vẹn, lưu giữ và hủy dữ liệu
+## 4.4 Data Integrity, Retention, and Disposal
 
 - **DI-1:** Hệ thống phải chỉ cho phép thêm bản ghi lịch sử trạng thái, không cho phép sửa hay xóa bản ghi đã có. Yêu cầu này áp cho mọi kênh: giao diện không có chức năng sửa, xóa bản ghi lịch sử trạng thái, và server từ chối mọi request sửa, xóa.
-- **DI-2:** Hệ thống phải từ chối lưu chuỗi do người dùng nhập dài hơn giá trị ở cột Độ dài của mục 4.2 và chỉ ra tất cả các trường vượt độ dài. Số điện thoại sai độ dài được báo là sai định dạng (xem FR-4, FR-56), không áp yêu cầu này.
+- **DI-2:** Hệ thống phải từ chối lưu chuỗi do người dùng nhập dài hơn giá trị ở cột Length của mục 4.2 và chỉ ra tất cả các trường vượt độ dài. Số điện thoại sai độ dài được báo là sai định dạng (xem FR-4, FR-56), không áp yêu cầu này.
 
 Việc ghi lịch sử mỗi khi trạng thái đơn hàng thay đổi là yêu cầu FR-24 ở mục 3.2, mục này không viết lại.
 

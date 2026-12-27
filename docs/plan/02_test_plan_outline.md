@@ -48,7 +48,7 @@ Cột "Phụ thuộc SRS?" cho biết mục nào viết được ngay (trước 
 | Loại (slide) | Làm? | Lý do |
 |---|---|---|
 | Function Testing (15–16) | Có → §3.1.1 | Kiểm mọi yêu cầu chức năng của 3.1–3.4 |
-| Business Cycle Testing (19) | Có → §3.1.2 | Slide 19 yêu cầu "mỗi business rule được áp dụng đúng". Nhóm áp vào bằng cách chạy trọn vòng đời đơn (tạo → phân công → giao → hoàn hàng / sự cố) và kiểm từng BR ở SRS §7. Riêng phần "chức năng chạy theo lịch định kỳ" của slide 19 thì không áp dụng, vì hệ thống chạy theo sự kiện |
+| Business Cycle Testing (19) | Có → §3.1.2 | Slide 19 yêu cầu "mỗi business rule được áp dụng đúng". Nhóm áp vào bằng cách chạy trọn vòng đời đơn (tạo → phân công → giao → hoàn hàng / sự cố) và kiểm từng BR ở `docs/requirements/business-rules.md`. Riêng phần "chức năng chạy theo lịch định kỳ" của slide 19 thì không áp dụng, vì hệ thống chạy theo sự kiện |
 | User Interface Testing (17) | Có → §3.1.3 | Ứng dụng web có giao diện. Tiêu chí hoàn thành là khớp mockup (TV3 làm ở giai đoạn 2) |
 | Data and Database Integrity Testing (18) | Có → §3.1.4 | Dữ liệu đơn và lịch sử trạng thái phải được lưu đúng. Đây là cơ sở để theo dõi đơn và giải quyết thất lạc |
 | Security and Access Control Testing (24) | Có → §3.1.5 | Phân quyền theo vai trò (SEC-x) |
@@ -119,7 +119,7 @@ Chưa có hạn cuối kỳ (đã xác minh 28/10), nên các mốc sau Test pla
 | Sản phẩm | Ngày | Người giao | Người nhận |
 |---|---|---|---|
 | Test Plan | 06/11/2026 | TV2 | Giảng viên |
-| Test Cases | Chưa xác định | TV2 | Giảng viên |
+| Test Cases | Chưa xác định | Cả nhóm | Giảng viên |
 | Test Report | Chưa xác định | TV2 | Giảng viên |
 
 ---

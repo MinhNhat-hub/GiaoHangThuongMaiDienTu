@@ -2,7 +2,7 @@
 "Viết gì" của từng mục xem trong [01_srs_outline.md](01_srs_outline.md). File này chỉ nói: làm theo thứ tự nào, hạn nào, nộp ra cái gì, ai review.
 
 ## Bạn sở hữu
-- **Toàn bộ SRS:** §1–§7, Phụ lục A (sơ đồ Use Case, sơ đồ trạng thái), Phụ lục B (thuật ngữ), Phụ lục C (vấn đề mở).
+- **Toàn bộ SRS:** §1–§6, Use Case và Business Rules (file riêng ở `docs/requirements/`), Phụ lục A (sơ đồ Use Case, sơ đồ trạng thái), Phụ lục B (thuật ngữ), Phụ lục C (vấn đề mở).
 - **4 sơ đồ:** sơ đồ ngữ cảnh (§2.1), ERD (§4.1), sơ đồ Use Case (A.1), sơ đồ trạng thái (A.2).
 - **Backlog giai đoạn 1:** A4, A5, A6, A17, A29, A30, A31. Giai đoạn 2: xem [04_backlog_assignment.md](04_backlog_assignment.md), lọc cột "Người" có TV1.
 

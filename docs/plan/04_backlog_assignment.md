@@ -94,7 +94,7 @@ Backlog không có các việc sau, nhưng giai đoạn 1 phải làm.
 | Việc | Người |
 |---|---|
 | Viết Test Plan | TV2 |
-| Bảng Business Rules (SRS §7) | TV1 |
+| Bảng Business Rules (`docs/requirements/business-rules.md`) | TV1 |
 | Thuật ngữ (SRS Phụ lục B) | TV1 |
 | Danh sách vấn đề mở (SRS Phụ lục C) | TV1 |
 

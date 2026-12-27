@@ -6,13 +6,13 @@ Soạn bởi TV1
 
 Nhóm 10 – SE113 Kiểm chứng phần mềm
 
-27/12/2026
+22/12/2026
 
 ## Lịch sử sửa đổi
 
 | **Tên** | **Ngày** | **Lý do thay đổi** | **Phiên bản** |
 |---|---|---|---|
-| TV1 | 27/12/2026 | Bản nháp đầu tiên, lập từ SRS phiên bản 1.2 | 1.0 nháp 1 |
+| TV1 | 22/12/2026 | Bản nháp đầu tiên, lập từ SRS phiên bản 1.2 | 1.0 nháp 1 |
 
 ## 1 Yêu cầu nghiệp vụ
 
@@ -24,7 +24,7 @@ Người mua trên Shopee đặt đơn, theo dõi đơn qua các trạng thái "
 
 Chưa có số liệu về số đơn, thời gian và chi phí xử lý đơn hiện tại của cửa hàng.
 
-Số mục, Hình, mã nguồn S1–S13 và các mã không định nghĩa ở đây (FR, SEC, RT…) xem trong `docs/srs/SRS.md`, phiên bản 1.2.
+Use Case (UC) xem trong tài liệu Use Case, quy tắc nghiệp vụ (BR) xem trong tài liệu Quy tắc nghiệp vụ. Số mục, Hình, mã nguồn S1–S13 và các mã khác (FR, SEC, RT…) xem trong SRS phiên bản 1.2.
 
 ### 1.2 Cơ hội kinh doanh
 
@@ -37,7 +37,7 @@ Web riêng cho phép cửa hàng nhận đơn, phân công Shipper, duyệt yêu
 **BO-1:** Customer tự tạo đơn hàng, theo dõi vận chuyển và gửi yêu cầu hoàn hàng trên web của cửa hàng.
 
 - Thang đo: Số Use Case của Customer dùng được trên hệ thống
-- Cách đo: Kết quả system test trong `docs/testing/system-test-cases.xlsx`
+- Cách đo: Kết quả system test trong Test Report
 - Hiện tại: Chưa có số liệu
 - Mục tiêu: Đủ 3 Use Case UC-01, UC-04, UC-05
 
@@ -47,15 +47,15 @@ Web riêng cho phép cửa hàng nhận đơn, phân công Shipper, duyệt yêu
 
 ### 1.4 Chỉ số thành công
 
-> [Ghi chú: SM-1 đến SM-4 lấy từ tiêu chí hoàn thành của Test Plan (`docs/test-plan/test_plan.md`). Chưa có số liệu về mức độ sử dụng và mức hài lòng của người dùng.]
+> [Ghi chú: SM-1 đến SM-4 lấy từ tiêu chí hoàn thành của Test Plan. Chưa có số liệu về mức độ sử dụng và mức hài lòng của người dùng.]
 
-**SM-1:** Mọi test case chức năng có kết quả `Pass`, hoặc `Fail` kèm Issue mức Thấp còn mở (Test Plan §3.1.1).
+**SM-1:** Mọi test case chức năng có kết quả `Pass`, hoặc `Fail` kèm lỗi mức Thấp còn mở (Test Plan mục 3.1.1).
 
-**SM-2:** Mỗi quy tắc BR-01 đến BR-07 có ít nhất một test case `Pass` (Test Plan §3.1.2).
+**SM-2:** Mỗi quy tắc BR-01 đến BR-07 có ít nhất một test case `Pass` (Test Plan mục 3.1.2).
 
-**SM-3:** Không còn Issue mức Nghiêm trọng về phân quyền (Test Plan §3.1.5).
+**SM-3:** Không còn lỗi mức Nghiêm trọng về phân quyền (Test Plan mục 3.1.5).
 
-**SM-4:** Không có test case nào trước đó `Pass` chuyển sang `Fail` ở lần chạy cuối trước demo (Test Plan §3.1.6).
+**SM-4:** Không có test case nào trước đó `Pass` chuyển sang `Fail` ở lần chạy cuối trước demo (Test Plan mục 3.1.6).
 
 ### 1.5 Tuyên bố tầm nhìn
 
@@ -63,7 +63,7 @@ Dành cho người mua hàng của một cửa hàng và nhân viên của cửa
 
 ### 1.6 Rủi ro nghiệp vụ
 
-> [Ghi chú: RI-1 đến RI-3 lấy từ giới hạn ghi trong SRS; RI-4 lấy từ Test Plan §1.6.]
+> [Ghi chú: RI-1 đến RI-3 lấy từ giới hạn ghi trong SRS; RI-4 lấy từ Test Plan mục 1.6.]
 
 **RI-1:** Hệ thống không xử lý tiền (xem BR-07). Kết quả xử lý ghi trên hệ thống có thể không khớp với việc hoàn tiền hoặc bồi thường cửa hàng làm ở ngoài.
 
@@ -150,12 +150,12 @@ Các phần sau nằm ngoài phạm vi phiên bản 1.0 (mã A trong ngoặc là
 |---|---|---|---|
 | Tính năng | Cả 4 tính năng FE-1 đến FE-4 phải có trong phiên bản 1.0, vì đề bài bắt buộc |  |  |
 | Chất lượng | Đạt SM-1 đến SM-4 |  |  |
-| Lịch |  |  | SRS và Test Plan có hạn 06/11/2026. Hạn cuối kỳ: chưa có |
+| Lịch |  |  | SRS và Test Plan có hạn 06/11/2026. |
 | Chi phí |  |  | Chưa có số liệu |
 | Nhân lực |  | Nhóm có 4 thành viên, chia theo SRS, Test Plan, frontend, backend; cả 4 tham gia kiểm thử |  |
 
 ### 3.3 Lưu ý triển khai
 
-Hệ thống là ứng dụng web, chạy trên Google Chrome dành cho máy tính (xem OE-1, OE-2). Máy chạy hệ thống cần Node.js 20 trở lên. Server chạy bằng `npm run server` ở cổng 3000, client chạy bằng `npm run dev` ở cổng 5173.
+Hệ thống là ứng dụng web, chạy trên Google Chrome dành cho máy tính (xem OE-1, OE-2). Máy chạy hệ thống cần Node.js 20 trở lên. Server chạy ở cổng 3000, client chạy ở cổng 5173.
 
-Tài khoản Admin, tài khoản Shipper và danh sách sản phẩm được nạp từ dữ liệu seed khi server khởi động. Dữ liệu trong bộ nhớ mất khi tắt server. Hướng dẫn sử dụng: `docs/user-manual/`.
+Tài khoản Admin, tài khoản Shipper và danh sách sản phẩm được nạp từ dữ liệu seed khi server khởi động. Dữ liệu trong bộ nhớ mất khi tắt server. Cách dùng xem tài liệu Hướng dẫn sử dụng.
