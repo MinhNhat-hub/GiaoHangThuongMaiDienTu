@@ -47,7 +47,7 @@ This document defines the RESTful API endpoints and real-time event interfaces s
     "phoneNumber": "0901234567"
   }
   ```
-  *(Note: The server automatically assigns the role `Customer` per requirement Account.Register.Role).*
+  *(Note: The server automatically assigns the role `Customer` per requirement FR-57).*
 - **Response**: `201 Created` with token and user profile.
 
 ### 2.2 Login
@@ -205,7 +205,7 @@ This document defines the RESTful API endpoints and real-time event interfaces s
 
 ### 4.5 Process Return Shipment (Admin)
 - **POST** `/shipments/:id/return`
-- **Access**: Admin (Issue.Resolve.Return, UC-07 step 4)
+- **Access**: Admin (FR-45, UC-07 step 4)
 - **Description**: Transitions an order currently in `DELIVERY_FAILED` status whose failed delivery attempts reached the BR-06 threshold to `RETURNING` (T7).
 - **Request Body**:
   ```json
@@ -220,7 +220,7 @@ This document defines the RESTful API endpoints and real-time event interfaces s
 
 ### 4.6 Confirm Return Received (Admin / Warehouse)
 - **POST** `/shipments/:id/confirm-returned`
-- **Access**: Admin (Issue.Resolve.Returned, UC-07 alt 7.2)
+- **Access**: Admin (FR-46, UC-07 alt 7.2)
 - **Description**: Confirms the returned package has arrived back at the seller/warehouse and transitions order from `RETURNING` to `RETURNED_TO_SELLER` (T8).
 - **Request Body**:
   ```json
@@ -293,7 +293,7 @@ This document defines the RESTful API endpoints and real-time event interfaces s
 
 ### 6.2 List Unresolved Delivery Issues
 - **GET** `/issues?resolved=false`
-- **Access**: Admin (Issue.Resolve.List)
+- **Access**: Admin (FR-44)
 - **Query Parameters**:
   - `resolved` (boolean, optional): Filter by resolution status (e.g., `false` for unresolved issues).
   - `page` (number, optional): Page number.
@@ -303,14 +303,14 @@ This document defines the RESTful API endpoints and real-time event interfaces s
 
 ### 6.3 Resolve Delivery Issue
 - **PATCH** `/issues/:id/resolve`
-- **Access**: Admin (Issue.Resolve.Result)
+- **Access**: Admin (FR-50)
 - **Request Body**:
   ```json
   {
     "resolutionNotes": "Verified loss with shipping depot. Initiated order closure."
   }
   ```
-  *(Note: `resolutionNotes` is required, non-empty, max 500 characters per SRS 4.2. Resolving a failed delivery issue whose order reached max attempts requires the order to first be transitioned to `RETURNING` via `POST /shipments/:id/return` per Issue.Resolve.Result).*
+  *(Note: `resolutionNotes` is required, non-empty, max 500 characters per SRS 4.2. Resolving a failed delivery issue whose order reached max attempts requires the order to first be transitioned to `RETURNING` via `POST /shipments/:id/return` per FR-50).*
 - **Response**: `200 OK` with resolved issue details.
 
 ---
@@ -320,7 +320,7 @@ This document defines the RESTful API endpoints and real-time event interfaces s
 ### 7.1 List Shippers
 - **GET** `/users?role=Shipper` (or `GET /shippers`)
 - **Access**: Admin
-- **Description**: Retrieves a list of active Shippers to populate the shipper assignment selector in the Admin operations dashboard (UC-02, Track.Assign.Shipper).
+- **Description**: Retrieves a list of active Shippers to populate the shipper assignment selector in the Admin operations dashboard (UC-02, FR-17).
 - **Response**: `200 OK` with array of shipper profiles:
   ```json
   {

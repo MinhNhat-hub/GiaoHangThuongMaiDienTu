@@ -1,7 +1,12 @@
 HƯỚNG DẪN TỰ TEST MÀN HÌNH ĐĂNG NHẬP
 Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử (GiaoHangThuongMaiDienTu)
 Giao diện: ứng dụng web phiên bản 1.0.0 (bản build ngày 20/11/2026), không sửa code.
-Gói này chỉ dành cho Lab4, không dùng để test ứng dụng hiện tại.
+Gói này giữ bản cũ để xem lại lần chạy 20/11/2026 và Defect ID 1, không dùng để test ứng dụng hiện tại.
+
+Kết quả trong System Test Case.xls (15 test case, ngày 27/12/2026) chạy trên ứng dụng hiện tại.
+Để chạy lại các test case đó: ở thư mục mã nguồn ứng dụng (nhánh main), chạy "npm ci", rồi chạy
+"npm run server" và "npm run dev" ở hai cửa sổ, mở http://localhost:5173.
+Customer A, Customer B và tài khoản an@gmail.com phải đăng ký trước; tắt server thì mất, phải đăng ký lại.
 
 ======================================================================
 1. CHẠY ỨNG DỤNG
@@ -28,8 +33,8 @@ Lưu ý quan trọng:
 - Mật khẩu trong gói là mật khẩu của tài khoản test, chỉ dùng cho server giả chạy trên máy,
   không phải mật khẩu thật.
 - Phần server trong gói này là server giả, làm theo đặc tả API của repo, chỉ có phần đăng nhập.
-  Kết quả trong các file xls của Lab4 chạy trên server giả này, trước khi server thật (PR #36)
-  vào main. Sau khi đăng nhập, trang của từng vai trò mở được nhưng danh sách trống,
+  Lần chạy 20/11/2026 dùng server giả này, vì khi đó server thật (PR #36) chưa vào main.
+  Sau khi đăng nhập, trang của từng vai trò mở được nhưng danh sách trống,
   các thao tác khác (tạo đơn, hoàn hàng...) sẽ báo lỗi. Kết quả test chỉ nói về giao diện.
 - Trình duyệt nên dùng: Google Chrome cho máy tính.
 - Không có mạng thì phông chữ hiển thị khác (phông lấy từ Google Fonts), chức năng không đổi.
@@ -60,11 +65,14 @@ Vai trò sau khi đăng nhập xem ở địa chỉ trang:
 - Shipper  -> "/shipper" (danh sách giao hàng)
 
 ======================================================================
-4. CÁC TEST CASE (TC-ACC-040 đến TC-ACC-050, sheet Module1 của System Test Case.xls)
+4. CÁC TEST CASE CỦA LẦN CHẠY 20/11/2026 (TC-ACC-040 đến TC-ACC-050)
 ======================================================================
-Ghi kết quả Pass/Fail vào cột Result của file System Test Case.xls.
+Không ghi kết quả chạy bằng gói này vào System Test Case.xls, vì file đó ghi kết quả của ứng dụng
+hiện tại. Khác nhau ở hai chỗ:
+- TC-ACC-044, TC-ACC-045: gói này dùng tài khoản ở mục 2; ứng dụng hiện tại dùng tài khoản seed.
+- TC-ACC-055, TC-ACC-056, TC-ACC-057 và TC-NFR-038 thêm ngày 27/12/2026, chỉ có trong System Test Case.xls.
 
---- Account.Login.Credentials: đăng nhập bằng email và mật khẩu đúng ---
+--- FR-58: đăng nhập bằng email và mật khẩu đúng ---
 
 TC-ACC-040  Customer A đăng nhập bằng email và mật khẩu đúng
   Bước: Email khach.moi01@example.com, mật khẩu Abcd1234, bấm Đăng nhập.
@@ -91,7 +99,7 @@ TC-ACC-045  Shipper A đăng nhập
   Bước: Email shipper.a@example.com, mật khẩu ShipperATest!, bấm Đăng nhập.
   Mong đợi: Vào được với vai trò Shipper (sang /shipper).
 
---- Account.Login.Fail: đăng nhập không thành công ---
+--- FR-59: đăng nhập không thành công ---
 
 TC-ACC-046  Email chưa có tài khoản, mật khẩu bất kỳ
   Bước: Email khong.ton.tai@example.com, mật khẩu Matkhau123, bấm Đăng nhập.
@@ -115,7 +123,7 @@ TC-ACC-049  So sánh thông báo của 3 lần đăng nhập thất bại
             hay sai mật khẩu, hay tài khoản có tồn tại hay không.
   Ghi chú: lần chạy 20/11/2026 ra Fail (Defect ID 1): dòng "Email hoặc mật khẩu không đúng."
            giống nhau, nhưng dòng "Mã truy vết" khác nhau mỗi lần.
-           Chạy lại 24/12/2026 trên ứng dụng ở nhánh main: Pass, Defect ID 1 đã đóng.
+           Chạy lại 24/12/2026 và 27/12/2026 trên ứng dụng ở nhánh main: Pass, Defect ID 1 đã đóng.
            Gói này giữ bản build 20/11/2026 nên test bằng gói vẫn ra Fail.
 
 TC-ACC-050  Sau khi đăng nhập thất bại, mở thẳng màn hình cần đăng nhập

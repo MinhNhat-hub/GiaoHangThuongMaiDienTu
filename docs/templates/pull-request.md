@@ -6,7 +6,7 @@
 
 ## Liên quan
 
-<!-- ID trong SRS hoặc Test Plan: UC-xx, BR-xx, FR (ví dụ Order.Create.Receiver), TC-xx. Không có thì ghi "không". -->
+<!-- ID trong SRS hoặc Test Plan: UC-xx, BR-xx, FR-x (ví dụ FR-3), TC-xx. Không có thì ghi "không". -->
 
 ## Thay đổi chính
 

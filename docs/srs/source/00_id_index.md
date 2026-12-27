@@ -1,4 +1,4 @@
-# Khung ID của SRS (cập nhật 26/12/2026)
+# Khung ID của SRS (cập nhật 27/12/2026)
 
 `docs/srs/SRS.md` là bản gốc của SRS. File này ghi **nguồn** của từng ID, trạng thái, BR và vấn đề mở trong SRS.md. Thêm, đổi hay bỏ ID trong SRS.md thì sửa file này và chương tương ứng trong `source/` trong cùng PR. Không tự thêm ID, trạng thái, BR hay con số khi chưa có nguồn. Bản đầu của file này là **danh sách ID gửi TV2** (mốc M1 31/10, kế hoạch mục 4).
 
@@ -42,7 +42,7 @@ Số lượng người dùng: chưa có số liệu. Customer và Shipper không
 
 Độ ưu tiên: cả 4 là **Cao**, vì đề bài bắt buộc cả 4.
 
-**Ngoài phạm vi** (01 §1, KH 1.1, 1.4, 03 §3.5): nhiều cửa hàng; báo cáo thống kê (A41, A54–A57, A70); quản lý tài khoản người dùng / Shipper (A33, A34); sửa / hủy / tìm kiếm đơn đã lưu (A35–A37); thanh toán, phí, hoàn tiền, bồi thường (chỉ ghi nhận kết quả, xem BR-07); danh mục sản phẩm, đánh giá sản phẩm, kho trung chuyển; hoàn hàng hoặc báo sự cố cho từng sản phẩm trong đơn (PL-C, C-7); báo sự cố khi đơn không ở `Đang giao` (PL-C, C-11). Đăng ký / đăng nhập không thuộc 4 tính năng của đề bài; từ 10/11/2026 yêu cầu của chúng nằm ở SRS §3.5 (Account.*), SEC-1, SEC-9 đến SEC-11 và PRE-1 của UC. Quyết định này thay cách làm ở KH 1.1.
+**Ngoài phạm vi** (01 §1, KH 1.1, 1.4, 03 §3.5): nhiều cửa hàng; báo cáo thống kê (A41, A54–A57, A70); quản lý tài khoản người dùng / Shipper (A33, A34); sửa / hủy / tìm kiếm đơn đã lưu (A35–A37); thanh toán, phí, hoàn tiền, bồi thường (chỉ ghi nhận kết quả, xem BR-07); danh mục sản phẩm, đánh giá sản phẩm, kho trung chuyển; hoàn hàng hoặc báo sự cố cho từng sản phẩm trong đơn (PL-C, C-7); báo sự cố khi đơn không ở `Đang giao` (PL-C, C-11). Đăng ký / đăng nhập không thuộc 4 tính năng của đề bài; từ 10/11/2026 yêu cầu của chúng nằm ở SRS §3.5 (FR-51 đến FR-59), SEC-1, SEC-9 đến SEC-11 và PRE-1 của UC. Quyết định này thay cách làm ở KH 1.1.
 
 ## 3. Trạng thái (SRS Phụ lục A.2, Hình A.2) — nguồn 03 §4, §3.3, §3.4; KH 1.1, 1.2
 
@@ -110,19 +110,19 @@ Mỗi UC có `PRE-1: Người dùng đã đăng nhập với vai trò …`. Ngư
 | UC-02 | 2.0 Phân công đơn cho Shipper | Không có | 2.0.E1 Đơn không còn ở trạng thái Chờ xác nhận (BR-01) |
 | UC-03 | 3.0 Cập nhật trạng thái giao hàng | 3.1 Giao lại sau khi giao không thành công (T6, BR-06) · 3.2 Tiếp tục giao đơn đang giao | 3.0.E1 Hàng bị hỏng khi giao (T9; C-20) · 3.0.E2 Giao không thành công (T5, dẫn tới trả lại; C-20) · 3.0.E3 Hàng thất lạc (T10; C-20) |
 | UC-04 | 4.0 Theo dõi đơn hàng | Không có | 4.0.E1 Mất kết nối khi đang theo dõi (ROB-1) |
-| UC-05 | 5.0 Gửi yêu cầu hoàn hàng | 5.1 Xem trạng thái yêu cầu hoàn hàng | 5.0.E1 Đơn chưa ở trạng thái Đã giao (BR-02) · 5.0.E2 Quá thời hạn yêu cầu hoàn hàng (BR-03) · 5.0.E3 Chưa chọn lý do hoàn hàng, hoặc chọn "Khác" mà chưa nhập mô tả (BR-04) · 5.0.E4 Đơn đã có yêu cầu hoàn hàng (Return.Request.Eligible). Nhiều điều kiện sai cùng lúc: báo ngoại lệ đầu tiên theo thứ tự E1, E2, E4 (C-25) |
+| UC-05 | 5.0 Gửi yêu cầu hoàn hàng | 5.1 Xem trạng thái yêu cầu hoàn hàng | 5.0.E1 Đơn chưa ở trạng thái Đã giao (BR-02) · 5.0.E2 Quá thời hạn yêu cầu hoàn hàng (BR-03) · 5.0.E3 Chưa chọn lý do hoàn hàng, hoặc chọn "Khác" mà chưa nhập mô tả (BR-04) · 5.0.E4 Đơn đã có yêu cầu hoàn hàng (FR-30). Nhiều điều kiện sai cùng lúc: báo ngoại lệ đầu tiên theo thứ tự E1, E2, E4 (C-25) |
 | UC-06 | 6.0 Chấp nhận yêu cầu hoàn hàng | 6.1 Từ chối yêu cầu · 6.2 Ghi nhận hoàn tất | 6.0.E1 Yêu cầu không còn ở trạng thái Chờ duyệt (BR-01) |
-| UC-07 | 7.0 Xử lý sự cố | 7.1 Admin xác nhận thất lạc (T10) · 7.2 Admin xác nhận đã nhận lại hàng (T8) | 7.0.E1 Admin yêu cầu chuyển trả lại khi chưa đạt số lần giao không thành công ở BR-06 (Issue.Resolve.Return, Track.Update.Valid) |
+| UC-07 | 7.0 Xử lý sự cố | 7.1 Admin xác nhận thất lạc (T10) · 7.2 Admin xác nhận đã nhận lại hàng (T8) | 7.0.E1 Admin yêu cầu chuyển trả lại khi chưa đạt số lần giao không thành công ở BR-06 (FR-45, FR-23) |
 
 **Ba ngoại lệ của đề, mỗi cái đủ 4 ý** (TV1_SRS "Xong khi"):
 
 | Ngoại lệ (ĐB) | Điều kiện phát hiện | Ai phát hiện | Hệ thống làm gì | Trạng thái đơn |
 |---|---|---|---|---|
-| Hỏng — 3.0.E1 | Shipper thấy hàng hư hỏng khi đơn đang ở `Đang giao` | Shipper | Ghi sự cố loại "Hàng hỏng" (Issue.Report.*), đổi trạng thái, hiển thị cho Admin (RT-2) | `Hư hỏng` (T9). Ngả người mua: T11 |
+| Hỏng — 3.0.E1 | Shipper thấy hàng hư hỏng khi đơn đang ở `Đang giao` | Shipper | Ghi sự cố loại "Hàng hỏng" (FR-41 đến FR-43), đổi trạng thái, hiển thị cho Admin (RT-2) | `Hư hỏng` (T9). Ngả người mua: T11 |
 | Trả lại — 3.0.E2 + UC-07 | Shipper không giao được cho người nhận khi đơn ở `Đang giao` | Shipper | Ghi sự cố loại "Giao không thành công"; nếu chưa đạt BR-06 thì cho giao lại (3.1); nếu đạt thì Admin chuyển trả lại (UC-07) | `Giao không thành công` (T5) → `Đang giao` (T6) hoặc `Đang hoàn hàng` (T7) → `Đã hoàn về người bán` (T8) |
 | Thất lạc — 3.0.E3 + 7.1 | Không tìm thấy hàng khi đơn ở `Đang giao` | Shipper, hoặc Admin | Ghi sự cố loại "Thất lạc", đổi trạng thái, hiển thị cho Admin (RT-2) | `Thất lạc` (T10). Ngả người mua: T12 |
 
-## 5. Yêu cầu chức năng (SRS §3) — format `Nhóm.Việc.ChiTiết` (01 §0, §3)
+## 5. Yêu cầu chức năng (SRS §3) — mã `FR-x`, đánh số liên tục từ SRS 1.2; trước đó là `Nhóm.Việc.ChiTiết` (01 §0, §3), đối chiếu ở `srs_id_changes.md` mục 4
 
 Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung phải viết, không phải câu cuối cùng.
 
@@ -130,104 +130,104 @@ Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung ph�
 
 | ID | Ý | Nguồn |
 |---|---|---|
-| Order.Create | Customer tạo đơn hàng | ĐB, A23 |
-| .Product | Cho Customer chọn một hoặc nhiều sản phẩm từ danh sách sản phẩm của cửa hàng (AS-3), mỗi sản phẩm một dòng, không trùng; có dòng trùng thì từ chối và chỉ ra dòng trùng | 01 §4.1; PL-C (C-7, C-16) |
-| .Quantity | Cho nhập số lượng cho mỗi sản phẩm đã chọn: số nguyên ≥ 1 | 01 §4.1; PL-C (C-1) |
-| .Receiver | Cho nhập tên người nhận | 01 §4.1 |
-| .Phone | Cho nhập số điện thoại người nhận: đúng 10 chữ số, bắt đầu bằng 0, sau khi bỏ khoảng trắng hai đầu | 01 §4.1; PL-C (C-1, C-34, C-39), S8 |
-| .Address | Cho nhập địa chỉ giao: chuỗi tự do | 01 §4.1; PL-C (C-1) |
-| .Required | Kiểm tra đủ các trường bắt buộc (ít nhất một dòng sản phẩm, số lượng, tên và số điện thoại người nhận, địa chỉ giao) và chỉ ra tất cả các trường còn thiếu | 01 §4.1; PL-C (C-1, C-17) |
-| .Format | Kiểm tra định dạng số lượng và số điện thoại người nhận (theo .Quantity, .Phone) và chỉ ra trường sai | 01 §4.1; PL-C (C-1) |
-| Order.Confirm | Xác nhận đơn | COS Order.Confirm |
-| .Display | Hiển thị lại sản phẩm, số lượng, người nhận, địa chỉ giao trước khi lưu | COS Order.Confirm.Display |
-| .Prompt | Yêu cầu Customer xác nhận, sửa (luồng 1.1 của UC-01) hoặc hủy thao tác tạo đơn | COS Order.Confirm.Prompt |
-| Order.Done | Khi Customer xác nhận, hệ thống làm các bước sau như 1 giao dịch | COS Order.Done |
-| .Store | Gán mã đơn hàng duy nhất và lưu đơn với trạng thái `Chờ xác nhận` (Hình A.2); bỏ qua trạng thái đích gửi kèm request | 03 §4, T1; PL-C (C-33) |
-| .History | Ghi bản ghi đầu tiên vào lịch sử trạng thái của đơn (xem Track.Update.History) | 01 §3 |
-| .Success | Hiển thị thông báo tạo đơn thành công kèm mã đơn hàng; đơn đã lưu mà trình duyệt không hiển thị được thông báo thì giữ đơn | COS Order.Pay.OK; PL-C (C-35) |
-| .Failure | Nếu bước nào của Order.Done lỗi trước khi server trả kết quả: hoàn tác (rollback) giao dịch | 01 §4.1, COS Order.Done.Failure; PL-C (C-35) |
-| .Reason | Khi Order.Done.Failure xảy ra: báo Customer tạo đơn không thành công kèm lý do | 01 §4.1, COS Order.Done.Failure |
+| FR-1 đến FR-7 | Customer tạo đơn hàng | ĐB, A23 |
+| FR-1 | Cho Customer chọn một hoặc nhiều sản phẩm từ danh sách sản phẩm của cửa hàng (AS-3), mỗi sản phẩm một dòng, không trùng; có dòng trùng thì từ chối và chỉ ra dòng trùng | 01 §4.1; PL-C (C-7, C-16) |
+| FR-2 | Cho nhập số lượng cho mỗi sản phẩm đã chọn: số nguyên ≥ 1 | 01 §4.1; PL-C (C-1) |
+| FR-3 | Cho nhập tên người nhận | 01 §4.1 |
+| FR-4 | Cho nhập số điện thoại người nhận: đúng 10 chữ số, bắt đầu bằng 0, sau khi bỏ khoảng trắng hai đầu | 01 §4.1; PL-C (C-1, C-34, C-39), S8 |
+| FR-5 | Cho nhập địa chỉ giao: chuỗi tự do | 01 §4.1; PL-C (C-1) |
+| FR-6 | Kiểm tra đủ các trường bắt buộc (ít nhất một dòng sản phẩm, số lượng, tên và số điện thoại người nhận, địa chỉ giao) và chỉ ra tất cả các trường còn thiếu | 01 §4.1; PL-C (C-1, C-17) |
+| FR-7 | Kiểm tra định dạng số lượng và số điện thoại người nhận (theo FR-2, FR-4) và chỉ ra trường sai | 01 §4.1; PL-C (C-1) |
+| FR-8, FR-9 | Xác nhận đơn | COS Order.Confirm |
+| FR-8 | Hiển thị lại sản phẩm, số lượng, người nhận, địa chỉ giao trước khi lưu | COS Order.Confirm.Display |
+| FR-9 | Yêu cầu Customer xác nhận, sửa (luồng 1.1 của UC-01) hoặc hủy thao tác tạo đơn | COS Order.Confirm.Prompt |
+| FR-10 đến FR-14 | Khi Customer xác nhận, hệ thống làm các bước sau như 1 giao dịch | COS Order.Done |
+| FR-10 | Gán mã đơn hàng duy nhất và lưu đơn với trạng thái `Chờ xác nhận` (Hình A.2); bỏ qua trạng thái đích gửi kèm request | 03 §4, T1; PL-C (C-33) |
+| FR-11 | Ghi bản ghi đầu tiên vào lịch sử trạng thái của đơn (xem FR-24) | 01 §3 |
+| FR-12 | Hiển thị thông báo tạo đơn thành công kèm mã đơn hàng; đơn đã lưu mà trình duyệt không hiển thị được thông báo thì giữ đơn | COS Order.Pay.OK; PL-C (C-35) |
+| FR-13 | Nếu bước nào của FR-10 đến FR-14 lỗi trước khi server trả kết quả: hoàn tác (rollback) giao dịch | 01 §4.1, COS Order.Done.Failure; PL-C (C-35) |
+| FR-14 | Khi FR-13 xảy ra: báo Customer tạo đơn không thành công kèm lý do | 01 §4.1, COS Order.Done.Failure |
 
 ### 3.2 Theo dõi tình trạng vận chuyển — UC-02, UC-03, UC-04
 
 | ID | Ý | Nguồn |
 |---|---|---|
-| Track.Assign | Admin tạo vận đơn và phân công đơn cho Shipper (UC-02) | A26, A27 |
-| .List | Hiển thị cho Admin danh sách đơn ở trạng thái `Chờ xác nhận` | A45 |
-| .Shipment | Tạo vận đơn có mã vận đơn duy nhất cho đơn Admin chọn | A26 |
-| .Shipper | Cho Admin chọn một Shipper để phân công cho đơn; lưu khi chưa chọn thì từ chối và chỉ ra phải chọn Shipper | A27; PL-C (C-18) |
-| .Status | Khi lưu phân công, chuyển đơn sang `Chờ lấy hàng` (T2) | 03 §4 |
-| Track.Update | Shipper cập nhật trạng thái giao hàng (UC-03) | A38, A64 |
-| .List | Hiển thị cho Shipper danh sách đơn được phân công cho chính Shipper đó | A63 |
-| .Next | Chỉ cho Shipper chọn trạng thái kế tiếp theo các bước chuyển T3, T4, T6 trên Hình A.2 (BR-01; T6 chỉ khi chưa đạt BR-06). T5, T9, T10 chỉ qua Issue.Report | 03 §4 |
-| .Confirm | Yêu cầu Shipper xác nhận trước khi lưu trạng thái mới; Shipper không đồng ý thì giữ nguyên trạng thái, không lưu gì | 01 §3; PL-C (C-20) |
-| .Status | Khi Shipper xác nhận, chuyển đơn sang trạng thái Shipper đã chọn (T3, T4, T6) | 03 §4, A64 |
-| .Valid | Từ chối mọi thao tác chuyển trạng thái đơn hàng không có trên Hình A.2 và báo lý do (BR-01) | 03 §4 |
-| .History | Mỗi lần trạng thái đơn thay đổi (bởi bất kỳ ai), lưu: người đổi, thời điểm, trạng thái cũ, trạng thái mới | 01 §3, §1 (4.4) |
-| Track.View | Customer theo dõi đơn hàng (UC-04) | A24, A39, A52 |
-| .List | Hiển thị cho Customer danh sách đơn của chính Customer đó | A24 |
-| .Current | Hiển thị trạng thái hiện tại của đơn được chọn | A52 |
-| .History | Hiển thị lịch sử trạng thái của đơn được chọn theo thứ tự thời gian, từ cũ đến mới; mỗi bản ghi gồm thời điểm, trạng thái cũ, trạng thái mới, không hiện người đổi | A39; PL-C (C-13, C-19) |
-| .Shipper | Hiển thị họ tên Shipper được phân công; không cung cấp email của Shipper cho Customer | PL-C (C-38) |
-| Track.Admin | Admin theo dõi đơn hàng (dùng ở UC-07 luồng 7.1, 7.2; RT-2) | A10, KH 1.2 |
-| .List | Hiển thị cho Admin danh sách đơn hàng ở mọi trạng thái, kèm trạng thái hiện tại của mỗi đơn | A10 (danh sách đơn cho Admin), 03 §3.4 |
+| FR-15 đến FR-18 | Admin tạo vận đơn và phân công đơn cho Shipper (UC-02) | A26, A27 |
+| FR-15 | Hiển thị cho Admin danh sách đơn ở trạng thái `Chờ xác nhận` | A45 |
+| FR-16 | Tạo vận đơn có mã vận đơn duy nhất cho đơn Admin chọn | A26 |
+| FR-17 | Cho Admin chọn một Shipper để phân công cho đơn; lưu khi chưa chọn thì từ chối và chỉ ra phải chọn Shipper | A27; PL-C (C-18) |
+| FR-18 | Khi lưu phân công, chuyển đơn sang `Chờ lấy hàng` (T2) | 03 §4 |
+| FR-19 đến FR-24 | Shipper cập nhật trạng thái giao hàng (UC-03) | A38, A64 |
+| FR-19 | Hiển thị cho Shipper danh sách đơn được phân công cho chính Shipper đó | A63 |
+| FR-20 | Chỉ cho Shipper chọn trạng thái kế tiếp theo các bước chuyển T3, T4, T6 trên Hình A.2 (BR-01; T6 chỉ khi chưa đạt BR-06). T5, T9, T10 chỉ qua FR-41 đến FR-43 | 03 §4 |
+| FR-21 | Yêu cầu Shipper xác nhận trước khi lưu trạng thái mới; Shipper không đồng ý thì giữ nguyên trạng thái, không lưu gì | 01 §3; PL-C (C-20) |
+| FR-22 | Khi Shipper xác nhận, chuyển đơn sang trạng thái Shipper đã chọn (T3, T4, T6) | 03 §4, A64 |
+| FR-23 | Từ chối mọi thao tác chuyển trạng thái đơn hàng không có trên Hình A.2 và báo lý do (BR-01) | 03 §4 |
+| FR-24 | Mỗi lần trạng thái đơn thay đổi (bởi bất kỳ ai), lưu: người đổi, thời điểm, trạng thái cũ, trạng thái mới | 01 §3, §1 (4.4) |
+| FR-25 đến FR-28 | Customer theo dõi đơn hàng (UC-04) | A24, A39, A52 |
+| FR-25 | Hiển thị cho Customer danh sách đơn của chính Customer đó | A24 |
+| FR-26 | Hiển thị trạng thái hiện tại của đơn được chọn | A52 |
+| FR-27 | Hiển thị lịch sử trạng thái của đơn được chọn theo thứ tự thời gian, từ cũ đến mới; mỗi bản ghi gồm thời điểm, trạng thái cũ, trạng thái mới, không hiện người đổi | A39; PL-C (C-13, C-19) |
+| FR-28 | Hiển thị họ tên Shipper được phân công; không cung cấp email của Shipper cho Customer | PL-C (C-38) |
+| FR-29 (cả nhóm) | Admin theo dõi đơn hàng (dùng ở UC-07 luồng 7.1, 7.2; RT-2) | A10, KH 1.2 |
+| FR-29 | Hiển thị cho Admin danh sách đơn hàng ở mọi trạng thái, kèm trạng thái hiện tại của mỗi đơn | A10 (danh sách đơn cho Admin), 03 §3.4 |
 
 ### 3.3 Hoàn hàng — UC-05, UC-06
 
 | ID | Ý | Nguồn |
 |---|---|---|
-| Return.Request | Customer gửi yêu cầu hoàn hàng (UC-05) | ĐB, A47 |
-| .Eligible | Chỉ cho gửi yêu cầu với đơn ở trạng thái `Đã giao` (BR-02) và chưa có yêu cầu hoàn hàng nào. Đơn phải do chính Customer tạo: xem SEC-3 | 03 §4 (S1); PL-C (C-12) |
-| .Window | Chỉ cho gửi yêu cầu khi còn trong thời hạn (BR-03) | 03 §4 (S1) |
-| .Reason | Bắt buộc Customer chọn một lý do từ danh sách ở BR-04; lý do "Khác" phải kèm mô tả; lý do không phải "Khác" thì mô tả không bắt buộc, có nhập thì vẫn lưu | 03 §3.4 (S1); PL-C (C-5, C-26) |
-| .Store | Lưu yêu cầu với trạng thái `Chờ duyệt` và thời điểm gửi (R1); bỏ qua trạng thái đích gửi kèm request | 03 §4; PL-C (C-37) |
-| Return.View | Customer xem yêu cầu hoàn hàng | A49 |
-| .Status | Hiển thị cho Customer trạng thái hiện tại của các yêu cầu hoàn hàng do chính Customer gửi, kèm lý do từ chối với yêu cầu bị từ chối | 03 §4 (S1); PL-C (C-6) |
-| Return.Review | Admin duyệt / từ chối yêu cầu hoàn hàng (UC-06) | A48, A49 |
-| .List | Hiển thị cho Admin danh sách yêu cầu ở trạng thái `Chờ duyệt` và `Đã chấp nhận`, kèm đơn hàng và lý do | A48, A49 |
-| .Approve | Khi Admin chấp nhận, chuyển yêu cầu sang `Đã chấp nhận` (R2) | A48 |
-| .Reject | Khi Admin từ chối, chuyển yêu cầu sang `Bị từ chối` (R3); bắt buộc ghi lý do từ chối | A48; PL-C (C-6) |
-| .OrderStatus | Khi Admin chấp nhận yêu cầu có lý do thuộc BR-05, chuyển đơn sang `Hư hỏng` hoặc `Thất lạc` (T11, T12) | 03 §3.4 |
-| .Complete | Cho Admin ghi nhận `Hoàn tất` với yêu cầu `Đã chấp nhận` (R4); không xử lý tiền (BR-07) | 03 §3.5, A49 |
-| .Valid | Từ chối mọi thao tác chuyển trạng thái yêu cầu hoàn hàng không có trên Hình A.2 và báo lý do (BR-01) | 03 §4 |
+| FR-30 đến FR-33 | Customer gửi yêu cầu hoàn hàng (UC-05) | ĐB, A47 |
+| FR-30 | Chỉ cho gửi yêu cầu với đơn ở trạng thái `Đã giao` (BR-02) và chưa có yêu cầu hoàn hàng nào. Đơn phải do chính Customer tạo: xem SEC-3 | 03 §4 (S1); PL-C (C-12) |
+| FR-31 | Chỉ cho gửi yêu cầu khi còn trong thời hạn (BR-03) | 03 §4 (S1) |
+| FR-32 | Bắt buộc Customer chọn một lý do từ danh sách ở BR-04; lý do "Khác" phải kèm mô tả; lý do không phải "Khác" thì mô tả không bắt buộc, có nhập thì vẫn lưu | 03 §3.4 (S1); PL-C (C-5, C-26) |
+| FR-33 | Lưu yêu cầu với trạng thái `Chờ duyệt` và thời điểm gửi (R1); bỏ qua trạng thái đích gửi kèm request | 03 §4; PL-C (C-37) |
+| FR-34 (cả nhóm) | Customer xem yêu cầu hoàn hàng | A49 |
+| FR-34 | Hiển thị cho Customer trạng thái hiện tại của các yêu cầu hoàn hàng do chính Customer gửi, kèm lý do từ chối với yêu cầu bị từ chối | 03 §4 (S1); PL-C (C-6) |
+| FR-35 đến FR-40 | Admin duyệt / từ chối yêu cầu hoàn hàng (UC-06) | A48, A49 |
+| FR-35 | Hiển thị cho Admin danh sách yêu cầu ở trạng thái `Chờ duyệt` và `Đã chấp nhận`, kèm đơn hàng và lý do | A48, A49 |
+| FR-36 | Khi Admin chấp nhận, chuyển yêu cầu sang `Đã chấp nhận` (R2) | A48 |
+| FR-37 | Khi Admin từ chối, chuyển yêu cầu sang `Bị từ chối` (R3); bắt buộc ghi lý do từ chối | A48; PL-C (C-6) |
+| FR-38 | Khi Admin chấp nhận yêu cầu có lý do thuộc BR-05, chuyển đơn sang `Hư hỏng` hoặc `Thất lạc` (T11, T12) | 03 §3.4 |
+| FR-39 | Cho Admin ghi nhận `Hoàn tất` với yêu cầu `Đã chấp nhận` (R4); không xử lý tiền (BR-07) | 03 §3.5, A49 |
+| FR-40 | Từ chối mọi thao tác chuyển trạng thái yêu cầu hoàn hàng không có trên Hình A.2 và báo lý do (BR-01) | 03 §4 |
 
 ### 3.4.1 Báo sự cố khi giao hàng — ngoại lệ của UC-03
 
 | ID | Ý | Nguồn |
 |---|---|---|
-| Issue.Report | Shipper báo sự cố khi giao hàng | ĐB, A65 |
-| .Type | Cho Shipper chọn loại sự cố: "Hàng hỏng", "Giao không thành công", "Thất lạc", với đơn ở `Đang giao` | 03 §3.3, §3.4 |
-| .Store | Lưu sự cố gồm: đơn hàng, loại sự cố, người báo, thời điểm báo | 03 §3.4 |
-| .Status | Chuyển đơn sang trạng thái tương ứng loại sự cố theo Hình A.2 (T5, T9, T10) | 03 §4 |
+| FR-41 đến FR-43 | Shipper báo sự cố khi giao hàng | ĐB, A65 |
+| FR-41 | Cho Shipper chọn loại sự cố: "Hàng hỏng", "Giao không thành công", "Thất lạc", với đơn ở `Đang giao` | 03 §3.3, §3.4 |
+| FR-42 | Lưu sự cố gồm: đơn hàng, loại sự cố, người báo, thời điểm báo | 03 §3.4 |
+| FR-43 | Chuyển đơn sang trạng thái tương ứng loại sự cố theo Hình A.2 (T5, T9, T10) | 03 §4 |
 
 ### 3.4.2 Xử lý sự cố và trả lại hàng — UC-07
 
 | ID | Ý | Nguồn |
 |---|---|---|
-| Issue.Resolve | Admin xử lý sự cố (UC-07) | A46 |
-| .List | Hiển thị cho Admin danh sách sự cố chưa có kết quả xử lý | A46, A60 |
-| .Return | Cho Admin chuyển đơn `Giao không thành công` sang `Đang hoàn hàng` khi đạt giới hạn ở BR-06 (T7) | A61, A68 |
-| .Returned | Cho Admin xác nhận đã nhận lại hàng, chuyển đơn `Đang hoàn hàng` sang `Đã hoàn về người bán` (T8); Admin không đồng ý ở bước xác nhận thì giữ nguyên trạng thái, không lưu gì | A61; PL-C (C-20) |
-| .Lost | Cho Admin xác nhận thất lạc một đơn ở `Đang giao` | 03 §3.4, A67 |
-| .LostStore | Khi Admin xác nhận thất lạc: ghi sự cố loại "Thất lạc" với người báo là Admin | 03 §3.4, A67 |
-| .LostStatus | Khi Admin xác nhận thất lạc: chuyển đơn sang `Thất lạc` (T10) | 03 §3.4, A67 |
-| .Result | Cho Admin ghi kết quả xử lý của một sự cố, trừ mọi sự cố "Giao không thành công" của đơn đã đạt giới hạn BR-06 mà đơn chưa sang `Đang hoàn hàng`; bắt buộc nhập, không được rỗng; chỉ ghi nhận, không xử lý tiền (BR-07); mỗi sự cố chỉ ghi kết quả một lần | 03 §3.5, A66–A68; PL-C (C-14, C-28) |
+| FR-44 đến FR-50 | Admin xử lý sự cố (UC-07) | A46 |
+| FR-44 | Hiển thị cho Admin danh sách sự cố chưa có kết quả xử lý | A46, A60 |
+| FR-45 | Cho Admin chuyển đơn `Giao không thành công` sang `Đang hoàn hàng` khi đạt giới hạn ở BR-06 (T7) | A61, A68 |
+| FR-46 | Cho Admin xác nhận đã nhận lại hàng, chuyển đơn `Đang hoàn hàng` sang `Đã hoàn về người bán` (T8); Admin không đồng ý ở bước xác nhận thì giữ nguyên trạng thái, không lưu gì | A61; PL-C (C-20) |
+| FR-47 | Cho Admin xác nhận thất lạc một đơn ở `Đang giao` | 03 §3.4, A67 |
+| FR-48 | Khi Admin xác nhận thất lạc: ghi sự cố loại "Thất lạc" với người báo là Admin | 03 §3.4, A67 |
+| FR-49 | Khi Admin xác nhận thất lạc: chuyển đơn sang `Thất lạc` (T10) | 03 §3.4, A67 |
+| FR-50 | Cho Admin ghi kết quả xử lý của một sự cố, trừ mọi sự cố "Giao không thành công" của đơn đã đạt giới hạn BR-06 mà đơn chưa sang `Đang hoàn hàng`; bắt buộc nhập, không được rỗng; chỉ ghi nhận, không xử lý tiền (BR-07); mỗi sự cố chỉ ghi kết quả một lần | 03 §3.5, A66–A68; PL-C (C-14, C-28) |
 
 ### 3.5 Tài khoản — A19, A20, A21 (không thuộc FE nào)
 
 | ID | Ý | Nguồn |
 |---|---|---|
-| Account.Register | Customer đăng ký tài khoản | A19, AS-2 |
-| .Fields | Đăng ký tài khoản Customer bằng họ tên, email, mật khẩu, số điện thoại | PL-C (C-10) |
-| .Required | Kiểm đủ bốn trường, chỉ ra tất cả các trường thiếu; chỉ có khoảng trắng coi là thiếu | PL-C (C-1, C-10, C-17, C-22) |
-| .Email | Kiểm email, sau khi bỏ khoảng trắng hai đầu, theo định nghĩa valid e-mail address của chuẩn HTML | S9; PL-C (C-23) |
-| .Unique | Từ chối email đã thuộc tài khoản khác, báo lý do; so khớp sau khi bỏ khoảng trắng, không phân biệt hoa thường | PL-C (C-10), quyết định nhóm 10/11/2026 |
-| .Password | Kiểm mật khẩu dài 8–64 ký tự (cách đếm ở SRS §4.2), không bắt buộc loại ký tự | PL-C (quyết định nhóm 10/11/2026), S10; PL-C (C-36) |
-| .Phone | Kiểm số điện thoại theo Order.Create.Phone | PL-C (C-1, C-10, C-34, C-39) |
-| .Role | Gán vai trò Customer cho mọi tài khoản tạo qua đăng ký; bỏ qua trường vai trò gửi kèm request | AS-2; PL-C (C-29) |
-| Account.Login | Người dùng đăng nhập | A20, SEC-1 |
-| .Credentials | Đăng nhập bằng email và mật khẩu; email so khớp như .Unique; mật khẩu chuẩn hóa như SEC-10, phân biệt hoa thường | PL-C (C-10, C-24, C-36) |
-| .Fail | Báo đăng nhập không thành công theo SEC-11; để trống email hoặc mật khẩu thì chỉ ra trường còn thiếu | S10; PL-C (C-24) |
+| FR-51 đến FR-57 | Customer đăng ký tài khoản | A19, AS-2 |
+| FR-51 | Đăng ký tài khoản Customer bằng họ tên, email, mật khẩu, số điện thoại | PL-C (C-10) |
+| FR-52 | Kiểm đủ bốn trường, chỉ ra tất cả các trường thiếu; chỉ có khoảng trắng coi là thiếu | PL-C (C-1, C-10, C-17, C-22) |
+| FR-53 | Kiểm email, sau khi bỏ khoảng trắng hai đầu, theo định nghĩa valid e-mail address của chuẩn HTML | S9; PL-C (C-23) |
+| FR-54 | Từ chối email đã thuộc tài khoản khác, báo lý do; so khớp sau khi bỏ khoảng trắng, không phân biệt hoa thường | PL-C (C-10), quyết định nhóm 10/11/2026 |
+| FR-55 | Kiểm mật khẩu dài 8–64 ký tự (cách đếm ở SRS §4.2), không bắt buộc loại ký tự | PL-C (quyết định nhóm 10/11/2026), S10; PL-C (C-36) |
+| FR-56 | Kiểm số điện thoại theo FR-4 | PL-C (C-1, C-10, C-34, C-39) |
+| FR-57 | Gán vai trò Customer cho mọi tài khoản tạo qua đăng ký; bỏ qua trường vai trò gửi kèm request | AS-2; PL-C (C-29) |
+| FR-58, FR-59 | Người dùng đăng nhập | A20, SEC-1 |
+| FR-58 | Đăng nhập bằng email và mật khẩu; email so khớp như FR-54; mật khẩu chuẩn hóa như SEC-10, phân biệt hoa thường | PL-C (C-10, C-24, C-36) |
+| FR-59 | Báo đăng nhập không thành công theo SEC-11; để trống email hoặc mật khẩu thì chỉ ra trường còn thiếu | S10; PL-C (C-24) |
 
 ## 6. Yêu cầu phi chức năng và yêu cầu khác (SRS §2, §4, §5, §6)
 
@@ -249,7 +249,7 @@ Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung ph�
 | (5.3) | Không có giao diện phần cứng | 01 §1 (5.3) |
 | CI-1 | Thông báo trong ứng dụng cho Customer đang đăng nhập, ở bất kỳ màn hình nào, khi trạng thái đơn của Customer thay đổi; không lưu danh sách thông báo | A53, 01 §1 (5.4); PL-C (C-2) |
 | RT-1 | Khi trạng thái một đơn hàng thay đổi (Shipper hoặc Admin xác nhận), hệ thống phải hiển thị trạng thái mới trên màn hình Theo dõi vận chuyển hoặc Chi tiết đơn hàng (UI-1) của đơn đó đang mở trên máy Customer, mà không cần người dùng tải lại trang | ĐB, KH 1.2 |
-| RT-2 | Như RT-1, cho danh sách đơn (Track.Admin.List) trên màn hình Bảng điều khiển Admin (UI-1) đang mở | KH 1.2 |
+| RT-2 | Như RT-1, cho danh sách đơn (FR-29) trên màn hình Bảng điều khiển Admin (UI-1) đang mở | KH 1.2 |
 | SEC-1 | Người dùng phải đăng nhập cho mọi thao tác, trừ đăng ký tài khoản Customer và đăng nhập | KH 1.1, COS SEC-2 |
 | SEC-2 | Customer chỉ tạo đơn hàng đứng tên chính mình, và chỉ xem đơn hàng, yêu cầu hoàn hàng do chính mình tạo | KH 1.1, 01 §1 (6.2) |
 | SEC-3 | Customer chỉ gửi được yêu cầu hoàn hàng cho đơn do chính mình tạo | KH 1.1 |
@@ -257,7 +257,7 @@ Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung ph�
 | SEC-5 | Chỉ Admin được tạo vận đơn và phân công đơn cho Shipper | KH 1.1 |
 | SEC-6 | Chỉ Admin được duyệt / từ chối / ghi nhận hoàn tất yêu cầu hoàn hàng | KH 1.1 |
 | SEC-7 | Chỉ Admin được xử lý sự cố (UC-07) | KH 1.1 |
-| SEC-8 | Chỉ Shipper được phân công cho đơn được cập nhật trạng thái giao hàng của đơn đó (T3, T4, T6) và báo sự cố cho đơn đó (Issue.Report) | KH 1.1, review 03/11/2026 |
+| SEC-8 | Chỉ Shipper được phân công cho đơn được cập nhật trạng thái giao hàng của đơn đó (T3, T4, T6) và báo sự cố cho đơn đó (FR-41 đến FR-43) | KH 1.1, review 03/11/2026 |
 | SEC-9 | Người dùng đã đăng nhập đăng xuất được; sau khi đăng xuất phải đăng nhập lại để thao tác (SEC-1) | A21, review 03/11/2026 |
 | SEC-10 | Lưu mật khẩu dạng băm bằng thuật toán băm mật khẩu thích ứng, không lưu dạng đọc lại được, không cắt bớt mật khẩu dài tới 64 ký tự; chuẩn hóa NFC trước khi băm, ở cả đăng ký và đăng nhập | S10, S11; PL-C (C-36) |
 | SEC-11 | Đăng nhập không thành công: một thông báo chung, không lộ sai email hay mật khẩu, hay tài khoản có tồn tại; phản hồi của server cùng mã trạng thái và cùng thông báo, không đo thời gian | S10; PL-C (C-30) |
@@ -271,13 +271,13 @@ Dòng cuối §6: các thuộc tính chất lượng khác (hiệu năng, khả 
 
 | ID | Định nghĩa | Loại | Tĩnh / Động | Nguồn | Được tham chiếu bởi |
 |---|---|---|---|---|---|
-| BR-01 | Trạng thái đơn hàng và trạng thái yêu cầu hoàn hàng chỉ được chuyển theo các bước chuyển trên Hình A.2 | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1, S2, S5 | Track.Update.Next, Track.Update.Valid, Return.Review.Valid, UC-02, UC-03, UC-06, UC-07 |
-| BR-02 | Chỉ được yêu cầu hoàn hàng cho đơn ở trạng thái `Đã giao` | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1 | Return.Request.Eligible, UC-05 |
-| BR-03 | Thời hạn yêu cầu hoàn hàng là 15 ngày (15 × 24 giờ), tính từ thời điểm đơn chuyển sang `Đã giao`; gửi đúng tại mốc hết hạn vẫn hợp lệ; so tới phút | Ràng buộc | Động | Quyết định nhóm ngày 31/10/2026 (mốc tính), 10/11/2026 (con số) và 13/11/2026 (tính tới phút, C-27), tham khảo S1 | Return.Request.Window, UC-05 |
-| BR-04 | Lý do hoàn hàng gồm: "Hàng lỗi / hư hỏng", "Chưa nhận được hàng", "Khác"; lý do "Khác" phải kèm mô tả | Dữ kiện | Động | Quyết định nhóm ngày 31/10/2026 và 10/11/2026, tham khảo S1 | Return.Request.Reason, UC-05 |
-| BR-05 | Khi yêu cầu hoàn hàng được chấp nhận: lý do "Hàng lỗi / hư hỏng" thì đơn chuyển sang `Hư hỏng`; lý do "Chưa nhận được hàng" thì đơn chuyển sang `Thất lạc` | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1 | Return.Review.OrderStatus, UC-06 |
-| BR-06 | Đơn giao không thành công đủ 3 lần thì chuyển sang trả lại (`Đang hoàn hàng`); chưa đủ thì được giao lại. Số lần giao không thành công = số sự cố loại "Giao không thành công" đã ghi cho đơn | Ràng buộc | Động | Quyết định nhóm ngày 31/10/2026 (quy tắc) và 10/11/2026 (con số), tham khảo S3, S6, S7 | Issue.Resolve.Return, Track.Update.Next, UC-03 (3.1), UC-07 |
-| BR-07 | Hệ thống không xử lý tiền (thanh toán, phí giao, phí hoàn, hoàn tiền, bồi thường); chỉ ghi nhận kết quả xử lý | Dữ kiện | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1, S3 | Return.Review.Complete, Issue.Resolve.Result, AS-4, UC-06, UC-07 |
+| BR-01 | Trạng thái đơn hàng và trạng thái yêu cầu hoàn hàng chỉ được chuyển theo các bước chuyển trên Hình A.2 | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1, S2, S5 | FR-20, FR-23, FR-40, UC-02, UC-03, UC-06, UC-07 |
+| BR-02 | Chỉ được yêu cầu hoàn hàng cho đơn ở trạng thái `Đã giao` | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1 | FR-30, UC-05 |
+| BR-03 | Thời hạn yêu cầu hoàn hàng là 15 ngày (15 × 24 giờ), tính từ thời điểm đơn chuyển sang `Đã giao`; gửi đúng tại mốc hết hạn vẫn hợp lệ; so tới phút | Ràng buộc | Động | Quyết định nhóm ngày 31/10/2026 (mốc tính), 10/11/2026 (con số) và 13/11/2026 (tính tới phút, C-27), tham khảo S1 | FR-31, UC-05 |
+| BR-04 | Lý do hoàn hàng gồm: "Hàng lỗi / hư hỏng", "Chưa nhận được hàng", "Khác"; lý do "Khác" phải kèm mô tả | Dữ kiện | Động | Quyết định nhóm ngày 31/10/2026 và 10/11/2026, tham khảo S1 | FR-32, UC-05 |
+| BR-05 | Khi yêu cầu hoàn hàng được chấp nhận: lý do "Hàng lỗi / hư hỏng" thì đơn chuyển sang `Hư hỏng`; lý do "Chưa nhận được hàng" thì đơn chuyển sang `Thất lạc` | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1 | FR-38, UC-06 |
+| BR-06 | Đơn giao không thành công đủ 3 lần thì chuyển sang trả lại (`Đang hoàn hàng`); chưa đủ thì được giao lại. Số lần giao không thành công = số sự cố loại "Giao không thành công" đã ghi cho đơn | Ràng buộc | Động | Quyết định nhóm ngày 31/10/2026 (quy tắc) và 10/11/2026 (con số), tham khảo S3, S6, S7 | FR-45, FR-20, UC-03 (3.1), UC-07 |
+| BR-07 | Hệ thống không xử lý tiền (thanh toán, phí giao, phí hoàn, hoàn tiền, bồi thường); chỉ ghi nhận kết quả xử lý | Dữ kiện | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1, S3 | FR-39, FR-50, AS-4, UC-06, UC-07 |
 
 ## 8. Dữ liệu (SRS §4) — thực thể tối thiểu theo TV1_SRS "Xong khi"; không có thực thể Cửa hàng
 
@@ -312,7 +312,7 @@ Dòng cuối §6: các thuộc tính chất lượng khác (hiệu năng, khả 
 
 ## 9. Phụ lục C — vấn đề đã chốt và vấn đề mở
 
-Nhóm chốt C-1 đến C-14 ngày 10/11/2026 (mã PL-C ở mục 0). C-15 (ngày ghi ở cột Nguồn của BR) đã đóng ở bản 1.0 nháp 3 với "Quyết định nhóm ngày 31/10/2026". SRS 1.0.1 thêm C-16 đến C-37 vào Phụ lục C (bảng thứ hai bên dưới); SRS 1.0.3 chốt C-34 đến C-37 ngày 24/12/2026; SRS 1.0.4 ghi rõ cách chuẩn hóa mật khẩu ở C-36; SRS 1.1 ghi C-16 đến C-37 vào các mục liên quan, thêm Track.View.Shipper theo C-38, ghi C-39 vào Order.Create.Phone (TV1 quyết định 26/12/2026, nhóm xác nhận qua review PR) và không còn vấn đề mở.
+Nhóm chốt C-1 đến C-14 ngày 10/11/2026 (mã PL-C ở mục 0). C-15 (ngày ghi ở cột Nguồn của BR) đã đóng ở bản 1.0 nháp 3 với "Quyết định nhóm ngày 31/10/2026". SRS 1.0.1 thêm C-16 đến C-37 vào Phụ lục C (bảng thứ hai bên dưới); SRS 1.0.3 chốt C-34 đến C-37 ngày 24/12/2026; SRS 1.0.4 ghi rõ cách chuẩn hóa mật khẩu ở C-36; SRS 1.1 ghi C-16 đến C-37 vào các mục liên quan, thêm FR-28 theo C-38, ghi C-39 vào FR-4 (TV1 quyết định 26/12/2026, nhóm xác nhận qua review PR) và không còn vấn đề mở.
 
 | ID | Vấn đề | Kết quả | Nguồn tham khảo |
 |---|---|---|---|
@@ -321,15 +321,15 @@ Nhóm chốt C-1 đến C-14 ngày 10/11/2026 (mã PL-C ở mục 0). C-15 (ngà
 | C-3 | Số lần giao không thành công trước khi trả lại | 3 lần (BR-06) | S6, S7; S3 không ghi con số |
 | C-4 | Thời hạn yêu cầu hoàn hàng | 15 ngày (15 × 24 giờ) từ lúc đơn sang `Đã giao`; gửi đúng tại mốc hết hạn vẫn hợp lệ (BR-03) | S1 |
 | C-5 | Lý do hoàn hàng khác | Thêm "Khác", bắt buộc kèm mô tả (BR-04) | S1 |
-| C-6 | Lý do từ chối | Bắt buộc; Customer xem được (Return.Review.Reject, Return.View.Status) | 01 §4.3 |
+| C-6 | Lý do từ chối | Bắt buộc; Customer xem được (FR-37, FR-34) | 01 §4.3 |
 | C-7 | Số sản phẩm mỗi đơn | Một hoặc nhiều, mỗi sản phẩm một dòng, không trùng; hoàn hàng và sự cố tính cho cả đơn | §4.2 `1:m`, ERD |
 | C-8 | Trình duyệt hỗ trợ | Google Chrome dành cho máy tính, bản ổn định mới nhất tại thời điểm kiểm thử (OE-2) | — |
 | C-9 | Ngôn ngữ giao diện | Tiếng Việt, dùng đúng tên trong SRS (CO-2) | 01 §1 (2.4) |
 | C-10 | Thông tin tài khoản | Đăng nhập bằng email + mật khẩu; Customer đăng ký bằng họ tên, email, mật khẩu, số điện thoại; mỗi email một tài khoản | AS-2 |
 | C-11 | Báo sự cố ngoài `Đang giao` | Không; ngoài phạm vi phiên bản này | 03 §3.4 |
-| C-12 | Số yêu cầu hoàn hàng mỗi đơn | Tối đa 1 (Return.Request.Eligible, 5.0.E4) | Hình A.2: `Bị từ chối`, `Hoàn tất` là trạng thái kết thúc |
-| C-13 | Thứ tự lịch sử trạng thái | Cũ → mới (Track.View.History) | — |
-| C-14 | Kết quả xử lý sự cố có bắt buộc không | Bắt buộc, không rỗng (Issue.Resolve.Result) | UC-07 bước 1 và 5 |
+| C-12 | Số yêu cầu hoàn hàng mỗi đơn | Tối đa 1 (FR-30, 5.0.E4) | Hình A.2: `Bị từ chối`, `Hoàn tất` là trạng thái kết thúc |
+| C-13 | Thứ tự lịch sử trạng thái | Cũ → mới (FR-27) | — |
+| C-14 | Kết quả xử lý sự cố có bắt buộc không | Bắt buộc, không rỗng (FR-50) | UC-07 bước 1 và 5 |
 
 C-16 đến C-37 được tìm ra ngày 13/11/2026, khi viết Test Specification và khi review SRS 1.0 và Test Specification. Yêu cầu nào đã ghi kết quả thì có mã C-xx ở cột Nguồn của mục 5 đến mục 7, hoặc trong ngoặc ở mục 4 và mục 8. Hướng xử lý từng vấn đề: SRS 1.0.4, Phụ lục C (commit `dbf0b10`).
 
@@ -354,7 +354,7 @@ C-16 đến C-37 được tìm ra ngày 13/11/2026, khi viết Test Specificatio
 | C-32 | Nhiều trường cùng vượt độ dài thì sao | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
 | C-33 | Request tạo đơn có kèm trạng thái đích | Đã chốt 13/11/2026, đã ghi vào bản 1.1 |
 | C-34 | Số điện thoại vừa sai định dạng vừa dài hơn độ dài ở §4.2 (ví dụ 11 chữ số) thì báo lỗi định dạng hay lỗi vượt độ dài | Đã chốt 24/12/2026, đã ghi vào bản 1.1 |
-| C-35 | Order.Done.Success (hiển thị thông báo thành công) là một bước của giao dịch Order.Done nhưng chạy sau khi đơn đã lưu; lỗi ở bước này có phải hoàn tác đơn không | Đã chốt 24/12/2026, đã ghi vào bản 1.1 |
+| C-35 | FR-12 (hiển thị thông báo thành công) là một bước của giao dịch FR-10 đến FR-14 nhưng chạy sau khi đơn đã lưu; lỗi ở bước này có phải hoàn tác đơn không | Đã chốt 24/12/2026, đã ghi vào bản 1.1 |
 | C-36 | Độ dài ở §4.2 đếm theo đơn vị nào (ký tự, code point hay byte), và đếm trước hay sau khi bỏ khoảng trắng hai đầu | Đã chốt 24/12/2026, đã ghi vào bản 1.1 |
 | C-37 | Request gửi yêu cầu hoàn hàng kèm trạng thái đích khác "Chờ duyệt" thì hệ thống từ chối hay bỏ qua trạng thái đó | Đã chốt 24/12/2026, đã ghi vào bản 1.1 |
 
@@ -362,8 +362,8 @@ C-38 và C-39 được nêu khi review PR. TV1 quyết định ngày 26/12/2026,
 
 | ID | Vấn đề | Kết quả | Nguồn |
 |---|---|---|---|
-| C-38 | Customer thấy thông tin nào của Shipper được phân công | Thấy họ tên, không được cung cấp email (Track.View.Shipper) | Review #120, #121 |
-| C-39 | Số điện thoại có được bỏ khoảng trắng hai đầu trước khi kiểm định dạng không | Có (Order.Create.Phone, Account.Register.Phone) | Review #101 |
+| C-38 | Customer thấy thông tin nào của Shipper được phân công | Thấy họ tên, không được cung cấp email (FR-28) | Review #120, #121 |
+| C-39 | Số điện thoại có được bỏ khoảng trắng hai đầu trước khi kiểm định dạng không | Có (FR-4, FR-56) | Review #101 |
 
 ## 10. Thuật ngữ (Phụ lục B) — cột: Thuật ngữ / Tiếng Anh / Từ Shopee tương ứng / Định nghĩa
 

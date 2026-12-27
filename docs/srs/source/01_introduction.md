@@ -12,7 +12,7 @@ Người dùng tài liệu gồm người phát triển web, người kiểm th�
 |---|---|---|
 | Tính năng | FE-x (như bộ mẫu COS [3]) | FE-1 |
 | Use Case | UC-xx, đánh số liên tục | UC-01 |
-| Yêu cầu chức năng | Nhóm.Việc.ChiTiết (như bộ mẫu COS [3]). Nhóm: Order (3.1), Track (3.2), Return (3.3), Issue.Report (3.4.1), Issue.Resolve (3.4.2), Account (3.5) | Order.Create.Receiver |
+| Yêu cầu chức năng | FR-x, đánh số liên tục. FR-1 đến FR-14 (3.1), FR-15 đến FR-29 (3.2), FR-30 đến FR-40 (3.3), FR-41 đến FR-43 (3.4.1), FR-44 đến FR-50 (3.4.2), FR-51 đến FR-59 (3.5) | FR-3 |
 | Ngoại lệ trong UC | x.0.Ey (như bộ mẫu COS [3]) | 3.0.E2 |
 | Quy tắc nghiệp vụ | BR-xx, đánh số liên tục | BR-01 |
 | Yêu cầu phi chức năng | RT-x, SEC-x, ROB-x | RT-1 |
@@ -20,7 +20,7 @@ Người dùng tài liệu gồm người phát triển web, người kiểm th�
 | Môi trường / Ràng buộc / Giả định / Phụ thuộc | OE-x, CO-x, AS-x, DE-x | AS-1 |
 | Dữ liệu | DI-x | DI-1 |
 
-Yêu cầu chức năng là các mã dạng Nhóm.Việc.ChiTiết ở mục 3. Yêu cầu phi chức năng gồm các mã OE, CO, UI, SI, CI, DI, RT, SEC, ROB. Mã AS, DE là giả định và phụ thuộc, không phải yêu cầu.
+Yêu cầu chức năng là các mã FR-x ở mục 3. Yêu cầu phi chức năng gồm các mã OE, CO, UI, SI, CI, DI, RT, SEC, ROB. Mã AS, DE là giả định và phụ thuộc, không phải yêu cầu.
 
 Luật viết:
 
