@@ -51,6 +51,7 @@ describe('admin dashboard workflows', () => {
     clearOrderMetaCache();
   });
 
+  // SRS: FR-15, FR-17, FR-18, UI-1
   it('test_lists_only_pending_orders_in_assignment_tab_and_assigns_selected_shipper', async () => {
     const user = userEvent.setup();
     const pendingOrder = makeOrder({ id: 'ord_p', code: 'DH-PENDING', status: 'PENDING_CONFIRMATION' });
@@ -111,6 +112,7 @@ describe('admin dashboard workflows', () => {
     });
   });
 
+  // SRS: FR-29, RT-2
   it('test_displays_all_orders_in_tracking_tab_and_updates_realtime_status', async () => {
     const user = userEvent.setup();
     const orderA = makeOrder({ id: 'ord_a', code: 'DH-TRACK-A', status: 'WAITING_PICKUP' });
@@ -147,6 +149,7 @@ describe('admin dashboard workflows', () => {
     });
   });
 
+  // SRS: FR-44, FR-45, FR-50, BR-06, 7.0.E1
   it('test_enforces_issue_resolution_rules_blocks_early_return_and_three_attempt_unresolved_rule', async () => {
     const user = userEvent.setup();
     const orderTwoFails = makeOrder({
@@ -272,6 +275,7 @@ describe('admin dashboard workflows', () => {
     });
   });
 
+  // SRS: FR-35, FR-36, FR-37, FR-39
   it('test_approves_rejects_with_reason_and_completes_active_return_requests', async () => {
     const user = userEvent.setup();
     const pendingA: ReturnRequest = {
@@ -358,6 +362,7 @@ describe('admin dashboard workflows', () => {
     });
   });
 
+  // SRS: FR-45
   it('test_loads_order_detail_before_returning_when_issue_order_is_not_in_list', async () => {
     const user = userEvent.setup();
     const unlistedOrder = makeOrder({
@@ -409,6 +414,7 @@ describe('admin dashboard workflows', () => {
     expect(detailSpy).toHaveBeenCalledWith('ord_off');
   });
 
+  // SRS: FR-45
   it('test_cancelling_return_confirmation_keeps_order_unchanged', async () => {
     const user = userEvent.setup();
     const order = makeOrder({

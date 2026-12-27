@@ -33,6 +33,7 @@ describe('order change events from delivery and return requests', () => {
     });
   }
 
+  // SRS: FR-43, RT-1, RT-2 (T5, T9, T10)
   it.each([
     ['FAILED_DELIVERY', 'FAILED_DELIVERY', 'shp_1'],
     ['DAMAGED', 'DAMAGED', 'shp_1'],
@@ -58,6 +59,7 @@ describe('order change events from delivery and return requests', () => {
     expect(broadcast.mock.calls.filter(([event]) => event === 'order.status_changed')).toHaveLength(1);
   });
 
+  // SRS: FR-38, BR-05, RT-1, RT-2 (T11, T12)
   it.each([
     ['DAMAGED_OR_DEFECTIVE', 'DAMAGED'],
     ['ITEM_NOT_RECEIVED', 'LOST'],
@@ -85,6 +87,7 @@ describe('order change events from delivery and return requests', () => {
     expect(broadcast.mock.calls.filter(([event]) => event === 'order.status_changed')).toHaveLength(1);
   });
 
+  // SRS: FR-36, FR-37, BR-05 (R2, R3)
   it.each(['APPROVE', 'REJECT'])('does not publish an order change for an unchanged order on %s', async (action) => {
     const request = defaultStorage.findReturnById('ret_1')!;
     request.reason = 'OTHER';
@@ -99,6 +102,7 @@ describe('order change events from delivery and return requests', () => {
     expect(broadcast).toHaveBeenCalledWith('return.status_changed', expect.any(Object), request.customerId);
   });
 
+  // SRS: SEC-8
   it('does not publish events when an issue is rejected', async () => {
     const broadcast = vi.spyOn(sseManager, 'broadcast');
     const response = await send('/issues', 'shp_2', 'POST', { orderId: 'ord_3', issueType: 'LOST' });

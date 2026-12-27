@@ -41,6 +41,7 @@ describe('CreateOrderPage uncertain submission error handling', () => {
     vi.restoreAllMocks();
   });
 
+  // SRS: FR-12
   it('shows uncertain-result guidance and order list link on NETWORK_DISCONNECTED', async () => {
     vi.spyOn(apiClient, 'getProducts').mockResolvedValue(SAMPLE_PRODUCTS);
     vi.spyOn(apiClient, 'createOrder').mockRejectedValue(
@@ -61,6 +62,7 @@ describe('CreateOrderPage uncertain submission error handling', () => {
     expect(link).toHaveAttribute('href', APP_PATHS.orderList);
   });
 
+  // SRS: FR-12
   it('shows uncertain-result guidance and order list link on INVALID_RESPONSE_FORMAT', async () => {
     vi.spyOn(apiClient, 'getProducts').mockResolvedValue(SAMPLE_PRODUCTS);
     vi.spyOn(apiClient, 'createOrder').mockRejectedValue(
@@ -81,6 +83,7 @@ describe('CreateOrderPage uncertain submission error handling', () => {
     expect(link).toHaveAttribute('href', APP_PATHS.orderList);
   });
 
+  // SRS: FR-14, 1.0.E2
   it('keeps server error message without order list link for confirmed storage failure', async () => {
     vi.spyOn(apiClient, 'getProducts').mockResolvedValue(SAMPLE_PRODUCTS);
     vi.spyOn(apiClient, 'createOrder').mockRejectedValue(

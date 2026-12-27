@@ -6,6 +6,7 @@ describe('API client complete list query parameters', () => {
     vi.restoreAllMocks();
   });
 
+  // SRS: FR-25, FR-29
   it('test_requests_all_orders_by_default_and_omits_all_when_pagination_is_specified', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
       new Response(JSON.stringify({ success: true, data: [], error: null, trace_id: 't1' }), {
@@ -27,6 +28,7 @@ describe('API client complete list query parameters', () => {
     expect(String(fetchMock.mock.calls[2][0])).toContain('limit=10');
   });
 
+  // SRS: FR-44
   it('test_requests_all_issues_by_default_and_omits_all_when_pagination_is_specified', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
       new Response(JSON.stringify({ success: true, data: [], error: null, trace_id: 't2' }), {

@@ -36,6 +36,7 @@ describe('server shipment tracking uniqueness and return window', () => {
     vi.useRealTimers();
   });
 
+  // SRS: FR-16
   it('generates distinct tracking numbers and shipment ids for orders created in the same millisecond', () => {
     const first = storage.createOrder(
       {
@@ -67,6 +68,7 @@ describe('server shipment tracking uniqueness and return window', () => {
     expect(shippedFirst.shipment?.id).not.toBe(shippedSecond.shipment?.id);
   });
 
+  // SRS: FR-31, BR-03, 5.0.E2
   it('rejects a return request when delivered history is older than 15 days even if updatedAt is recent', () => {
     const order = storage.createOrder(
       {
@@ -94,6 +96,7 @@ describe('server shipment tracking uniqueness and return window', () => {
     ).toThrow(/15 ngày/);
   });
 
+  // SRS: FR-31, BR-03
   it('accepts a return request when delivered history is within 15 days', () => {
     const order = storage.createOrder(
       {
@@ -124,6 +127,7 @@ describe('server shipment tracking uniqueness and return window', () => {
     expect(created.orderId).toBe(order.id);
   });
 
+  // SRS: FR-31, BR-03
   it('rejects a return request when delivered timestamp is invalid or in the future', () => {
     const invalidOrder = storage.createOrder(
       {
@@ -174,6 +178,7 @@ describe('server shipment tracking uniqueness and return window', () => {
     ).toThrow(/15 ngày/);
   });
 
+  // SRS: FR-31, BR-03, 5.0.E2
   it('enforces the 15-day return window at minute precision', () => {
     vi.setSystemTime(new Date('2026-12-20T08:00:30.000Z'));
     const sameMinuteOrder = storage.createOrder(

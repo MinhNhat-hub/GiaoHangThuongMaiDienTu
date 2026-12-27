@@ -14,22 +14,27 @@ function emailError(email: string): string | undefined {
 }
 
 describe('Function6 EmailFormat', () => {
+  // SRS: FR-53
   it('UTCID01: "an@gmail.com" is valid', () => {
     expect(emailError('an@gmail.com')).toBeUndefined();
   });
 
+  // SRS: FR-53
   it('UTCID02: "an@localhost" is valid', () => {
     expect(emailError('an@localhost')).toBeUndefined();
   });
 
+  // SRS: FR-53
   it('UTCID03: "angmail.com" is invalid', () => {
     expect(emailError('angmail.com')).toBeDefined();
   });
 
+  // SRS: FR-53
   it('UTCID04: "an@" is invalid', () => {
     expect(emailError('an@')).toBeDefined();
   });
 
+  // SRS: FR-53
   it('UTCID05: "an @gmail.com" is invalid', () => {
     expect(emailError('an @gmail.com')).toBeDefined();
   });

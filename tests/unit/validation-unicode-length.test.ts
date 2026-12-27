@@ -34,6 +34,7 @@ function createRecipientInput(
 }
 
 describe('Unicode code-point length validation on frontend', () => {
+  // SRS: DI-2, section 4.2
   it('counts NFC, NFD, and surrogate-pair emoji by Unicode code points after NFC normalization', () => {
     expect(getNormalizedLength(NFC_O_CIRCUMFLEX_DOT)).toBe(1);
     expect(getNormalizedLength(NFD_O_CIRCUMFLEX_DOT)).toBe(1);
@@ -43,6 +44,7 @@ describe('Unicode code-point length validation on frontend', () => {
     expect(getNormalizedLength(EMOJI.repeat(101))).toBe(101);
   });
 
+  // SRS: DI-2, section 4.2
   it('validates registration fullName after trimming and NFC code-point counting', () => {
     expect(
       validateRegisterInput(createRegisterInput({ fullName: NFC_O_CIRCUMFLEX_DOT.repeat(100) }))
@@ -68,6 +70,7 @@ describe('Unicode code-point length validation on frontend', () => {
     ).toBeDefined();
   });
 
+  // SRS: FR-55, section 4.2
   it('preserves leading and trailing spaces in password length and counts NFC code points', () => {
     expect(
       validateRegisterInput(createRegisterInput({ password: '  abcd  ' })).password
@@ -103,6 +106,7 @@ describe('Unicode code-point length validation on frontend', () => {
     ).toBeDefined();
   });
 
+  // SRS: DI-2, section 4.2
   it('validates recipientName and deliveryAddress using trimmed NFC code-point length', () => {
     expect(
       validateOrderRecipient(createRecipientInput({ recipientName: EMOJI.repeat(100) }))
@@ -133,6 +137,7 @@ describe('Unicode code-point length validation on frontend', () => {
     ).toBeDefined();
   });
 
+  // SRS: DI-2, section 4.2
   it('validates free-text fields using trimmed NFC code-point length', () => {
     const options = {
       required: true,

@@ -35,6 +35,7 @@ describe('Real-time order status change payload actor fields', () => {
     vi.restoreAllMocks();
   });
 
+  // SRS: FR-24, RT-1, RT-2
   it('includes changedByName and changedByEmail when shipper updates shipment status', async () => {
     const broadcastSpy = vi.spyOn(sseManager, 'broadcast');
     const shipperToken = await loginAs('shipper@store.vn', 'Password123!');
@@ -57,6 +58,7 @@ describe('Real-time order status change payload actor fields', () => {
     expect(payload.changedByEmail).toBe('shipper@store.vn');
   });
 
+  // SRS: FR-24, RT-1, RT-2
   it('includes changedByName and changedByEmail when admin assigns a shipment', async () => {
     const broadcastSpy = vi.spyOn(sseManager, 'broadcast');
     const adminToken = await loginAs('admin@store.vn', 'Password123!');

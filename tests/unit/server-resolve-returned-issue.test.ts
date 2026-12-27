@@ -42,6 +42,7 @@ describe('Resolving failed-delivery issues after return transitions', () => {
     defaultStorage.reset();
   });
 
+  // SRS: FR-50, BR-06
   it('blocks resolving a three-attempt failed-delivery issue before moving the order to returning', () => {
     const storage = new AppStorage();
     expect(() =>
@@ -49,6 +50,7 @@ describe('Resolving failed-delivery issues after return transitions', () => {
     ).toThrow(/chuyển hoàn/);
   });
 
+  // SRS: FR-45, FR-46, FR-50, BR-06 (T7, T8)
   it('allows resolving a three-attempt failed-delivery issue when the order is already returned to the seller', async () => {
     const token = await loginAs('admin@store.vn', 'Password123!');
     const headers = {

@@ -26,34 +26,41 @@ describe('Function10 ReturnEligibility', () => {
     return orderId;
   }
 
+  // SRS: FR-31, BR-03
   it('UTCID01: a request one minute before the 15-day limit is allowed', () => {
     expect(scenario.requestReturn(deliveredFor(RETURN_WINDOW - MINUTE)).status).toBe('PENDING_APPROVAL');
   });
 
+  // SRS: FR-31, BR-03
   it('UTCID02: a request exactly at the 15-day limit is allowed', () => {
     expect(scenario.requestReturn(deliveredFor(RETURN_WINDOW)).status).toBe('PENDING_APPROVAL');
   });
 
+  // SRS: FR-31, BR-03, 5.0.E2
   it('UTCID03: a request one minute after the 15-day limit is refused', () => {
     const orderId = deliveredFor(RETURN_WINDOW + MINUTE);
     expect(() => scenario.requestReturn(orderId)).toThrow();
   });
 
+  // SRS: FR-30, FR-31, BR-02, BR-03
   it('UTCID04: a request one hour after delivery is allowed', () => {
     expect(scenario.requestReturn(deliveredFor(HOUR)).status).toBe('PENDING_APPROVAL');
   });
 
+  // SRS: FR-30, 5.0.E4
   it('UTCID05: a second request for the same order is refused', () => {
     const orderId = deliveredFor(HOUR);
     scenario.requestReturn(orderId);
     expect(() => scenario.requestReturn(orderId)).toThrow();
   });
 
+  // SRS: FR-30, BR-02, 5.0.E1
   it('UTCID06: a request for a delivering order is refused', () => {
     const orderId = scenario.delivering().id;
     expect(() => scenario.requestReturn(orderId)).toThrow();
   });
 
+  // SRS: FR-30, BR-02, 5.0.E1
   it('UTCID07: a request for a damaged order is refused', () => {
     const orderId = scenario.delivering().id;
     scenario.report(orderId, 'DAMAGED');

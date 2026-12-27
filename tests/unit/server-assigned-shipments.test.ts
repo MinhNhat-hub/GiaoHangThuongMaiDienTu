@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { AppStorage } from '@/server/storage';
 
 describe('AppStorage.listAssignedShipments', () => {
+  // SRS: FR-19, SEC-4
   it('returns all seeded orders assigned to the shipper including delivered, returning, and terminal statuses', () => {
     const storage = new AppStorage();
     storage.reset();
@@ -22,6 +23,7 @@ describe('AppStorage.listAssignedShipments', () => {
     expect(storage.listAssignedShipments('shp_unknown')).toEqual([]);
   });
 
+  // SRS: FR-19
   it('keeps damaged and lost orders in the assigned list after reporting issues', () => {
     const storage = new AppStorage();
     storage.reset();

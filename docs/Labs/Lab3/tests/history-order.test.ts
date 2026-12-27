@@ -23,10 +23,12 @@ function displayedIds(entries: StatusHistoryEntry[]) {
 }
 
 describe('Function18 HistoryOrder', () => {
+  // SRS: FR-27
   it('UTCID01: unordered entries are displayed from oldest to newest', () => {
     expect(displayedIds([ENTRY_C, ENTRY_A, ENTRY_B])).toEqual(['A', 'B', 'C']);
   });
 
+  // SRS: FR-27
   it('UTCID02: entries already in order keep their order', () => {
     expect(displayedIds([ENTRY_A, ENTRY_B, ENTRY_C])).toEqual(['A', 'B', 'C']);
   });

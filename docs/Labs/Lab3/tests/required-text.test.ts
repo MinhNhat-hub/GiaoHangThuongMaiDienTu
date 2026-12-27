@@ -8,14 +8,17 @@ function nameError(recipientName: string): string | undefined {
 }
 
 describe('Function3 RequiredText', () => {
+  // SRS: FR-6, FR-52
   it('UTCID01: "a" is filled in', () => {
     expect(nameError('a')).toBeUndefined();
   });
 
+  // SRS: FR-6, FR-52
   it('UTCID02: an empty text is missing', () => {
     expect(nameError('')).toBeDefined();
   });
 
+  // SRS: FR-6, FR-52
   it('UTCID03: a text of three spaces is missing', () => {
     expect(nameError('   ')).toBeDefined();
   });

@@ -33,6 +33,7 @@ describe('Complete list queries for orders and delivery issues', () => {
     defaultStorage.reset();
   });
 
+  // SRS: FR-25, FR-29
   it('test_returns_all_orders_beyond_default_page_when_all_flag_is_true_and_keeps_pagination_when_explicit', async () => {
     const adminToken = await loginAs('admin@store.vn', 'Password123!');
     const customerToken = await loginAs('cust@example.com', 'Password123!');
@@ -84,6 +85,7 @@ describe('Complete list queries for orders and delivery issues', () => {
     expect(allCustomerOrders.every((order) => order.customerId === 'usr_customer_1')).toBe(true);
   });
 
+  // SRS: FR-44
   it('test_returns_all_issues_beyond_default_page_when_all_flag_is_true_and_keeps_pagination_when_explicit', async () => {
     const adminToken = await loginAs('admin@store.vn', 'Password123!');
     const shipperToken = await loginAs('shipper@store.vn', 'Password123!');

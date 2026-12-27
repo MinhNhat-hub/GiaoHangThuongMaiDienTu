@@ -44,11 +44,13 @@ describe('Order creation rollback on post-store success notification failure', (
     vi.restoreAllMocks();
   });
 
+  // SRS: none, technical test
   it('test_resolves_order_success_failure_point_from_header', () => {
     expect(resolveFailurePointFromHeader('ORDER_SUCCESS')).toBe('ORDER_SUCCESS');
     expect(resolveFailurePointFromHeader('order-success')).toBe('ORDER_SUCCESS');
   });
 
+  // SRS: FR-13, 1.0.E2
   it('test_rolls_back_order_and_history_in_storage_when_order_success_fails', () => {
     const storage = new AppStorage();
     const initialCount = storage.listOrders({ limit: 200 }).total;
@@ -69,6 +71,7 @@ describe('Order creation rollback on post-store success notification failure', (
     expect(storage.listOrders({ limit: 200 }).total).toBe(initialCount);
   });
 
+  // SRS: FR-13, FR-14, 1.0.E2
   it('test_http_order_creation_rolls_back_and_emits_no_sse_when_order_success_fails', async () => {
     const broadcastSpy = vi.spyOn(sseManager, 'broadcast');
     const customerToken = await loginAs('cust@example.com', 'Password123!');

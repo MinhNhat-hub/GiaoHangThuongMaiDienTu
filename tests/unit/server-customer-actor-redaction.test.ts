@@ -54,6 +54,7 @@ describe('Customer order history and SSE actor redaction', () => {
     sseManager.closeAll();
   });
 
+  // SRS: FR-27
   it('omits actor fields from order history for Customer on GET /orders and GET /orders/:id while keeping them for Admin', async () => {
     const customerToken = await loginAs('cust@example.com', 'Password123!');
     const adminToken = await loginAs('admin@store.vn', 'Password123!');
@@ -144,6 +145,7 @@ describe('Customer order history and SSE actor redaction', () => {
     expect(ord1Assigned?.changedByEmail).toBe('admin@store.vn');
   });
 
+  // SRS: FR-27
   it('omits actor fields from POST /orders response for Customer while retaining them in storage', async () => {
     const customerToken = await loginAs('cust@example.com', 'Password123!');
     const res = await fetch(`${baseUrl}/orders`, {
@@ -171,6 +173,7 @@ describe('Customer order history and SSE actor redaction', () => {
     expect(storedOrder?.history?.[0].changedByEmail).toBe('cust@example.com');
   });
 
+  // SRS: FR-27, RT-1
   it('omits actor fields from order.status_changed SSE events sent to Customer while preserving them for Admin', () => {
     const customerUser: UserProfile = {
       id: 'usr_cust_1',

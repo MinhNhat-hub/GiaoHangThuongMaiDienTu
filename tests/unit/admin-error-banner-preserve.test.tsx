@@ -35,6 +35,7 @@ describe('AdminDashboardPage error banner preservation', () => {
     vi.restoreAllMocks();
   });
 
+  // SRS: 2.0.E1
   it('keeps the error banner visible after reloading orders when shipment assignment fails', async () => {
     const user = userEvent.setup();
     vi.spyOn(apiClient, 'listOrders').mockResolvedValue([pendingOrder]);

@@ -66,6 +66,7 @@ describe('Order status timeline actor visibility by role', () => {
     apiClient.clearToken();
   });
 
+  // SRS: FR-27
   it('hides actor row when hideActor is true and shows actor row by default', () => {
     const { rerender } = render(<OrderStatusTimeline entries={SAMPLE_ORDER.history} hideActor />);
     expect(screen.getAllByTestId(TEST_IDS.ORDER.TIMELINE_ENTRY)).toHaveLength(3);
@@ -80,6 +81,7 @@ describe('Order status timeline actor visibility by role', () => {
     expect(actors[2]).toHaveTextContent('Nguyen Van Shipper (shipper@store.vn)');
   });
 
+  // SRS: FR-27
   it('hides actor details in OrderDetailPage timeline for Customer but keeps them for Admin', async () => {
     const user = userEvent.setup();
     vi.spyOn(apiClient, 'getOrderDetail').mockResolvedValue(SAMPLE_ORDER);
@@ -129,6 +131,7 @@ describe('Order status timeline actor visibility by role', () => {
     expect(actors[1]).toHaveTextContent('Store Administrator (admin@store.vn)');
   });
 
+  // SRS: FR-27
   it('hides actor details in ShipmentTrackingPage timeline for Customer but keeps them for Admin', async () => {
     vi.spyOn(apiClient, 'getOrderDetail').mockResolvedValue(SAMPLE_ORDER);
     apiClient.setUser({

@@ -13,6 +13,7 @@ describe('authentication login and access boundaries', () => {
     vi.restoreAllMocks();
   });
 
+  // SRS: FR-58, UI-1
   it('test_renders_login_screen_with_exact_title_and_register_link', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
@@ -25,6 +26,7 @@ describe('authentication login and access boundaries', () => {
     expect(screen.queryByText(/Tài khoản kiểm thử/i)).not.toBeInTheDocument();
   });
 
+  // SRS: FR-59
   it('test_shows_missing_field_errors_when_email_or_password_is_empty', async () => {
     const user = userEvent.setup();
     render(
@@ -39,6 +41,7 @@ describe('authentication login and access boundaries', () => {
     expect(screen.getByTestId(TEST_IDS.AUTH.LOGIN_PASSWORD_ERROR)).toBeVisible();
   });
 
+  // SRS: FR-54, FR-58
   it('test_trims_and_lowercases_email_on_login_and_navigates_by_role', async () => {
     const user = userEvent.setup();
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
@@ -86,6 +89,7 @@ describe('authentication login and access boundaries', () => {
     expect(apiClient.getToken()).toBe('jwt_admin_token');
   });
 
+  // SRS: FR-59, SEC-11
   it('test_displays_identical_error_message_for_any_rejected_credentials', async () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, 'fetch')
@@ -143,6 +147,7 @@ describe('authentication login and access boundaries', () => {
     );
   });
 
+  // SRS: SEC-1, SEC-5, SEC-6, SEC-7
   it('test_redirects_unauthenticated_users_to_login_and_blocks_wrong_role_screens', () => {
     render(
       <MemoryRouter initialEntries={['/admin']}>
@@ -186,6 +191,7 @@ describe('authentication login and access boundaries', () => {
     expect(screen.getByText('Không có quyền truy cập')).toBeInTheDocument();
   });
 
+  // SRS: SEC-9
   it('test_logs_out_immediately_when_clicking_header_logout_button', async () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(

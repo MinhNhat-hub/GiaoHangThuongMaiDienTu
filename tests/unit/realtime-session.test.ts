@@ -42,6 +42,7 @@ describe('realtime stream session handling', () => {
     localStorage.clear();
   });
 
+  // SRS: RT-1, RT-2
   it('test_opens_stream_without_token_in_url_and_with_credentials', () => {
     unsubscribe = realtimeClient.subscribe('order.status_changed', () => undefined);
 
@@ -51,6 +52,7 @@ describe('realtime stream session handling', () => {
     expect(stream.init).toEqual({ withCredentials: true });
   });
 
+  // SRS: SEC-2
   it('test_reopens_stream_when_another_account_signs_in', () => {
     unsubscribe = realtimeClient.subscribe('order.status_changed', () => undefined);
     const first = FakeEventSource.instances[FakeEventSource.instances.length - 1];
@@ -63,6 +65,7 @@ describe('realtime stream session handling', () => {
     expect(latest.closed).toBe(false);
   });
 
+  // SRS: SEC-9
   it('test_closes_stream_on_sign_out', () => {
     unsubscribe = realtimeClient.subscribe('order.status_changed', () => undefined);
     const stream = FakeEventSource.instances[FakeEventSource.instances.length - 1];
@@ -74,6 +77,7 @@ describe('realtime stream session handling', () => {
     expect(FakeEventSource.instances).toHaveLength(createdBefore);
   });
 
+  // SRS: SEC-2
   it('test_reopens_stream_when_session_changes_in_another_tab', () => {
     unsubscribe = realtimeClient.subscribe('order.status_changed', () => undefined);
     const first = FakeEventSource.instances[FakeEventSource.instances.length - 1];

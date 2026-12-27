@@ -37,6 +37,7 @@ describe('server domain business rules and access validation', () => {
     storage = new AppStorage();
   });
 
+  // SRS: FR-30, BR-02, 5.0.E1
   it('test_allows_return_submission_only_for_delivered_order_within_timeframe', () => {
     storage.reset();
     const order = storage.findOrderById('ord_4');
@@ -51,6 +52,7 @@ describe('server domain business rules and access validation', () => {
     }).toThrowError(/đã giao thành công/i);
   });
 
+  // SRS: FR-31, BR-03, 5.0.E2
   it('test_rejects_return_request_when_delivered_order_exceeds_window', () => {
     expect(() => {
       storage.submitReturn(
@@ -60,6 +62,7 @@ describe('server domain business rules and access validation', () => {
     }).toThrowError(/vượt quá thời hạn/i);
   });
 
+  // SRS: SEC-3
   it('test_blocks_customer_from_submitting_return_for_another_customers_order', () => {
     expect(() => {
       storage.submitReturn(
@@ -69,6 +72,7 @@ describe('server domain business rules and access validation', () => {
     }).toThrowError(/không có quyền/i);
   });
 
+  // SRS: FR-30, 5.0.E4
   it('test_prevents_duplicate_active_return_requests_for_same_order', () => {
     expect(() => {
       storage.submitReturn(
@@ -78,6 +82,7 @@ describe('server domain business rules and access validation', () => {
     }).toThrowError(/đã từng tạo yêu cầu hoàn trả/i);
   });
 
+  // SRS: FR-36, FR-38, BR-05 (R2, T11)
   it('test_approving_return_request_transitions_order_status_to_damaged_for_defect_reason', () => {
     const returnReq = storage.findReturnById('ret_1');
     expect(returnReq?.status).toBe('PENDING_APPROVAL');
@@ -90,6 +95,7 @@ describe('server domain business rules and access validation', () => {
     expect(order?.status).toBe('DAMAGED');
   });
 
+  // SRS: FR-37 (R3)
   it('test_rejecting_return_request_requires_non_empty_reason_and_preserves_order_status', () => {
     const returnReq = storage.findReturnById('ret_1');
     const order = storage.findOrderById(returnReq!.orderId);
@@ -110,6 +116,7 @@ describe('server domain business rules and access validation', () => {
     expect(order?.status).toBe(initialStatus);
   });
 
+  // SRS: FR-50
   it('test_admin_resolves_delivery_issue_with_recorded_timestamp_and_actor', () => {
     const issue = storage.findIssueById('iss_1');
     expect(issue?.resolved).toBe(false);
@@ -126,6 +133,7 @@ describe('server domain business rules and access validation', () => {
     expect(resolved.resolutionNotes).toContain('hẹn giao lại');
   });
 
+  // SRS: FR-32, FR-37, DI-2
   it('test_rejects_return_notes_and_rejection_reason_exceeding_max_length', () => {
     const longNotes = 'a'.repeat(501);
     expect(() => {
@@ -144,6 +152,7 @@ describe('server domain business rules and access validation', () => {
     }).toThrowError(/vượt quá 500 ký tự/i);
   });
 
+  // SRS: FR-41, FR-43, FR-47, SEC-8, 3.0.E3 (T10)
   it('test_shipper_and_admin_reporting_lost_issue_rules', () => {
     const order3 = storage.findOrderById('ord_3');
     expect(order3?.status).toBe('DELIVERING');

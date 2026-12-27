@@ -51,6 +51,7 @@ describe('Return shipment transitions in storage and HTTP routes', () => {
     vi.restoreAllMocks();
   });
 
+  // SRS: FR-24, FR-45, BR-06 (T7)
   it('test_transitions_failed_delivery_to_returning_via_shipment_id_and_aliases', () => {
     const aliases = ['shp_sum_8', 'ord_8', 'ORD-20261120-0008', 'TRK-20261120-0008'];
 
@@ -72,6 +73,7 @@ describe('Return shipment transitions in storage and HTTP routes', () => {
     }
   });
 
+  // SRS: FR-24, FR-46 (T8)
   it('test_confirms_returned_shipment_via_shipment_id_and_aliases', () => {
     const aliases = ['shp_sum_9', 'ord_9', 'ORD-20261120-0009', 'TRK-20261120-0009'];
 
@@ -93,6 +95,7 @@ describe('Return shipment transitions in storage and HTTP routes', () => {
     }
   });
 
+  // SRS: FR-23, FR-45, SEC-7, BR-06, 7.0.E1
   it('test_rejects_storage_return_transitions_for_non_admin_unknown_threshold_and_invalid_state', () => {
     const storage = new AppStorage();
 
@@ -115,6 +118,7 @@ describe('Return shipment transitions in storage and HTTP routes', () => {
     expect(afterFailure.history ?? []).toHaveLength(snapshotHistoryCount);
   });
 
+  // SRS: FR-23, FR-24, FR-45, RT-1, RT-2 (T7)
   it('test_http_return_endpoint_transitions_records_history_emits_sse_and_blocks_duplicate', async () => {
     const broadcastSpy = vi.spyOn(sseManager, 'broadcast');
     const adminToken = await loginAs('admin@store.vn', 'Password123!');
@@ -151,6 +155,7 @@ describe('Return shipment transitions in storage and HTTP routes', () => {
     expect(defaultStorage.findOrderById('ord_8')!.history).toHaveLength(initialHistoryCount + 1);
   });
 
+  // SRS: FR-23, FR-24, FR-46, RT-1, RT-2 (T8)
   it('test_http_confirm_returned_endpoint_transitions_emits_sse_and_blocks_duplicate', async () => {
     const broadcastSpy = vi.spyOn(sseManager, 'broadcast');
     const adminToken = await loginAs('admin@store.vn', 'Password123!');
@@ -187,6 +192,7 @@ describe('Return shipment transitions in storage and HTTP routes', () => {
     expect(defaultStorage.findOrderById('ord_9')!.history).toHaveLength(initialHistoryCount + 1);
   });
 
+  // SRS: FR-23, FR-45, SEC-7, BR-06, 7.0.E1
   it('test_http_return_endpoints_enforce_role_threshold_unknown_id_and_storage_failure_rollback', async () => {
     const broadcastSpy = vi.spyOn(sseManager, 'broadcast');
     const adminToken = await loginAs('admin@store.vn', 'Password123!');

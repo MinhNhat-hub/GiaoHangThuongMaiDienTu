@@ -64,6 +64,7 @@ describe('shipment tracking screen workflows', () => {
     localStorage.clear();
   });
 
+  // SRS: FR-26, FR-27, RT-1, ROB-1
   it('test_loads_tracking_details_and_updates_status_realtime_and_on_reconnect', async () => {
     const initialOrder = makeOrder();
     const refreshedOrder = makeOrder({ status: 'DELIVERED' });
@@ -108,6 +109,7 @@ describe('shipment tracking screen workflows', () => {
     });
   });
 
+  // SRS: FR-26, UI-1
   it('test_searches_shipment_by_tracking_code_and_handles_missing_shipment_error', async () => {
     const user = userEvent.setup();
     vi.spyOn(apiClient, 'getOrderDetail').mockResolvedValueOnce(makeOrder());
@@ -160,6 +162,7 @@ describe('shipment tracking screen workflows', () => {
     });
   });
 
+  // SRS: ROB-1
   it('test_refreshes_searched_tracking_shipment_on_reconnect_without_reverting_to_initial_order', async () => {
     const user = userEvent.setup();
     const detailSpy = vi.spyOn(apiClient, 'getOrderDetail').mockResolvedValueOnce(makeOrder());
