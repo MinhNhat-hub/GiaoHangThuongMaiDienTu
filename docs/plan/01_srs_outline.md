@@ -7,13 +7,15 @@
 
 | Tài liệu mẫu | Nhiệm vụ của tài liệu (theo nội dung file mẫu) | Nhóm mình đặt ở đâu |
 |---|---|---|
-| `COS Vision and Scope.docx` | Yêu cầu nghiệp vụ: bối cảnh, mục tiêu, tính năng chính, phạm vi và giới hạn | SRS §1.3. Không làm file riêng (YAGNI) |
+| `COS Vision and Scope.docx` | Yêu cầu nghiệp vụ: bối cảnh, mục tiêu, tính năng chính, phạm vi và giới hạn | SRS §1.3. Bản riêng: `docs/requirements/vision-and-scope.md` |
 | `COS Use Cases.docx` | Yêu cầu người dùng: tác nhân nào làm việc gì với hệ thống | SRS §3, mỗi tính năng kèm UC của nó |
 | `COS Business Rules.docx` | Quy tắc nghiệp vụ mà yêu cầu phải tuân theo | SRS §7 |
 | `COS SRS.docx` | Yêu cầu phần mềm: chức năng, dữ liệu, giao tiếp, chất lượng | Khung chính của file nộp |
 | `PearlsFromSand.com SRS Example.docx` | Ví dụ SRS gom Use Case (§3) và Business Rules (mục 6) vào cùng 1 file | Mẫu cho cách gộp |
 
 Khung theo `COS SRS.docx`. Use Case đặt ngay trong §3, học theo `PearlsFromSand.com SRS Example.docx`, để chỉ phải nộp **1 file**. Bảng Business Rules để thành 1 mục riêng trong SRS (Pearls mục 6).
+
+Ngoài file SRS, `docs/requirements/` có bản tách riêng theo từng tài liệu mẫu. `docs/srs/SRS.md` vẫn là bản gốc; khi SRS đổi thì lập lại các bản này.
 
 Số từ ghi trong ngoặc là số đo trong mẫu COS, dùng để biết mục đó dài cỡ nào.
 
