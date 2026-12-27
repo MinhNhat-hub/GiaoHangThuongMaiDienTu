@@ -33,6 +33,7 @@ describe('OrderDetailPage back-to-list link test id', () => {
     vi.restoreAllMocks();
   });
 
+  // SRS: UI-1
   it.each<Array<UserRole | string>>([
     ['Admin', APP_PATHS.adminDashboard],
     ['Shipper', APP_PATHS.shipperDeliveries],

@@ -72,6 +72,7 @@ describe('Server Unicode code-point length validation', () => {
     defaultStorage.reset();
   });
 
+  // SRS: DI-2, section 4.2
   it('counts NFC, NFD, and surrogate-pair emoji by Unicode code points', () => {
     expect(getNormalizedCodePointLength(NFC_O_CIRCUMFLEX_DOT)).toBe(1);
     expect(getNormalizedCodePointLength(NFD_O_CIRCUMFLEX_DOT)).toBe(1);
@@ -80,6 +81,7 @@ describe('Server Unicode code-point length validation', () => {
     expect(getNormalizedCodePointLength(EMOJI.repeat(100))).toBe(100);
   });
 
+  // SRS: DI-2, section 4.2
   it('validates registration fullName with NFC, NFD, emoji, and outer whitespace via HTTP', async () => {
     const acceptedCases = [
       { email: 'reg-nfc@example.com', fullName: NFC_O_CIRCUMFLEX_DOT.repeat(100) },
@@ -116,6 +118,7 @@ describe('Server Unicode code-point length validation', () => {
     }
   });
 
+  // SRS: FR-55, section 4.2
   it('preserves password whitespace and counts NFC code points during registration', async () => {
     const acceptedPasswords = [
       { email: 'pw-spaces-min@example.com', password: '  abcd  ' },
@@ -169,6 +172,7 @@ describe('Server Unicode code-point length validation', () => {
     }
   });
 
+  // SRS: SEC-10
   it('normalizes passwords to NFC when hashing and verifying across NFC and NFD forms', () => {
     const nfcPassword = 'M\u1eadtkh\u1ea9u123';
     const nfdPassword = 'Ma\u0302\u0323tkha\u0302\u0309u123';
@@ -187,6 +191,7 @@ describe('Server Unicode code-point length validation', () => {
     expect(verifyPassword(12345 as unknown as string, hashFromNfc)).toBe(false);
   });
 
+  // SRS: DI-2, section 4.2
   it('validates order recipientName and deliveryAddress by trimmed NFC code points via HTTP', async () => {
     const token = await registerAndGetCustomerToken();
     const items = [{ productId: 'prd_1', quantity: 1 }];
@@ -228,6 +233,7 @@ describe('Server Unicode code-point length validation', () => {
     expect(badAddress.status).toBe(400);
   });
 
+  // SRS: FR-32, FR-37, FR-50, DI-2, section 4.2
   it('validates storage free-text fields for issue resolution, return notes, and rejection reason', () => {
     const storage = new AppStorage();
     const ok500 = `  ${NFD_O_CIRCUMFLEX_DOT.repeat(250)}${EMOJI.repeat(250)}  `;

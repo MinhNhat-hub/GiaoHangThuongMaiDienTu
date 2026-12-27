@@ -41,6 +41,7 @@ describe('Order creation HTTP response isolation from SSE broadcast errors', () 
     vi.restoreAllMocks();
   });
 
+  // SRS: FR-10, FR-12
   it('returns 201 with exactly one saved order when order.created broadcast throws', async () => {
     const token = await registerCustomerToken('broadcast.fail.customer@example.com');
     const beforeCount = defaultStorage.listOrders().total;
@@ -82,6 +83,7 @@ describe('Order creation HTTP response isolation from SSE broadcast errors', () 
     expect(errorSpy).toHaveBeenCalledTimes(1);
   });
 
+  // SRS: FR-13, FR-14, 1.0.E2
   it('rolls back and returns 500 without broadcasting when storage fails before response', async () => {
     const token = await registerCustomerToken('storage.fail.customer@example.com');
     const beforeCount = defaultStorage.listOrders().total;

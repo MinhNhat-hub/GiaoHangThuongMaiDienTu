@@ -10,6 +10,7 @@ describe('login error banner behavior', () => {
     vi.restoreAllMocks();
   });
 
+  // SRS: FR-59
   it('test_shows_error_banner_when_password_is_empty_or_whitespace_with_email_present', async () => {
     const user = userEvent.setup();
     render(
@@ -31,6 +32,7 @@ describe('login error banner behavior', () => {
     expect(screen.getByTestId(TEST_IDS.COMMON.ERROR_BANNER)).toBeVisible();
   });
 
+  // SRS: FR-59, SEC-11
   it('test_renders_identical_error_banner_text_across_different_rejected_login_attempts', async () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, 'fetch')

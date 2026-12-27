@@ -42,6 +42,7 @@ describe('Serving the built client', () => {
     rmSync(root, { recursive: true, force: true });
   });
 
+  // SRS: OE-1
   it('returns the app page for the root and for client routes', async () => {
     for (const route of ['/', '/login', '/admin/orders/ord_1?tab=history']) {
       const res = await request(route);
@@ -52,6 +53,7 @@ describe('Serving the built client', () => {
     }
   });
 
+  // SRS: none, technical test
   it('returns built assets with their type and long-lived caching', async () => {
     const res = await request('/assets/app.js');
     expect(res.status).toBe(200);
@@ -60,27 +62,32 @@ describe('Serving the built client', () => {
     expect(res.body).toBe('console.log(1);');
   });
 
+  // SRS: none, technical test
   it('returns 404 for a missing asset instead of the app page', async () => {
     expect((await request('/assets/missing.js')).status).toBe(404);
   });
 
+  // SRS: none, technical test
   it('sends no body for HEAD requests', async () => {
     const res = await request('/', 'HEAD');
     expect(res.status).toBe(200);
     expect(res.body).toBe('');
   });
 
+  // SRS: none, technical test
   it('never returns files outside the client folder', async () => {
     for (const attempt of ['/../secret.txt', '/%2e%2e/secret.txt', '/..%2fsecret.txt', '/..%5csecret.txt']) {
       expect((await request(attempt)).body).not.toContain('top-secret');
     }
   });
 
+  // SRS: none, technical test
   it('rejects malformed paths without crashing', async () => {
     expect((await request('/%E0%A4%A')).status).toBe(400);
     expect((await request('/')).status).toBe(200);
   });
 
+  // SRS: none, technical test
   it('still routes API requests to the API', async () => {
     const res = await request('/api/v1/auth/me');
     expect(res.status).toBe(401);
@@ -94,6 +101,7 @@ describe('Seed account password', () => {
     vi.resetModules();
   });
 
+  // SRS: none, technical test
   it('uses the configured password instead of the default one', async () => {
     vi.stubEnv('SEED_ACCOUNT_PASSWORD', 'Configured-Pass-9');
     vi.resetModules();

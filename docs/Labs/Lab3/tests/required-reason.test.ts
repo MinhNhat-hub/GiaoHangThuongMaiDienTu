@@ -25,15 +25,18 @@ describe('Function16 RequiredReason', () => {
     expect(scenario.storage.findIssueById(issueId)!.resolved).toBe(false);
   }
 
+  // SRS: FR-37, FR-50
   it('UTCID01: "Không đủ điều kiện" is accepted', () => {
     expect(scenario.reject(requestId, 'Không đủ điều kiện').status).toBe('REJECTED');
     expect(resolve('Không đủ điều kiện').resolved).toBe(true);
   });
 
+  // SRS: FR-37, FR-50
   it('UTCID02: an empty text is refused', () => {
     expectRefused('');
   });
 
+  // SRS: FR-37, FR-50
   it('UTCID03: a text of three spaces is refused', () => {
     expectRefused('   ');
   });

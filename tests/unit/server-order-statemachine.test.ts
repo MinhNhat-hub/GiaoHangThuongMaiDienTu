@@ -23,6 +23,7 @@ describe('server order delivery state machine transitions', () => {
     storage = new AppStorage();
   });
 
+  // SRS: FR-18, BR-01 (T2)
   it('test_transitions_pending_order_to_waiting_pickup_when_admin_creates_shipment', () => {
     const order = storage.findOrderById('ord_1');
     expect(order).toBeDefined();
@@ -34,6 +35,7 @@ describe('server order delivery state machine transitions', () => {
     expect(updated.history?.slice(-1)[0].newStatus).toBe('WAITING_PICKUP');
   });
 
+  // SRS: FR-22, BR-01 (T3)
   it('test_transitions_waiting_pickup_order_to_delivering_when_shipper_starts_delivery', () => {
     const order = storage.findOrderById('ord_2');
     expect(order?.status).toBe('WAITING_PICKUP');
@@ -43,6 +45,7 @@ describe('server order delivery state machine transitions', () => {
     expect(updated.history?.slice(-1)[0].newStatus).toBe('DELIVERING');
   });
 
+  // SRS: FR-22, BR-01 (T4)
   it('test_transitions_delivering_order_to_delivered_when_shipper_confirms_delivery', () => {
     const order = storage.findOrderById('ord_3');
     expect(order?.status).toBe('DELIVERING');
@@ -52,6 +55,7 @@ describe('server order delivery state machine transitions', () => {
     expect(updated.history?.slice(-1)[0].newStatus).toBe('DELIVERED');
   });
 
+  // SRS: FR-23, BR-01
   it('test_rejects_confirming_delivery_when_order_is_not_in_delivering_state', () => {
     const order = storage.findOrderById('ord_2');
     expect(order?.status).toBe('WAITING_PICKUP');
@@ -62,6 +66,7 @@ describe('server order delivery state machine transitions', () => {
     }).toThrowError(/đang trong trạng thái giao/i);
   });
 
+  // SRS: FR-43, BR-06, 3.0.E2 (T5)
   it('test_increments_failed_attempts_counter_when_shipper_reports_failed_delivery', () => {
     const order = storage.findOrderById('ord_3');
     expect(order?.status).toBe('DELIVERING');
@@ -78,6 +83,7 @@ describe('server order delivery state machine transitions', () => {
     expect(order?.shipment?.failedAttempts).toBe(initialAttempts + 1);
   });
 
+  // SRS: FR-22, BR-06 (T6)
   it('test_allows_restarting_delivery_from_failed_state_when_under_max_attempts', () => {
     const order = storage.findOrderById('ord_6');
     expect(order?.status).toBe('FAILED_DELIVERY');
@@ -87,6 +93,7 @@ describe('server order delivery state machine transitions', () => {
     expect(restarted.status).toBe('DELIVERING');
   });
 
+  // SRS: FR-46, BR-01 (T8)
   it('test_transitions_returning_order_to_returned_to_seller_on_warehouse_receipt', () => {
     const order = storage.findOrderById('ord_9');
     expect(order?.status).toBe('RETURNING');

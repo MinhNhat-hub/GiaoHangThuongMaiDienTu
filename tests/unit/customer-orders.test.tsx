@@ -90,6 +90,7 @@ describe('customer order list, creation, and details workflows', () => {
     clearOrderMetaCache();
   });
 
+  // SRS: FR-25, FR-26, BR-07, UI-1
   it('test_renders_customer_home_with_orders_and_without_search_or_money_fields', async () => {
     vi.spyOn(apiClient, 'listOrders').mockResolvedValue(SAMPLE_ORDERS);
 
@@ -112,6 +113,7 @@ describe('customer order list, creation, and details workflows', () => {
     expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
   });
 
+  // SRS: FR-1, FR-2, FR-6, FR-7, DI-2, 1.0.E1
   it('test_validates_duplicate_products_invalid_quantities_and_recipient_limits_on_create', async () => {
     const user = userEvent.setup();
     vi.spyOn(apiClient, 'getProducts').mockResolvedValue(SAMPLE_PRODUCTS);
@@ -153,6 +155,7 @@ describe('customer order list, creation, and details workflows', () => {
     expect(screen.getByTestId(TEST_IDS.ORDER.DELIVERY_ADDRESS_ERROR)).toBeVisible();
   });
 
+  // SRS: FR-8, FR-9, FR-12
   it('test_preserves_draft_on_edit_cancels_immediately_or_submits_trimmed_order', async () => {
     const user = userEvent.setup();
     vi.spyOn(apiClient, 'getProducts').mockResolvedValue(SAMPLE_PRODUCTS);
@@ -218,6 +221,7 @@ describe('customer order list, creation, and details workflows', () => {
     });
   });
 
+  // SRS: FR-26, FR-27, FR-28, FR-30, FR-47
   it('test_renders_chronological_timeline_shipment_tab_and_role_specific_actions', async () => {
     const user = userEvent.setup();
     vi.spyOn(apiClient, 'getOrderDetail').mockResolvedValue(SAMPLE_ORDERS[0]);
@@ -291,6 +295,7 @@ describe('customer order list, creation, and details workflows', () => {
     expect(reportSpy).toHaveBeenCalledWith('ord_1', expect.objectContaining({ issueType: 'LOST' }));
   });
 
+  // SRS: FR-47
   it('test_admin_cancelling_lost_confirmation_sends_nothing', async () => {
     const user = userEvent.setup();
     vi.spyOn(apiClient, 'getOrderDetail').mockResolvedValue(SAMPLE_ORDERS[0]);
@@ -318,6 +323,7 @@ describe('customer order list, creation, and details workflows', () => {
     expect(reportSpy).not.toHaveBeenCalled();
   });
 
+  // SRS: FR-46
   it('test_admin_confirms_returned_goods_only_after_dialog_confirmation', async () => {
     const user = userEvent.setup();
     const returningOrder: Order = { ...SAMPLE_ORDERS[0], status: 'RETURNING' };
@@ -350,6 +356,7 @@ describe('customer order list, creation, and details workflows', () => {
     expect(confirmSpy).toHaveBeenCalledWith('ship_1');
   });
 
+  // SRS: FR-14, 1.0.E2
   it('test_displays_server_error_reason_when_create_order_fails_with_500', async () => {
     const user = userEvent.setup();
     vi.spyOn(apiClient, 'getProducts').mockResolvedValue(SAMPLE_PRODUCTS);

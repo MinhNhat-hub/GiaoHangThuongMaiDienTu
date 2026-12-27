@@ -8,6 +8,7 @@ describe('CopyButton component', () => {
     vi.restoreAllMocks();
   });
 
+  // SRS: none, technical test
   it('test_copies_text_updates_label_and_stops_click_propagation', async () => {
     vi.useFakeTimers();
     const writeText = vi.fn().mockResolvedValue(undefined);
@@ -39,6 +40,7 @@ describe('CopyButton component', () => {
     expect(button).toHaveTextContent('Sao chép mã');
   });
 
+  // SRS: none, technical test
   it('test_ignores_empty_text_and_handles_clipboard_rejection_gracefully', async () => {
     const writeText = vi.fn().mockRejectedValue(new Error('Clipboard blocked'));
     Object.defineProperty(navigator, 'clipboard', {

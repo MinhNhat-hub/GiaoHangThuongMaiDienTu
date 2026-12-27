@@ -16,6 +16,7 @@ describe('customer account registration', () => {
     vi.restoreAllMocks();
   });
 
+  // SRS: FR-51, UI-1
   it('test_renders_register_screen_with_exact_title_and_unconstrained_input_lengths', () => {
     render(
       <MemoryRouter initialEntries={['/register']}>
@@ -30,6 +31,7 @@ describe('customer account registration', () => {
     expect(screen.getByTestId(TEST_IDS.AUTH.REGISTER_PHONE_INPUT)).not.toHaveAttribute('maxlength');
   });
 
+  // SRS: FR-51, FR-55, DI-2
   it('test_registers_valid_min_and_max_boundary_fields_and_navigates_signed_out_to_login', async () => {
     const user = userEvent.setup();
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
@@ -82,6 +84,7 @@ describe('customer account registration', () => {
     expect(apiClient.getUser()).toBeNull();
   });
 
+  // SRS: FR-52
   it('test_shows_all_missing_errors_simultaneously_including_whitespace_only_password', async () => {
     const user = userEvent.setup();
     const fetchMock = vi.spyOn(globalThis, 'fetch');
@@ -105,6 +108,7 @@ describe('customer account registration', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  // SRS: FR-53, FR-55, FR-56, DI-2
   it('test_rejects_overflowing_name_email_and_password_lengths_and_invalid_formats', async () => {
     const user = userEvent.setup();
     const fetchMock = vi.spyOn(globalThis, 'fetch');
@@ -143,6 +147,7 @@ describe('customer account registration', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   }, 15000);
 
+  // SRS: FR-54
   it('test_displays_error_banner_when_server_rejects_duplicate_email', async () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(

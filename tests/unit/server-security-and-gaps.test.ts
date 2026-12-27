@@ -67,6 +67,7 @@ describe('server security, validation, realtime filtering, and lifecycle gaps', 
     sseManager.closeAll();
   });
 
+  // SRS: SEC-10
   it('test_hashes_and_verifies_passwords_using_adaptive_scrypt', () => {
     const hashed = hashPassword('StrongPass123!');
     expect(hashed).toContain(':');
@@ -76,6 +77,7 @@ describe('server security, validation, realtime filtering, and lifecycle gaps', 
     expect(verifyPassword('StrongPass123!', 'malformed_hash')).toBe(false);
   });
 
+  // SRS: SEC-9
   it('test_issues_unpredictable_tokens_and_invalidates_token_after_logout', async () => {
     const token = await loginAs(baseUrl, 'cust@example.com', 'Password123!');
     expect(token).not.toContain('usr_customer_1');
@@ -97,6 +99,7 @@ describe('server security, validation, realtime filtering, and lifecycle gaps', 
     expect(afterLogout.status).toBe(401);
   });
 
+  // SRS: FR-52, FR-53, FR-54, FR-55, FR-56, FR-58
   it('test_validates_registration_fields_and_rejects_case_insensitive_duplicate_email', async () => {
     const missingRes = await fetch(`${baseUrl}/auth/register`, {
       method: 'POST',
@@ -149,6 +152,7 @@ describe('server security, validation, realtime filtering, and lifecycle gaps', 
     expect(caseLoginRes.status).toBe(200);
   });
 
+  // SRS: SEC-2, SEC-4, SEC-5, SEC-6, SEC-7, SEC-8, FR-23
   it('test_enforces_role_and_ownership_boundaries_across_orders_shipments_returns_and_issues', async () => {
     const custToken = 'Bearer token_usr_customer_1';
     const shipperToken = 'Bearer token_shp_1';
@@ -234,6 +238,7 @@ describe('server security, validation, realtime filtering, and lifecycle gaps', 
     expect(nonReturningConfirm.status).toBe(409);
   });
 
+  // SRS: FR-23, FR-32, FR-40, BR-04, 2.0.E1, 5.0.E3, 6.0.E1
   it('test_rejects_invalid_shipment_actions_duplicate_shipments_and_invalid_return_transitions', async () => {
     const adminToken = 'Bearer token_usr_admin_1';
     const shipperToken = 'Bearer token_shp_1';
@@ -288,6 +293,7 @@ describe('server security, validation, realtime filtering, and lifecycle gaps', 
     expect(reReviewReturn.status).toBe(400);
   });
 
+  // SRS: FR-47, FR-48, FR-49, SEC-2, RT-1, RT-2 (T10)
   it('test_filters_sse_events_by_admin_role_and_target_user_and_confirms_admin_lost_order', async () => {
     const adminUser = defaultStorage.findUserById('usr_admin_1')!;
     const orderOwner = defaultStorage.findUserById('usr_customer_2')!;

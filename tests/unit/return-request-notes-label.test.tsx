@@ -38,6 +38,7 @@ describe('ReturnRequestPage notes label', () => {
     vi.restoreAllMocks();
   });
 
+  // SRS: FR-32, BR-04
   it('displays the mandatory-for-other notes label and never marks notes as optional', async () => {
     vi.spyOn(apiClient, 'getOrderDetail').mockResolvedValue(buildDeliveredOrder());
     vi.spyOn(apiClient, 'listReturns').mockResolvedValue([]);
@@ -58,6 +59,7 @@ describe('ReturnRequestPage notes label', () => {
     expect(screen.queryByText(/tùy chọn/i)).not.toBeInTheDocument();
   });
 
+  // SRS: FR-32, BR-04, 5.0.E3
   it('shows a validation error when submitting reason OTHER with blank notes', async () => {
     vi.spyOn(apiClient, 'getOrderDetail').mockResolvedValue(buildDeliveredOrder());
     vi.spyOn(apiClient, 'listReturns').mockResolvedValue([]);

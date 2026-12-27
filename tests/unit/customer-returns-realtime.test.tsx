@@ -74,6 +74,7 @@ describe('customer returns, eligibility rules, and real-time updates', () => {
     clearOrderMetaCache();
   });
 
+  // SRS: FR-30, FR-31, BR-02, BR-03, 5.0.E1, 5.0.E2, 5.0.E4
   it('test_refuses_return_request_when_order_not_delivered_expired_or_already_requested', async () => {
     vi.spyOn(apiClient, 'getOrderDetail').mockResolvedValue(
       buildDeliveredOrder(new Date().toISOString(), { status: 'DELIVERING' })
@@ -137,6 +138,7 @@ describe('customer returns, eligibility rules, and real-time updates', () => {
     expect(screen.queryByTestId(TEST_IDS.RETURN.REQUEST_FORM)).not.toBeInTheDocument();
   });
 
+  // SRS: FR-32, FR-33, BR-04, 5.0.E3
   it('test_validates_other_reason_notes_and_submits_eligible_return_request', async () => {
     const user = userEvent.setup();
     vi.spyOn(apiClient, 'getOrderDetail').mockResolvedValue(
@@ -187,6 +189,7 @@ describe('customer returns, eligibility rules, and real-time updates', () => {
     });
   });
 
+  // SRS: FR-34
   it('test_lists_customer_return_requests_with_rejection_reason_when_rejected', async () => {
     const returns: ReturnRequest[] = [
       {
@@ -230,6 +233,7 @@ describe('customer returns, eligibility rules, and real-time updates', () => {
     expect(rows[1]).toHaveTextContent('Shipper da cung cap anh ky nhan hop le');
   });
 
+  // SRS: RT-1, CI-1, ROB-1
   it('test_updates_order_details_and_scoped_notifications_realtime_and_after_reconnect', async () => {
     const initialOrder = buildDeliveredOrder('2026-06-10T02:00:00.000Z', {
       status: 'WAITING_PICKUP',

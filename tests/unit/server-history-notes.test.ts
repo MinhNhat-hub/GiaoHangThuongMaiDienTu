@@ -8,6 +8,7 @@ describe('Vietnamese labels in order status history notes', () => {
     storage = new AppStorage();
   });
 
+  // SRS: CO-2
   it('uses Vietnamese status label when shipper updates shipment status without custom notes', () => {
     const shipper = storage.findUserByEmail('shipper@store.vn');
     expect(shipper).toBeDefined();
@@ -19,6 +20,7 @@ describe('Vietnamese labels in order status history notes', () => {
     expect(lastEntry?.notes).not.toContain('DELIVERING');
   });
 
+  // SRS: CO-2
   it('uses Vietnamese issue type label when reporting a delivery issue', () => {
     const shipper = storage.findUserByEmail('shipper@store.vn');
     expect(shipper).toBeDefined();
@@ -35,6 +37,7 @@ describe('Vietnamese labels in order status history notes', () => {
     expect(lastEntry?.notes).not.toContain('FAILED_DELIVERY');
   });
 
+  // SRS: CO-2
   it('omits trailing colon when reporting an issue without extra notes', () => {
     const shipper = storage.findUserByEmail('shipper@store.vn');
     expect(shipper).toBeDefined();
@@ -46,6 +49,7 @@ describe('Vietnamese labels in order status history notes', () => {
     expect(lastEntry?.notes).toBe('Báo cáo sự cố Hàng hỏng');
   });
 
+  // SRS: CO-2
   it('uses Vietnamese reason and target status labels when approving a return request', () => {
     const admin = storage.findUserByEmail('admin@store.vn');
     expect(admin).toBeDefined();

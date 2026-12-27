@@ -15,6 +15,7 @@ describe('Client invalid stored token cleanup', () => {
     vi.restoreAllMocks();
   });
 
+  // SRS: SEC-1
   it('clears session without throwing when stored token contains non-ASCII characters', async () => {
     localStorage.setItem('auth_token', 'token_tiếng_việt');
     apiClient.setUser(sampleUser);
@@ -44,6 +45,7 @@ describe('Client invalid stored token cleanup', () => {
     window.removeEventListener(AUTH_CHANGE_EVENT, authChangeSpy);
   });
 
+  // SRS: SEC-1
   it('clears session when stored token is empty string and server responds 401', async () => {
     localStorage.setItem('auth_token', '');
     apiClient.setUser(sampleUser);

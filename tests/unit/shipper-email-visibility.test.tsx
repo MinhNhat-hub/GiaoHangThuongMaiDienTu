@@ -45,6 +45,7 @@ describe('Assigned shipper email visibility by role', () => {
     apiClient.clearToken();
   });
 
+  // SRS: FR-28
   it('shows only shipper name for Customer and keeps shipper email for Admin in OrderDetailPage', async () => {
     const user = userEvent.setup();
     vi.spyOn(apiClient, 'getOrderDetail').mockResolvedValue(SAMPLE_ORDER);
@@ -91,6 +92,7 @@ describe('Assigned shipper email visibility by role', () => {
     expect(adminShipper).toHaveTextContent('Nguyen Van Shipper (shipper@store.vn)');
   });
 
+  // SRS: FR-28
   it('shows only shipper name for Customer and keeps shipper email for Admin in ShipmentTrackingPage', async () => {
     vi.spyOn(apiClient, 'getOrderDetail').mockResolvedValue(SAMPLE_ORDER);
     apiClient.setUser({

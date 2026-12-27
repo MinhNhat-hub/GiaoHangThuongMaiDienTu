@@ -16,22 +16,27 @@ function passwordError(password: string): string | undefined {
 }
 
 describe('Function8 PasswordLength', () => {
+  // SRS: FR-55
   it('UTCID01: 8 characters is valid', () => {
     expect(passwordError('a'.repeat(8))).toBeUndefined();
   });
 
+  // SRS: FR-55
   it('UTCID02: 64 characters is valid', () => {
     expect(passwordError('a'.repeat(64))).toBeUndefined();
   });
 
+  // SRS: FR-55
   it('UTCID03: 7 characters is invalid and names the length rule', () => {
     expect(passwordError('a'.repeat(7))).toMatch(LENGTH_RULE_MESSAGE);
   });
 
+  // SRS: FR-55
   it('UTCID04: 65 characters is invalid and names the length rule', () => {
     expect(passwordError('a'.repeat(65))).toMatch(LENGTH_RULE_MESSAGE);
   });
 
+  // SRS: FR-55
   it('UTCID05: "Ab 1#x!y" with a space and special characters is valid', () => {
     expect(passwordError('Ab 1#x!y')).toBeUndefined();
   });

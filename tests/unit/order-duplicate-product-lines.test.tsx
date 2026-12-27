@@ -18,6 +18,7 @@ describe('Order duplicate product line validation and UI highlighting', () => {
     vi.restoreAllMocks();
   });
 
+  // SRS: FR-1
   it('test_reports_exact_duplicate_line_numbers_for_two_matching_lines', () => {
     const result = validateOrderLines([
       { productId: 'prod_1', quantity: '1' },
@@ -32,6 +33,7 @@ describe('Order duplicate product line validation and UI highlighting', () => {
     });
   });
 
+  // SRS: FR-1
   it('test_reports_all_groups_when_multiple_products_or_three_lines_are_duplicated', () => {
     const multiGroup = validateOrderLines([
       { productId: ' prod_1 ', quantity: '1' },
@@ -66,6 +68,7 @@ describe('Order duplicate product line validation and UI highlighting', () => {
     });
   });
 
+  // SRS: FR-1, FR-6
   it('test_preserves_duplicate_line_markers_when_another_line_has_missing_product', () => {
     const result = validateOrderLines([
       { productId: 'prod_1', quantity: '1' },
@@ -82,6 +85,7 @@ describe('Order duplicate product line validation and UI highlighting', () => {
     });
   });
 
+  // SRS: FR-1
   it('test_returns_empty_error_object_when_all_lines_are_unique_and_valid', () => {
     const result = validateOrderLines([
       { productId: 'prod_1', quantity: '1' },
@@ -91,6 +95,7 @@ describe('Order duplicate product line validation and UI highlighting', () => {
     expect(result).toEqual({});
   });
 
+  // SRS: FR-1, FR-2, FR-6, FR-7
   it('test_omits_duplicate_metadata_on_missing_only_and_keeps_quantity_error_on_combined_invalid_input', () => {
     const missingOnly = validateOrderLines([
       { productId: '', quantity: '1' },
@@ -114,6 +119,7 @@ describe('Order duplicate product line validation and UI highlighting', () => {
     });
   });
 
+  // SRS: FR-1
   it('test_highlights_only_duplicate_rows_and_clears_markers_after_removing_a_duplicate_row', async () => {
     const user = userEvent.setup();
     vi.spyOn(apiClient, 'getProducts').mockResolvedValue(SAMPLE_PRODUCTS);
@@ -146,6 +152,7 @@ describe('Order duplicate product line validation and UI highlighting', () => {
     expect(remainingSelects[1]).toHaveAttribute('aria-invalid', 'false');
   });
 
+  // SRS: FR-1
   it('test_marks_duplicate_product_rows_and_clears_markers_after_changing_selection', async () => {
     const user = userEvent.setup();
     vi.spyOn(apiClient, 'getProducts').mockResolvedValue(SAMPLE_PRODUCTS);

@@ -37,6 +37,7 @@ describe('Expired session cleanup and realtime error throttling', () => {
     vi.unstubAllGlobals();
   });
 
+  // SRS: SEC-1
   it('test_clears_session_and_emits_auth_change_when_protected_request_returns_401', async () => {
     apiClient.setToken('expired_token');
     apiClient.setUser(sampleUser);
@@ -63,6 +64,7 @@ describe('Expired session cleanup and realtime error throttling', () => {
     window.removeEventListener(AUTH_CHANGE_EVENT, authChangeSpy);
   });
 
+  // SRS: none, technical test
   it('test_does_not_clear_existing_session_when_login_or_register_returns_401', async () => {
     apiClient.setToken('active_token');
     apiClient.setUser(sampleUser);
@@ -93,6 +95,7 @@ describe('Expired session cleanup and realtime error throttling', () => {
     expect(apiClient.getToken()).toBe('active_token');
   });
 
+  // SRS: none, technical test
   it('test_preserves_newer_session_when_stale_401_or_slow_logout_completes_later', async () => {
     apiClient.setToken('old_token');
     apiClient.setUser(sampleUser);
@@ -123,6 +126,7 @@ describe('Expired session cleanup and realtime error throttling', () => {
     expect(apiClient.getToken()).toBe('fresh_token');
   });
 
+  // SRS: none, technical test
   it('test_throttles_session_checks_on_repeated_sse_errors_and_resets_on_disconnect', async () => {
     vi.stubGlobal('EventSource', FakeEventSource);
     apiClient.setToken('sse_token');

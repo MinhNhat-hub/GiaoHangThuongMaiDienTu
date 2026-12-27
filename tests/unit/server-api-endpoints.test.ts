@@ -22,6 +22,7 @@ describe('backend api endpoints and lifecycle workflows', () => {
     });
   });
 
+  // SRS: FR-51, FR-57, FR-58
   it('test_registers_customer_and_logs_in_with_events_cookie', async () => {
     const registerEmail = `newcustomer_${Date.now()}@example.com`;
     const regRes = await fetch(`${baseUrl}/auth/register`, {
@@ -60,6 +61,7 @@ describe('backend api endpoints and lifecycle workflows', () => {
     expect(cookie).toContain('Path=/api/v1/events');
   });
 
+  // SRS: FR-59, SEC-11
   it('test_returns_unauthorized_when_credentials_do_not_match', async () => {
     const res = await fetch(`${baseUrl}/auth/login`, {
       method: 'POST',
@@ -76,6 +78,7 @@ describe('backend api endpoints and lifecycle workflows', () => {
     expect(body.error.code).toBe('INVALID_CREDENTIALS');
   });
 
+  // SRS: SEC-1, SEC-5, SEC-8
   it('test_enforces_authentication_and_role_boundaries_on_protected_endpoints', async () => {
     const unauthProducts = await fetch(`${baseUrl}/products`);
     expect(unauthProducts.status).toBe(401);
@@ -116,6 +119,7 @@ describe('backend api endpoints and lifecycle workflows', () => {
     expect(customerIssues.status).toBe(403);
   });
 
+  // SRS: FR-10, FR-13, FR-14, 1.0.E2 (T1)
   it('test_creates_order_and_handles_storage_failure_simulation', async () => {
     const failRes = await fetch(`${baseUrl}/orders`, {
       method: 'POST',
@@ -157,6 +161,7 @@ describe('backend api endpoints and lifecycle workflows', () => {
     expect(successBody.data.status).toBe('PENDING_CONFIRMATION');
   });
 
+  // SRS: FR-16, FR-17, FR-18, FR-19, FR-22 (T2, T3, T4)
   it('test_executes_shipment_assignment_and_status_transitions', async () => {
     const assignRes = await fetch(`${baseUrl}/shipments`, {
       method: 'POST',
@@ -217,6 +222,7 @@ describe('backend api endpoints and lifecycle workflows', () => {
     expect(deliveredBody.data.status).toBe('DELIVERED');
   });
 
+  // SRS: FR-36, FR-38, BR-05 (R2, T11)
   it('test_executes_return_review_and_maps_status_to_damaged', async () => {
     const reviewRes = await fetch(`${baseUrl}/returns/ret_1/review`, {
       method: 'PATCH',
@@ -240,6 +246,7 @@ describe('backend api endpoints and lifecycle workflows', () => {
     expect(orderData.data.status).toBe('DAMAGED');
   });
 
+  // SRS: FR-42, FR-43, FR-50, 3.0.E2 (T5)
   it('test_executes_issue_reporting_and_admin_resolution', async () => {
     const reportRes = await fetch(`${baseUrl}/issues`, {
       method: 'POST',
@@ -276,6 +283,7 @@ describe('backend api endpoints and lifecycle workflows', () => {
     expect(resolveData.data.resolutionNotes).toContain('rescheduled delivery');
   });
 
+  // SRS: FR-45, BR-06, 7.0.E1 (T7)
   it('test_enforces_three_attempt_threshold_before_processing_return_to_seller', async () => {
     const earlyReturnRes = await fetch(`${baseUrl}/shipments/ord_6/return`, {
       method: 'POST',

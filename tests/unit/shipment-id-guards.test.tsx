@@ -37,6 +37,7 @@ describe('shipment identifier guards on order detail and shipper delivery', () =
     clearOrderMetaCache();
   });
 
+  // SRS: FR-46
   it('test_order_detail_refuses_to_send_order_id_when_shipment_id_is_missing', async () => {
     const user = userEvent.setup();
     const orderNoShipment = makeOrderWithoutShipment('ord_no_ship', 'DH-NOSHIP-1', 'RETURNING');
@@ -71,6 +72,7 @@ describe('shipment identifier guards on order detail and shipper delivery', () =
     expect(confirmSpy).not.toHaveBeenCalled();
   });
 
+  // SRS: FR-46
   it('test_order_detail_fetches_shipment_id_before_confirming_return_received', async () => {
     const user = userEvent.setup();
     const initialOrder = makeOrderWithoutShipment('ord_refetch', 'DH-REFETCH-1', 'RETURNING');
@@ -117,6 +119,7 @@ describe('shipment identifier guards on order detail and shipper delivery', () =
     });
   });
 
+  // SRS: FR-22
   it('test_shipper_delivery_refuses_to_send_order_id_when_shipment_id_is_missing', async () => {
     const user = userEvent.setup();
     const orderNoShipment = makeOrderWithoutShipment('ord_shp_missing', 'DH-SHP-1', 'WAITING_PICKUP');
@@ -150,6 +153,7 @@ describe('shipment identifier guards on order detail and shipper delivery', () =
     expect(updateSpy).not.toHaveBeenCalled();
   });
 
+  // SRS: FR-22
   it('test_shipper_delivery_fetches_shipment_id_before_updating_status', async () => {
     const user = userEvent.setup();
     const initialOrder = makeOrderWithoutShipment('ord_shp_refetch', 'DH-SHP-2', 'WAITING_PICKUP');
@@ -193,6 +197,7 @@ describe('shipment identifier guards on order detail and shipper delivery', () =
     });
   });
 
+  // SRS: FR-46
   it('test_order_detail_rejects_whitespace_only_shipment_id_after_refetch', async () => {
     const user = userEvent.setup();
     const orderBlankShipment: Order = {
@@ -236,6 +241,7 @@ describe('shipment identifier guards on order detail and shipper delivery', () =
     expect(confirmSpy).not.toHaveBeenCalled();
   });
 
+  // SRS: FR-22
   it('test_shipper_delivery_refetches_empty_shipment_id_trims_valid_id_and_rejects_whitespace', async () => {
     const user = userEvent.setup();
     const emptyIdOrder: Order = {
@@ -306,6 +312,7 @@ describe('shipment identifier guards on order detail and shipper delivery', () =
     expect(updateSpy).toHaveBeenCalledTimes(1);
   });
 
+  // SRS: FR-45
   it('test_admin_dashboard_refetches_blank_shipment_id_before_moving_issue_to_returning', async () => {
     const user = userEvent.setup();
     const cachedOrderBlankShipment: Order = {

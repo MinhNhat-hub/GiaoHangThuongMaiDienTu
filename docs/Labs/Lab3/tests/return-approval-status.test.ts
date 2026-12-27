@@ -11,14 +11,17 @@ function statusAfterApproval(reason: ReturnReason): OrderStatusCode {
 }
 
 describe('Function14 ReturnApprovalStatus', () => {
+  // SRS: FR-38, BR-05 (T11)
   it('UTCID01: damaged or defective goods move the order to damaged', () => {
     expect(statusAfterApproval('DAMAGED_OR_DEFECTIVE')).toBe('DAMAGED');
   });
 
+  // SRS: FR-38, BR-05 (T12)
   it('UTCID02: goods not received move the order to lost', () => {
     expect(statusAfterApproval('ITEM_NOT_RECEIVED')).toBe('LOST');
   });
 
+  // SRS: FR-38, BR-05
   it('UTCID03: other reason keeps the order delivered', () => {
     expect(statusAfterApproval('OTHER')).toBe('DELIVERED');
   });

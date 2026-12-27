@@ -9,17 +9,20 @@ import {
 } from '@/utils/validation';
 
 describe('date and return window formatting', () => {
+  // SRS: section 4.2
   it('test_formats_timestamp_as_dd_mm_yyyy_hh_mm_in_utc_plus_7', () => {
     expect(formatDateTimeVi('2026-11-18T00:05:30Z')).toBe('18/11/2026 07:05');
     expect(formatDateTimeVi('2026-11-18T17:30:00Z')).toBe('19/11/2026 00:30');
   });
 
+  // SRS: section 4.2
   it('test_handles_empty_or_invalid_timestamp_safely', () => {
     expect(formatDateTimeVi(null)).toBe('—');
     expect(formatDateTimeVi(undefined)).toBe('—');
     expect(formatDateTimeVi('not-a-date')).toBe('not-a-date');
   });
 
+  // SRS: FR-31, BR-03
   it('test_accepts_return_window_up_to_exact_15_days_minute_and_rejects_after', () => {
     const deliveredAt = '2026-11-01T10:15:40Z';
     const oneMinuteBefore = new Date('2026-11-16T10:14:59Z');
@@ -34,6 +37,7 @@ describe('date and return window formatting', () => {
 });
 
 describe('validation rules', () => {
+  // SRS: FR-59
   it('test_rejects_empty_and_whitespace_login_inputs_without_enforcing_min_password_length', () => {
     expect(validateLoginInput({ email: '   ', password: '   ' })).toEqual({
       email: 'Vui lòng nhập email.',
@@ -42,6 +46,7 @@ describe('validation rules', () => {
     expect(validateLoginInput({ email: 'user@example.com', password: '123' })).toEqual({});
   });
 
+  // SRS: FR-52, FR-53, FR-55, FR-56, DI-2
   it('test_validates_register_boundaries_including_whitespace_password_and_max_lengths', () => {
     expect(
       validateRegisterInput({
@@ -78,6 +83,7 @@ describe('validation rules', () => {
     expect(overflowErrors.phoneNumber).toBeDefined();
   });
 
+  // SRS: FR-1, FR-2, FR-7
   it('test_rejects_duplicate_products_and_non_integer_or_non_positive_quantities', () => {
     expect(validateOrderLines([])).toEqual({
       productError: 'Vui lòng chọn ít nhất một sản phẩm.',
@@ -98,6 +104,7 @@ describe('validation rules', () => {
     ).toEqual({});
   });
 
+  // SRS: FR-4, FR-6, FR-7, DI-2
   it('test_validates_recipient_fields_and_free_text_500_char_limit', () => {
     expect(
       validateOrderRecipient({

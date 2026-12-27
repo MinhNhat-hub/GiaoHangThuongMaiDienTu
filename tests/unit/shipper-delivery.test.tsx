@@ -76,6 +76,7 @@ describe('shipper delivery management workflows', () => {
     clearOrderMetaCache();
   });
 
+  // SRS: FR-19, FR-20, BR-06
   it('test_renders_shipper_assigned_shipments_and_action_visibility_matrix', async () => {
     const waitingOrder = makeAssignedOrder('o1', 'DH-WAIT', 'WAITING_PICKUP', 0);
     const deliveringOrder = makeAssignedOrder('o2', 'DH-DLVG', 'DELIVERING', 0);
@@ -124,6 +125,7 @@ describe('shipper delivery management workflows', () => {
     expect(within(cards[4]).queryByTestId(TEST_IDS.SHIPPER.REPORT_ISSUE_BUTTON)).not.toBeInTheDocument();
   });
 
+  // SRS: FR-21, FR-22, FR-41
   it('test_requires_confirmation_dialog_before_updating_status_or_reporting_issue', async () => {
     const user = userEvent.setup();
     const waitingOrder = makeAssignedOrder('o1', 'DH-WAIT', 'WAITING_PICKUP', 0);
@@ -195,6 +197,7 @@ describe('shipper delivery management workflows', () => {
     });
   });
 
+  // SRS: FR-24
   it('test_opens_status_history_timeline_from_shipment_card', async () => {
     const user = userEvent.setup();
     const order = makeAssignedOrder('o1', 'DH-HIS', 'WAITING_PICKUP', 0);
@@ -215,6 +218,7 @@ describe('shipper delivery management workflows', () => {
     expect(timeline).toHaveTextContent('Chờ lấy hàng');
   });
 
+  // SRS: FR-23, BR-06
   it('test_reloads_shipments_after_server_rejects_redelivery', async () => {
     const user = userEvent.setup();
     const staleOrder = makeAssignedOrder('o9', 'DH-RETRY', 'FAILED_DELIVERY', 2);

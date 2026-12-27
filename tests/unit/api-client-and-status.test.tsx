@@ -23,6 +23,7 @@ import {
 } from '@/utils/validation';
 
 describe('status normalization and badge safety', () => {
+  // SRS: CO-2
   it('test_normalizes_delivery_failed_and_approved_aliases_to_canonical_statuses', () => {
     expect(normalizeOrderStatus('DELIVERY_FAILED')).toBe('FAILED_DELIVERY');
     expect(normalizeOrderStatus('FAILED_DELIVERY')).toBe('FAILED_DELIVERY');
@@ -35,6 +36,7 @@ describe('status normalization and badge safety', () => {
     expect(getStatusMeta('APPROVED').labelVi).toBe('Đã chấp nhận');
   });
 
+  // SRS: CO-2
   it('test_renders_status_badge_safely_for_aliases_and_unknown_status_codes', () => {
     const { rerender } = render(<StatusBadge status={'DELIVERY_FAILED' as AnyStatusCode} />);
     expect(screen.getByTestId(TEST_IDS.COMMON.STATUS_BADGE)).toHaveTextContent(
@@ -50,6 +52,7 @@ describe('status normalization and badge safety', () => {
     expect(screen.getByTestId(TEST_IDS.COMMON.STATUS_BADGE)).toHaveTextContent('toString');
   });
 
+  // SRS: CO-2
   it('test_ignores_object_prototype_keys_and_formats_alias_transitions_in_vietnamese', () => {
     expect(normalizeOrderStatus('constructor')).toBe('constructor');
     expect(normalizeReturnStatus('valueOf')).toBe('valueOf');
@@ -76,6 +79,7 @@ describe('api client contract and status normalization', () => {
     localStorage.clear();
   });
 
+  // SRS: FR-58, SEC-9
   it('test_sends_credentials_on_login_and_logout_and_omits_content_type_on_get', async () => {
     fetchMock
       .mockResolvedValueOnce({
@@ -149,6 +153,7 @@ describe('api client contract and status normalization', () => {
     expect(apiClient.getToken()).toBeNull();
   });
 
+  // SRS: none, technical test
   it('test_sends_valid_json_body_for_return_shipment_endpoints_and_normalizes_return_status', async () => {
     fetchMock
       .mockResolvedValueOnce({
@@ -199,6 +204,7 @@ describe('api client contract and status normalization', () => {
     expect(returns[0].createdAt).toBe('2026-11-13T03:00:00Z');
   });
 
+  // SRS: none, technical test
   it('test_url_encodes_order_and_tracking_path_identifiers', async () => {
     const orderPayload = {
       id: 'o3',
@@ -231,6 +237,7 @@ describe('api client contract and status normalization', () => {
     expect((fetchMock.mock.calls[1] as [string])[0]).toBe('/api/v1/orders/order%2F1%3Fa%3Db');
   });
 
+  // SRS: none, technical test
   it('test_url_encodes_shipment_issue_and_return_path_identifiers', async () => {
     const orderPayload = {
       id: 'o4',
@@ -290,6 +297,7 @@ describe('api client contract and status normalization', () => {
     expect((fetchMock.mock.calls[5] as [string])[0]).toBe('/api/v1/returns/ret%2F2%3Fc%3Dd/complete');
   });
 
+  // SRS: none, technical test
   it('test_throws_structured_errors_on_network_failure_and_invalid_json', async () => {
     fetchMock.mockRejectedValueOnce(new Error('offline'));
     await expect(apiClient.listOrders()).rejects.toMatchObject({
@@ -307,6 +315,7 @@ describe('api client contract and status normalization', () => {
     await expect(apiClient.listOrders()).rejects.toBeInstanceOf(ApiClientError);
   });
 
+  // SRS: RT-1, RT-2
   it('test_normalizes_realtime_status_aliases_before_notifying_subscribers', () => {
     const orderHandler = vi.fn();
     const returnHandler = vi.fn();
@@ -343,6 +352,7 @@ describe('api client contract and status normalization', () => {
 });
 
 describe('unit test specification boundary matrix', () => {
+  // SRS: FR-27
   it('test_sorts_status_history_chronologically_and_preserves_equal_timestamp_order', () => {
     const unsorted = [
       { oldStatus: 'WAITING_PICKUP' as const, newStatus: 'DELIVERING' as const, changedBy: 's1', changedAt: '2026-11-13T09:00:00Z' },
@@ -357,17 +367,20 @@ describe('unit test specification boundary matrix', () => {
     ]);
   });
 
+  // SRS: section 4.2
   it('test_formats_vietnam_utc_plus_7_dates_across_year_and_single_digit_boundaries', () => {
     expect(formatDateTimeVi('2026-11-13T00:30:00Z')).toBe('13/11/2026 07:30');
     expect(formatDateTimeVi('2026-12-31T17:00:00Z')).toBe('01/01/2027 00:00');
     expect(formatDateTimeVi('2026-01-05T03:04:00Z')).toBe('05/01/2026 10:04');
   });
 
+  // SRS: FR-31, BR-03
   it('test_rejects_negative_elapsed_time_and_invalid_dates_in_return_window', () => {
     expect(isWithinReturnWindow('2026-11-20T10:00:00Z', new Date('2026-11-19T10:00:00Z'))).toBe(false);
     expect(isWithinReturnWindow('invalid-date', new Date('2026-11-19T10:00:00Z'))).toBe(false);
   });
 
+  // SRS: FR-2, FR-53, FR-55, FR-56, DI-2, section 4.2
   it('test_enforces_phone_password_email_quantity_and_unicode_length_boundaries', () => {
     expect(getNormalizedLength('e\u0301')).toBe(1);
 

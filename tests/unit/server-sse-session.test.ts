@@ -53,6 +53,7 @@ describe('authenticated event stream lifetime', () => {
     });
   }
 
+  // SRS: SEC-9
   it('closes every stream for the logged-out token and keeps another session of the same user', async () => {
     const user = defaultStorage.findUserById('usr_customer_1')!;
     const token = createSession(user);
@@ -75,6 +76,7 @@ describe('authenticated event stream lifetime', () => {
     expect(reconnect.status).toBe(401);
   });
 
+  // SRS: SEC-1
   it('expires a stream after only the remaining session lifetime', () => {
     vi.useFakeTimers();
     const response = mockResponse();
@@ -90,6 +92,7 @@ describe('authenticated event stream lifetime', () => {
     expect(sseManager.getClientCount()).toBe(1);
   });
 
+  // SRS: SEC-1
   it('does not write to an expired session when the expiry callback has not run yet', () => {
     vi.useFakeTimers();
     const response = mockResponse();
@@ -102,6 +105,7 @@ describe('authenticated event stream lifetime', () => {
     expect(sseManager.getClientCount()).toBe(0);
   });
 
+  // SRS: none, technical test
   it('clears expiry callbacks when a stream disconnects or all streams close', () => {
     vi.useFakeTimers();
     const response = mockResponse();
@@ -119,6 +123,7 @@ describe('authenticated event stream lifetime', () => {
     expect(other.end).toHaveBeenCalledTimes(1);
   });
 
+  // SRS: none, technical test
   it('clears the expiry callback when writing to a stream fails', () => {
     vi.useFakeTimers();
     const response = mockResponse();

@@ -58,12 +58,14 @@ describe('Function20 RolePermission', () => {
     return send(user, 'PATCH', `/issues/${issueId}/resolve`, { resolutionNotes: 'Đã xử lý' });
   }
 
+  // SRS: SEC-2
   it('UTCID01: a customer creates an order in their own name', async () => {
     const response = await send(scenario.customer, 'POST', '/orders', NEW_ORDER);
     expect(response.status).toBe(201);
     expect(((await response.json()) as { data: Order }).data.customerId).toBe(scenario.customer.id);
   });
 
+  // SRS: SEC-2
   it('UTCID02: a customer cannot create an order in the name of another customer', async () => {
     const before = defaultStorage.listOrders({ customerId: otherCustomer.id }).total;
     const response = await send(scenario.customer, 'POST', '/orders', { ...NEW_ORDER, customerId: otherCustomer.id });
@@ -72,11 +74,13 @@ describe('Function20 RolePermission', () => {
     expect(defaultStorage.listOrders({ customerId: otherCustomer.id }).total).toBe(before);
   });
 
+  // SRS: SEC-3
   it('UTCID03: a customer requests a return for their own order', async () => {
     const response = await requestReturn(scenario.customer, scenario.delivered().id);
     expect(response.status).toBe(201);
   });
 
+  // SRS: SEC-3
   it('UTCID04: a customer cannot request a return for the order of another customer', async () => {
     const order = scenario.delivered();
     const response = await requestReturn(otherCustomer, order.id);
@@ -85,27 +89,32 @@ describe('Function20 RolePermission', () => {
     expect(defaultStorage.listReturns().filter((request) => request.orderId === order.id)).toHaveLength(0);
   });
 
+  // SRS: SEC-4
   it('UTCID05: a shipper views an order assigned to them', async () => {
     const response = await send(scenario.shipper, 'GET', `/orders/${scenario.waitingPickup().id}`);
     expect(response.status).toBe(200);
   });
 
+  // SRS: SEC-4
   it('UTCID06: a shipper cannot view an order assigned to another shipper', async () => {
     const response = await send(otherShipper, 'GET', `/orders/${scenario.waitingPickup().id}`);
     expect(response.status).toBe(403);
   });
 
+  // SRS: SEC-5
   it('UTCID07: an admin creates a shipment and assigns a shipper', async () => {
     const response = await assignShipper(scenario.admin, scenario.pending().id);
     expect(response.status).toBe(201);
   });
 
+  // SRS: SEC-5
   it('UTCID08: a shipper cannot create a shipment', async () => {
     const order = scenario.pending();
     expect((await assignShipper(scenario.shipper, order.id)).status).toBe(403);
     expect(scenario.status(order.id)).toBe('PENDING_CONFIRMATION');
   });
 
+  // SRS: SEC-6
   it('UTCID09: an admin approves, rejects and completes return requests', async () => {
     const accepted = scenario.requestReturn(scenario.delivered().id);
     const rejected = scenario.requestReturn(scenario.delivered().id);
@@ -118,6 +127,7 @@ describe('Function20 RolePermission', () => {
     expect([approve.status, reject.status, complete.status]).toEqual([200, 200, 200]);
   });
 
+  // SRS: SEC-6
   it('UTCID10: a customer cannot review a return request', async () => {
     const request = scenario.requestReturn(scenario.delivered().id);
     const response = await send(scenario.customer, 'PATCH', `/returns/${request.id}/review`, { action: 'APPROVE' });
@@ -125,17 +135,20 @@ describe('Function20 RolePermission', () => {
     expect(defaultStorage.findReturnById(request.id)!.status).toBe('PENDING_APPROVAL');
   });
 
+  // SRS: SEC-7
   it('UTCID11: an admin resolves an issue', async () => {
     const issueId = scenario.report(scenario.delivering().id, 'DAMAGED');
     expect((await resolveIssue(scenario.admin, issueId)).status).toBe(200);
   });
 
+  // SRS: SEC-7
   it('UTCID12: a shipper cannot resolve an issue', async () => {
     const issueId = scenario.report(scenario.delivering().id, 'DAMAGED');
     expect((await resolveIssue(scenario.shipper, issueId)).status).toBe(403);
     expect(defaultStorage.findIssueById(issueId)!.resolved).toBe(false);
   });
 
+  // SRS: SEC-8
   it('UTCID13: a shipper updates the status and reports an issue of an order assigned to them', async () => {
     const order = scenario.waitingPickup();
     const start = await send(scenario.shipper, 'PATCH', `/shipments/${order.id}/status`, { action: 'START_DELIVERY' });
@@ -147,6 +160,7 @@ describe('Function20 RolePermission', () => {
     expect([start.status, report.status]).toEqual([200, 201]);
   });
 
+  // SRS: SEC-8
   it('UTCID14: a shipper cannot update or report an issue of an order assigned to another shipper', async () => {
     const order = scenario.delivering();
     const update = await send(otherShipper, 'PATCH', `/shipments/${order.id}/status`, { action: 'CONFIRM_DELIVERED' });

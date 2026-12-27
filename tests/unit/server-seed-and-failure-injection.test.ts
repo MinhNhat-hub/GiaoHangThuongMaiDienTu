@@ -37,6 +37,7 @@ describe('seed data integrity and failure injection mechanism', () => {
     clearFailureInjection();
   });
 
+  // SRS: AS-2, AS-3
   it('test_seed_dataset_contains_all_required_roles_products_and_order_states', () => {
     const seed = getInitialSeedData();
 
@@ -71,6 +72,7 @@ describe('seed data integrity and failure injection mechanism', () => {
     expect(seed.issues.length).toBeGreaterThanOrEqual(4);
   });
 
+  // SRS: FR-13, 1.0.E2
   it('test_order_creation_rolls_back_when_order_storage_fails', () => {
     const initialCount = storage.listOrders().total;
 
@@ -92,6 +94,7 @@ describe('seed data integrity and failure injection mechanism', () => {
     expect(afterCount).toBe(initialCount);
   });
 
+  // SRS: FR-13, 1.0.E2
   it('test_order_creation_rolls_back_when_history_storage_fails', () => {
     const initialCount = storage.listOrders().total;
 
@@ -113,6 +116,7 @@ describe('seed data integrity and failure injection mechanism', () => {
     expect(afterCount).toBe(initialCount);
   });
 
+  // SRS: FR-10, FR-11 (T1)
   it('test_order_creation_succeeds_and_persists_when_no_failure_injected', () => {
     const initialCount = storage.listOrders().total;
 
@@ -133,6 +137,7 @@ describe('seed data integrity and failure injection mechanism', () => {
     expect(retrieved?.recipientName).toBe('Nguyen Van A');
   });
 
+  // SRS: none, technical test
   it('test_resolves_failure_point_from_header_values', () => {
     expect(resolveFailurePointFromHeader(undefined)).toBe('NONE');
     expect(resolveFailurePointFromHeader('')).toBe('NONE');
@@ -142,6 +147,7 @@ describe('seed data integrity and failure injection mechanism', () => {
     expect(resolveFailurePointFromHeader('unknown_value')).toBe('NONE');
   });
 
+  // SRS: none, technical test
   it('test_resets_storage_to_clean_seed_dataset', () => {
     const initialCount = storage.listOrders().total;
 

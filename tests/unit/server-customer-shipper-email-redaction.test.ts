@@ -54,6 +54,7 @@ describe('Customer shipment shipperEmail redaction across HTTP and SSE', () => {
     sseManager.closeAll();
   });
 
+  // SRS: FR-28
   it('omits shipment.shipperEmail for Customer on GET /orders, GET /orders/:id, and GET /shipments/track/:code while keeping it for Admin and storage', async () => {
     const customerToken = await loginAs('cust@example.com', 'Password123!');
     const adminToken = await loginAs('admin@store.vn', 'Password123!');
@@ -104,6 +105,7 @@ describe('Customer shipment shipperEmail redaction across HTTP and SSE', () => {
     expect(defaultStorage.findOrderById('ord_1')?.shipment?.shipperEmail).toBe('shipper@store.vn');
   });
 
+  // SRS: FR-28, RT-1
   it('omits shipment.shipperEmail from order.status_changed SSE events sent to Customer while preserving it for Admin', () => {
     const customerUser: UserProfile = {
       id: 'usr_cust_1',

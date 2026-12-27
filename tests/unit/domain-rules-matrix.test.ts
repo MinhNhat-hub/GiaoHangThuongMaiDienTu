@@ -88,6 +88,7 @@ async function loginViaHttp(baseUrl: string, email: string, password = 'Password
 }
 
 describe('Domain validation and formatting rules', () => {
+  // SRS: FR-4, FR-56
   it('validates Vietnamese 10-digit phone numbers starting with zero', () => {
     expect(validateOrderRecipient(validRecipient({ recipientPhone: '0123456789' })).recipientPhone).toBeUndefined();
     expect(validateOrderRecipient(validRecipient({ recipientPhone: '0912345678' })).recipientPhone).toBeUndefined();
@@ -98,6 +99,7 @@ describe('Domain validation and formatting rules', () => {
     expect(validateOrderRecipient(validRecipient({ recipientPhone: '' })).recipientPhone).toBeDefined();
   });
 
+  // SRS: FR-2
   it('validates positive integer item quantities with no upper bound', () => {
     expect(validateOrderLines([{ productId: 'prod_1', quantity: '1' }]).quantityError).toBeUndefined();
     expect(validateOrderLines([{ productId: 'prod_1', quantity: '2' }]).quantityError).toBeUndefined();
@@ -109,12 +111,14 @@ describe('Domain validation and formatting rules', () => {
     expect(validateOrderLines([{ productId: 'prod_1', quantity: '' }]).quantityError).toBeDefined();
   });
 
+  // SRS: FR-6, FR-52
   it('treats empty and whitespace-only required text fields as missing', () => {
     expect(validateOrderRecipient(validRecipient({ recipientName: 'a' })).recipientName).toBeUndefined();
     expect(validateOrderRecipient(validRecipient({ recipientName: '' })).recipientName).toBeDefined();
     expect(validateOrderRecipient(validRecipient({ recipientName: '   ' })).recipientName).toBeDefined();
   });
 
+  // SRS: FR-1, FR-6
   it('validates non-empty order product lines without duplicate products', () => {
     expect(validateOrderLines([{ productId: 'prod_1', quantity: '1' }]).productError).toBeUndefined();
     expect(
@@ -132,6 +136,7 @@ describe('Domain validation and formatting rules', () => {
     ).toBeDefined();
   });
 
+  // SRS: DI-2, section 4.2
   it('enforces maximum character lengths for name, email, address, and free-text notes', () => {
     expect(validateRegisterInput(validRegister({ fullName: 'a'.repeat(100) })).fullName).toBeUndefined();
     expect(validateRegisterInput(validRegister({ fullName: 'a'.repeat(101) })).fullName).toBeDefined();
@@ -162,6 +167,7 @@ describe('Domain validation and formatting rules', () => {
     ).toBeDefined();
   });
 
+  // SRS: FR-53
   it('validates email addresses using standard HTML email syntax', () => {
     expect(validateRegisterInput(validRegister({ email: 'an@gmail.com' })).email).toBeUndefined();
     expect(validateRegisterInput(validRegister({ email: 'an@localhost' })).email).toBeUndefined();
@@ -170,6 +176,7 @@ describe('Domain validation and formatting rules', () => {
     expect(validateRegisterInput(validRegister({ email: 'an @gmail.com' })).email).toBeDefined();
   });
 
+  // SRS: FR-54, FR-58
   it('matches account emails case-insensitively after trimming surrounding whitespace', () => {
     const storage = new AppStorage();
     storage.reset();
@@ -186,6 +193,7 @@ describe('Domain validation and formatting rules', () => {
     expect(storage.findUserByEmail('an2@gmail.com')).toBeUndefined();
   });
 
+  // SRS: FR-55
   it('validates password length boundaries and allows spaces and special characters', () => {
     expect(validateRegisterInput(validRegister({ password: 'a'.repeat(8) })).password).toBeUndefined();
     expect(validateRegisterInput(validRegister({ password: 'a'.repeat(64) })).password).toBeUndefined();
@@ -194,6 +202,7 @@ describe('Domain validation and formatting rules', () => {
     expect(validateRegisterInput(validRegister({ password: 'Ab 1#x!y' })).password).toBeUndefined();
   });
 
+  // SRS: FR-27
   it('sorts status history entries chronologically from oldest to newest', () => {
     const entryA: StatusHistoryEntry = {
       id: 'h1',
@@ -221,6 +230,7 @@ describe('Domain validation and formatting rules', () => {
     expect(sortStatusHistoryAsc([entryA, entryB, entryC]).map((e) => e.id)).toEqual(['h1', 'h2', 'h3']);
   });
 
+  // SRS: section 4.2
   it('formats UTC timestamps to dd/MM/yyyy HH:mm in Vietnam timezone', () => {
     expect(formatDateTimeVi('2026-11-13T00:30:00Z')).toBe('13/11/2026 07:30');
     expect(formatDateTimeVi('2026-12-31T17:00:00Z')).toBe('01/01/2027 00:00');
@@ -242,6 +252,7 @@ describe('Domain business rules and state transitions', () => {
     customer = storage.findUserByEmail('cust@example.com')!;
   });
 
+  // SRS: FR-32, BR-04, 5.0.E3
   it('enforces allowed return reasons and requires non-blank description for other', () => {
     const createDelivered = () => {
       const ord = prepareDeliveringOrder(storage, customer, admin, shipper);
@@ -272,6 +283,7 @@ describe('Domain business rules and state transitions', () => {
     ).toThrow();
   });
 
+  // SRS: FR-30, FR-31, BR-02, BR-03, 5.0.E1, 5.0.E2, 5.0.E4
   it('enforces return eligibility by delivery status, 15-day minute boundary, and single-request limit', () => {
     const deliveredAt = new Date('2026-11-01T10:00:00Z');
     const fifteenDaysMs = 15 * 24 * 60 * 60 * 1000;
@@ -303,6 +315,7 @@ describe('Domain business rules and state transitions', () => {
     ).toThrow();
   });
 
+  // SRS: FR-33, FR-36, FR-37, FR-39, FR-40, BR-01 (R1 to R4)
   it('enforces return request status transitions and rejects invalid transitions', () => {
     const makePendingReturn = (): ReturnRequest => {
       const ord = storage.updateShipmentStatus(
@@ -329,6 +342,7 @@ describe('Domain business rules and state transitions', () => {
     expect(() => storage.completeReturn(reqSkip.id)).toThrow();
   });
 
+  // SRS: FR-38, BR-05 (T11, T12)
   it('maps approved return reasons to target order statuses', () => {
     const approveWithReason = (
       reason: 'DAMAGED_OR_DEFECTIVE' | 'ITEM_NOT_RECEIVED' | 'OTHER',
@@ -349,6 +363,7 @@ describe('Domain business rules and state transitions', () => {
     expect(approveWithReason('OTHER', 'Wrong size')).toBe('DELIVERED');
   });
 
+  // SRS: FR-23, FR-41, FR-43
   it('enforces issue reporting only on delivering orders and updates order status accordingly', () => {
     const ordDamaged = prepareDeliveringOrder(storage, customer, admin, shipper);
     storage.reportIssue(ordDamaged.id, { issueType: 'DAMAGED', notes: 'Damaged' }, shipper);
@@ -386,6 +401,7 @@ describe('Domain business rules and state transitions', () => {
     ).toThrow();
   });
 
+  // SRS: FR-37, FR-50
   it('requires non-blank text for return rejection reasons and issue resolution notes', () => {
     const ord = storage.updateShipmentStatus(
       prepareDeliveringOrder(storage, customer, admin, shipper).id,
@@ -406,6 +422,7 @@ describe('Domain business rules and state transitions', () => {
     expect(storage.resolveIssue(issue.id, { resolutionNotes: 'Không đủ điều kiện' }, admin).resolved).toBe(true);
   });
 
+  // SRS: FR-50, BR-06
   it('enforces issue resolution eligibility across failed-delivery thresholds and incident types', () => {
     const threeFails = prepareFailedDeliveries(storage, customer, admin, shipper, 3);
     expect(() =>
@@ -469,6 +486,7 @@ describe('HTTP order transitions, failed delivery thresholds, and role permissio
     customer2Token = await loginViaHttp(baseUrl, 'cust2@example.com');
   });
 
+  // SRS: FR-23, BR-01 (T1 to T8, T10)
   it('verifies all allowed order transitions and rejects invalid transitions over storage and HTTP', async () => {
     const admin = defaultStorage.findUserByEmail('admin@store.vn')!;
     const shipper = defaultStorage.findUserByEmail('shipper@store.vn')!;
@@ -523,6 +541,7 @@ describe('HTTP order transitions, failed delivery thresholds, and role permissio
     expect(() => defaultStorage.updateShipmentStatus(lostOrder.id, 'CONFIRM_DELIVERED', shipper)).toThrow();
   });
 
+  // SRS: FR-22, FR-45, BR-06, 7.0.E1 (T6, T7)
   it('enforces the three-attempt threshold for redelivery versus return-to-seller', async () => {
     const admin = defaultStorage.findUserByEmail('admin@store.vn')!;
     const shipper = defaultStorage.findUserByEmail('shipper@store.vn')!;
@@ -556,6 +575,7 @@ describe('HTTP order transitions, failed delivery thresholds, and role permissio
     expect(validReturn.status).toBe(200);
   });
 
+  // SRS: SEC-2, SEC-3, SEC-4, SEC-5, SEC-6, SEC-7, SEC-8
   it('enforces role and ownership permissions across orders, shipments, returns, and issues', async () => {
     const ownOrderRes = await fetch(`${baseUrl}/orders`, {
       method: 'POST',

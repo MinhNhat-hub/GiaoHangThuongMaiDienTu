@@ -49,6 +49,7 @@ describe('OrderDetailPage return request button visibility', () => {
     vi.restoreAllMocks();
   });
 
+  // SRS: FR-30, BR-02, 5.0.E1
   it.each<OrderStatusCode>(['RETURNED_TO_SELLER', 'DAMAGED', 'LOST'])(
     'hides return request button for terminal status %s',
     async (status) => {
@@ -67,6 +68,7 @@ describe('OrderDetailPage return request button visibility', () => {
     }
   );
 
+  // SRS: 5.0.E1
   it.each<OrderStatusCode>([
     'PENDING_CONFIRMATION',
     'WAITING_PICKUP',
