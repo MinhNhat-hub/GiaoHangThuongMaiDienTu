@@ -135,7 +135,7 @@ Dẫn chiếu cả nhóm đổi thành dải mã:
 
 ## 5. Đổi số mục và số hình ở SRS 1.3 (27/12/2026)
 
-Mọi mã giữ nguyên. Nội dung FR-13 và UI-1 có sửa lời; DI-2 đổi "cột Độ dài" thành "cột Length" theo tên cột ở mục 4.2. Bản ghi cũ và tài liệu ghi rõ dựa trên SRS 1.2 trở về trước (workbook, Lab, Issue, PR) vẫn dùng số cũ; bảng này dùng để tra.
+Mọi mã giữ nguyên. Nội dung FR-13 và UI-1 có sửa lời; DI-2 đổi "cột Độ dài" thành "cột Length" theo tên cột ở mục 4.2. Bản ghi cũ và tài liệu ghi rõ dựa trên SRS 1.2 trở về trước (workbook, Lab, Issue, PR) vẫn dùng số cũ; bảng này dùng để tra. SRS 1.2 giữ nguyên ở `docs/srs/`.
 
 | SRS 1.2 (`docs/srs/SRS.md`) | Từ SRS 1.3 |
 |---|---|
@@ -149,4 +149,4 @@ Mọi mã giữ nguyên. Nội dung FR-13 và UI-1 có sửa lời; DI-2 đổi 
 | §6.3 Độ bền vững | §6.6 |
 | §7 Quy tắc nghiệp vụ | `business-rules.md` |
 | Phụ lục C Danh sách vấn đề mở | Mục 9 của `srs_id_index.md` |
-| `docs/srs/source/` | Đã bỏ |
+| `docs/srs/source/` | Không có bản chia chương |

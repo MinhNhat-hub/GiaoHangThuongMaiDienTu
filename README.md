@@ -15,6 +15,7 @@ Xem `MEMBERS.md`. Phân công công việc ở `docs/plan/04_backlog_assignment.
 ## Cấu trúc kho
 
 ```
+docs/srs/         SRS 1.2, bản cũ giữ để tra cứu, không sửa; bản đang dùng là docs/requirements/srs.md
 docs/requirements/ yêu cầu theo bộ mẫu COS, mỗi tài liệu có .md (bản gốc) và .docx (xuất từ .md, chỉ để đọc và nộp): SRS (srs), Use Case (use-cases), Vision and Scope (vision-and-scope), Business Rules (business-rules); bản gộp FR/NFR/BR lập từ SRS và Business Rules (fr-nfr-br); nguồn của từng ID (srs_id_index.md), lịch sử đổi ID và đối chiếu số mục cũ (srs_id_changes.md), sơ đồ draw.io (diagrams/)
 docs/plan/        kế hoạch SRS, Test Plan, phân công theo backlog
 docs/test-plan/   Test Plan: test_plan.md (bản gốc), TestPlan.docx (xuất từ test_plan.md, chỉ để đọc và nộp)
