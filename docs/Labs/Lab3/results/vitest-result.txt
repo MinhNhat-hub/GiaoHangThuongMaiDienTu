@@ -6,19 +6,127 @@ Command: npx vitest run tests/unit/lab3 --reporter=verbose
 
  RUN  v2.1.9 <app source folder>
 
+ ✓ tests/unit/lab3/phone-format.test.ts > Function1 PhoneFormat > UTCID01: "0123456789" is valid
+ ✓ tests/unit/lab3/phone-format.test.ts > Function1 PhoneFormat > UTCID02: "0912345678" is valid
+ ✓ tests/unit/lab3/phone-format.test.ts > Function1 PhoneFormat > UTCID03: "012345678" with 9 digits is invalid
+ ✓ tests/unit/lab3/phone-format.test.ts > Function1 PhoneFormat > UTCID04: "01234567890" with 11 digits is invalid
+ ✓ tests/unit/lab3/phone-format.test.ts > Function1 PhoneFormat > UTCID05: "1912345678" not starting with 0 is invalid
+ ✓ tests/unit/lab3/phone-format.test.ts > Function1 PhoneFormat > UTCID06: "09123a5678" with a letter is invalid
+ ✓ tests/unit/lab3/phone-format.test.ts > Function1 PhoneFormat > UTCID07: an empty phone number is invalid
+ ✓ tests/unit/lab3/quantity.test.ts > Function2 Quantity > UTCID01: 1 is valid
+ ✓ tests/unit/lab3/quantity.test.ts > Function2 Quantity > UTCID02: 2 is valid
+ ✓ tests/unit/lab3/quantity.test.ts > Function2 Quantity > UTCID03: 1000 is valid
+ ✓ tests/unit/lab3/quantity.test.ts > Function2 Quantity > UTCID04: 0 is invalid
+ ✓ tests/unit/lab3/quantity.test.ts > Function2 Quantity > UTCID05: -1 is invalid
+ ✓ tests/unit/lab3/quantity.test.ts > Function2 Quantity > UTCID06: 1.5 is invalid
+ ✓ tests/unit/lab3/quantity.test.ts > Function2 Quantity > UTCID07: "abc" is invalid
+ ✓ tests/unit/lab3/quantity.test.ts > Function2 Quantity > UTCID08: an empty quantity is invalid
+ ✓ tests/unit/lab3/required-text.test.ts > Function3 RequiredText > UTCID01: "a" is filled in
+ ✓ tests/unit/lab3/required-text.test.ts > Function3 RequiredText > UTCID02: an empty text is missing
+ ✓ tests/unit/lab3/required-text.test.ts > Function3 RequiredText > UTCID03: a text of three spaces is missing
+ ✓ tests/unit/lab3/order-lines.test.ts > Function4 OrderLines > UTCID01: one line is valid
+ ✓ tests/unit/lab3/order-lines.test.ts > Function4 OrderLines > UTCID02: two lines with different products are valid
+ ✓ tests/unit/lab3/order-lines.test.ts > Function4 OrderLines > UTCID03: an order without lines is invalid
+ ✓ tests/unit/lab3/order-lines.test.ts > Function4 OrderLines > UTCID04: two lines with the same product are invalid
+ ✓ tests/unit/lab3/max-length.test.ts > Function5 MaxLength > UTCID01: a full name of 100 characters is accepted
+ ✓ tests/unit/lab3/max-length.test.ts > Function5 MaxLength > UTCID02: a full name of 101 characters is refused with the limit
+ ✓ tests/unit/lab3/max-length.test.ts > Function5 MaxLength > UTCID03: an email of 254 characters is accepted
+ ✓ tests/unit/lab3/max-length.test.ts > Function5 MaxLength > UTCID04: an email of 255 characters is refused with the limit
+ ✓ tests/unit/lab3/max-length.test.ts > Function5 MaxLength > UTCID05: a delivery address of 255 characters is accepted
+ ✓ tests/unit/lab3/max-length.test.ts > Function5 MaxLength > UTCID06: a delivery address of 256 characters is refused with the limit
+ ✓ tests/unit/lab3/max-length.test.ts > Function5 MaxLength > UTCID07: a return description of 500 characters is accepted
+ ✓ tests/unit/lab3/max-length.test.ts > Function5 MaxLength > UTCID08: a return description of 501 characters is refused with the limit
  ✓ tests/unit/lab3/email-format.test.ts > Function6 EmailFormat > UTCID01: "an@gmail.com" is valid
  ✓ tests/unit/lab3/email-format.test.ts > Function6 EmailFormat > UTCID02: "an@localhost" is valid
  ✓ tests/unit/lab3/email-format.test.ts > Function6 EmailFormat > UTCID03: "angmail.com" is invalid
  ✓ tests/unit/lab3/email-format.test.ts > Function6 EmailFormat > UTCID04: "an@" is invalid
  ✓ tests/unit/lab3/email-format.test.ts > Function6 EmailFormat > UTCID05: "an @gmail.com" is invalid
+ ✓ tests/unit/lab3/email-match.test.ts > Function7 EmailMatch > UTCID01: "  An@Gmail.com " matches "an@gmail.com"
+ ✓ tests/unit/lab3/email-match.test.ts > Function7 EmailMatch > UTCID02: "AN@GMAIL.COM" matches "an@gmail.com"
+ ✓ tests/unit/lab3/email-match.test.ts > Function7 EmailMatch > UTCID03: "an2@gmail.com" does not match "an@gmail.com"
  ✓ tests/unit/lab3/password-length.test.ts > Function8 PasswordLength > UTCID01: 8 characters is valid
  ✓ tests/unit/lab3/password-length.test.ts > Function8 PasswordLength > UTCID02: 64 characters is valid
  ✓ tests/unit/lab3/password-length.test.ts > Function8 PasswordLength > UTCID03: 7 characters is invalid and names the length rule
  ✓ tests/unit/lab3/password-length.test.ts > Function8 PasswordLength > UTCID04: 65 characters is invalid and names the length rule
  ✓ tests/unit/lab3/password-length.test.ts > Function8 PasswordLength > UTCID05: "Ab 1#x!y" with a space and special characters is valid
+ ✓ tests/unit/lab3/return-reason.test.ts > Function9 ReturnReason > UTCID01: damaged or defective goods without a description is valid
+ ✓ tests/unit/lab3/return-reason.test.ts > Function9 ReturnReason > UTCID02: goods not received without a description is valid
+ ✓ tests/unit/lab3/return-reason.test.ts > Function9 ReturnReason > UTCID03: other reason with the description "a" is valid
+ ✓ tests/unit/lab3/return-reason.test.ts > Function9 ReturnReason > UTCID04: other reason with an empty description is invalid
+ ✓ tests/unit/lab3/return-reason.test.ts > Function9 ReturnReason > UTCID05: other reason with a description of three spaces is invalid
+ ✓ tests/unit/lab3/return-reason.test.ts > Function9 ReturnReason > UTCID06: a request without a reason is invalid
+ ✓ tests/unit/lab3/return-reason.test.ts > Function9 ReturnReason > UTCID07: a reason outside the list is invalid
+ ✓ tests/unit/lab3/return-eligibility.test.ts > Function10 ReturnEligibility > UTCID01: a request one minute before the 15-day limit is allowed
+ ✓ tests/unit/lab3/return-eligibility.test.ts > Function10 ReturnEligibility > UTCID02: a request exactly at the 15-day limit is allowed
+ ✓ tests/unit/lab3/return-eligibility.test.ts > Function10 ReturnEligibility > UTCID03: a request one minute after the 15-day limit is refused
+ ✓ tests/unit/lab3/return-eligibility.test.ts > Function10 ReturnEligibility > UTCID04: a request one hour after delivery is allowed
+ ✓ tests/unit/lab3/return-eligibility.test.ts > Function10 ReturnEligibility > UTCID05: a second request for the same order is refused
+ ✓ tests/unit/lab3/return-eligibility.test.ts > Function10 ReturnEligibility > UTCID06: a request for a delivering order is refused
+ ✓ tests/unit/lab3/return-eligibility.test.ts > Function10 ReturnEligibility > UTCID07: a request for a damaged order is refused
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID01: a new order starts waiting for confirmation
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID02: waiting for confirmation to waiting for pickup is allowed
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID03: waiting for pickup to delivering is allowed
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID04: delivering to delivered is allowed
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID05: delivering to failed delivery is allowed
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID06: failed delivery to delivering is allowed
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID07: failed delivery to returning is allowed
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID08: returning to returned to seller is allowed
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID09: delivering to damaged is allowed
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID10: delivering to lost is allowed
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID11: delivered to damaged is allowed through an approved return
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID12: delivered to lost is allowed through an approved return
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID13: waiting for confirmation to delivering is refused
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID14: delivered to delivering is refused
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID15: lost to delivered is refused
+ ✓ tests/unit/lab3/order-transition.test.ts > Function11 OrderTransition > UTCID16: waiting for pickup to failed delivery is refused
+ ✓ tests/unit/lab3/return-transition.test.ts > Function12 ReturnTransition > UTCID01: a new request starts waiting for approval
+ ✓ tests/unit/lab3/return-transition.test.ts > Function12 ReturnTransition > UTCID02: waiting for approval to accepted is allowed
+ ✓ tests/unit/lab3/return-transition.test.ts > Function12 ReturnTransition > UTCID03: waiting for approval to rejected is allowed
+ ✓ tests/unit/lab3/return-transition.test.ts > Function12 ReturnTransition > UTCID04: accepted to completed is allowed
+ ✓ tests/unit/lab3/return-transition.test.ts > Function12 ReturnTransition > UTCID05: rejected to accepted is refused
+ ✓ tests/unit/lab3/return-transition.test.ts > Function12 ReturnTransition > UTCID06: a completed request cannot go back to waiting for approval
+ ✓ tests/unit/lab3/return-transition.test.ts > Function12 ReturnTransition > UTCID07: waiting for approval to completed is refused
+ ✓ tests/unit/lab3/failed-delivery-limit.test.ts > Function13 FailedDeliveryLimit > UTCID01: after 1 failed delivery the order can be redelivered but not returned
+ ✓ tests/unit/lab3/failed-delivery-limit.test.ts > Function13 FailedDeliveryLimit > UTCID02: after 2 failed deliveries the order can be redelivered but not returned
+ ✓ tests/unit/lab3/failed-delivery-limit.test.ts > Function13 FailedDeliveryLimit > UTCID03: after 3 failed deliveries the order can be returned but not redelivered
+ ✓ tests/unit/lab3/return-approval-status.test.ts > Function14 ReturnApprovalStatus > UTCID01: damaged or defective goods move the order to damaged
+ ✓ tests/unit/lab3/return-approval-status.test.ts > Function14 ReturnApprovalStatus > UTCID02: goods not received move the order to lost
+ ✓ tests/unit/lab3/return-approval-status.test.ts > Function14 ReturnApprovalStatus > UTCID03: other reason keeps the order delivered
+ ✓ tests/unit/lab3/issue-report-status.test.ts > Function15 IssueReportStatus > UTCID01: damaged goods on a delivering order move it to damaged
+ ✓ tests/unit/lab3/issue-report-status.test.ts > Function15 IssueReportStatus > UTCID02: a failed delivery on a delivering order moves it to failed delivery
+ ✓ tests/unit/lab3/issue-report-status.test.ts > Function15 IssueReportStatus > UTCID03: lost goods on a delivering order move it to lost
+ ✓ tests/unit/lab3/issue-report-status.test.ts > Function15 IssueReportStatus > UTCID04: damaged goods on an order waiting for pickup is refused
+ ✓ tests/unit/lab3/issue-report-status.test.ts > Function15 IssueReportStatus > UTCID05: lost goods on a delivered order is refused
+ ✓ tests/unit/lab3/required-reason.test.ts > Function16 RequiredReason > UTCID01: "Không đủ điều kiện" is accepted
+ ✓ tests/unit/lab3/required-reason.test.ts > Function16 RequiredReason > UTCID02: an empty text is refused
+ ✓ tests/unit/lab3/required-reason.test.ts > Function16 RequiredReason > UTCID03: a text of three spaces is refused
+ ✓ tests/unit/lab3/resolve-allowed.test.ts > Function17 ResolveAllowed > UTCID01: 3 failed deliveries can be resolved once the order is returning
+ ✓ tests/unit/lab3/resolve-allowed.test.ts > Function17 ResolveAllowed > UTCID02: 3 failed deliveries cannot be resolved before the order is returning
+ ✓ tests/unit/lab3/resolve-allowed.test.ts > Function17 ResolveAllowed > UTCID03: 2 failed deliveries can be resolved
+ ✓ tests/unit/lab3/resolve-allowed.test.ts > Function17 ResolveAllowed > UTCID04: 1 failed delivery can be resolved while the order is delivering again
+ ✓ tests/unit/lab3/resolve-allowed.test.ts > Function17 ResolveAllowed > UTCID05: a damaged goods issue can be resolved
+ ✓ tests/unit/lab3/resolve-allowed.test.ts > Function17 ResolveAllowed > UTCID06: a lost goods issue can be resolved
+ ✓ tests/unit/lab3/history-order.test.ts > Function18 HistoryOrder > UTCID01: unordered entries are displayed from oldest to newest
+ ✓ tests/unit/lab3/history-order.test.ts > Function18 HistoryOrder > UTCID02: entries already in order keep their order
+ ✓ tests/unit/lab3/date-time-format.test.ts > Function19 DateTimeFormat > UTCID01: 2026-11-13T00:30Z is displayed as 13/11/2026 07:30
+ ✓ tests/unit/lab3/date-time-format.test.ts > Function19 DateTimeFormat > UTCID02: 2026-12-31T17:00Z is displayed as 01/01/2027 00:00
+ ✓ tests/unit/lab3/date-time-format.test.ts > Function19 DateTimeFormat > UTCID03: 2026-01-05T03:04Z is displayed as 05/01/2026 10:04
+ ✓ tests/unit/lab3/role-permission.test.ts > Function20 RolePermission > UTCID01: a customer creates an order in their own name
+ ✓ tests/unit/lab3/role-permission.test.ts > Function20 RolePermission > UTCID02: a customer cannot create an order in the name of another customer
+ ✓ tests/unit/lab3/role-permission.test.ts > Function20 RolePermission > UTCID03: a customer requests a return for their own order
+ ✓ tests/unit/lab3/role-permission.test.ts > Function20 RolePermission > UTCID04: a customer cannot request a return for the order of another customer
+ ✓ tests/unit/lab3/role-permission.test.ts > Function20 RolePermission > UTCID05: a shipper views an order assigned to them
+ ✓ tests/unit/lab3/role-permission.test.ts > Function20 RolePermission > UTCID06: a shipper cannot view an order assigned to another shipper
+ ✓ tests/unit/lab3/role-permission.test.ts > Function20 RolePermission > UTCID07: an admin creates a shipment and assigns a shipper
+ ✓ tests/unit/lab3/role-permission.test.ts > Function20 RolePermission > UTCID08: a shipper cannot create a shipment
+ ✓ tests/unit/lab3/role-permission.test.ts > Function20 RolePermission > UTCID09: an admin approves, rejects and completes return requests
+ ✓ tests/unit/lab3/role-permission.test.ts > Function20 RolePermission > UTCID10: a customer cannot review a return request
+ ✓ tests/unit/lab3/role-permission.test.ts > Function20 RolePermission > UTCID11: an admin resolves an issue
+ ✓ tests/unit/lab3/role-permission.test.ts > Function20 RolePermission > UTCID12: a shipper cannot resolve an issue
+ ✓ tests/unit/lab3/role-permission.test.ts > Function20 RolePermission > UTCID13: a shipper updates the status and reports an issue of an order assigned to them
+ ✓ tests/unit/lab3/role-permission.test.ts > Function20 RolePermission > UTCID14: a shipper cannot update or report an issue of an order assigned to another shipper
 
- Test Files  2 passed (2)
-      Tests  10 passed (10)
-   Start at  12:46:15
-   Duration  2.14s (transform 60ms, setup 513ms, collect 62ms, tests 5ms, environment 1.65s, prepare 375ms)
-
+ Test Files  20 passed (20)
+      Tests  119 passed (119)
+   Start at  14:28:58
+   Duration  5.90s (transform 813ms, setup 10.31s, collect 4.02s, tests 409ms, environment 30.49s, prepare 5.26s)
