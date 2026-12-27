@@ -1,10 +1,10 @@
 !title Đặc tả yêu cầu phần mềm
 !title cho
 !title Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử, phiên bản 1.0
-!byline Phiên bản 1.2
+!byline Phiên bản 1.3
 !byline Soạn bởi TV1
 !byline Nhóm 10 – SE113 Kiểm chứng phần mềm
-!byline 22/12/2026
+!byline 27/12/2026
 !pagebreak
 !toc
 !heading Revision History
@@ -22,5 +22,6 @@
 | TV1 | 20/12/2026 | Ghi rõ ở C-36 (Phụ lục C) mật khẩu được chuẩn hóa NFC trước khi đếm và trước khi băm; chưa sửa yêu cầu nào | 1.0.4 |
 | TV1 | 21/12/2026 | Ghi C-16 đến C-37 vào các mục liên quan và bỏ khỏi Phụ lục C; thêm Track.View.Shipper theo C-38 (Customer thấy họ tên, không thấy email Shipper); ghi C-39 vào Order.Create.Phone | 1.1 |
 | TV1 | 22/12/2026 | Đổi mã yêu cầu chức năng từ dạng Nhóm.Việc.ChiTiết sang FR-1 đến FR-59; không đổi nội dung yêu cầu nào | 1.2 |
+| TV1 | 27/12/2026 | Bổ sung theo SRS 1.3 ở tài liệu yêu cầu: FR-13, UI-1, bốn phần tử ở mục 4.2, mục 2.6, tài liệu tham khảo 20 và 21; Nhóm.Việc.ChiTiết là mã chính, kèm mã FR-x | 1.3 |
 
 !pagebreak

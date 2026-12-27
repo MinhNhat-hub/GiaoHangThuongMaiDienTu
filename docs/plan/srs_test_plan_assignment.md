@@ -76,7 +76,7 @@ Cách đưa vào SRS: **không viết thành tính năng riêng ở §3**, vì �
 
 ### 1.3 Làm việc trên .docx
 
-- SRS: `docs/srs/SRS.md` là bản gốc, sửa qua PR như mọi thay đổi khác. `SRS.docx` xuất từ `SRS.md`, chỉ để đọc và nộp; không sửa trực tiếp. Người khác góp ý trên PR.
+- SRS: `docs/requirements/srs.md` là bản gốc, sửa qua PR như mọi thay đổi khác. `srs.docx` xuất từ `srs.md`, chỉ để đọc và nộp; không sửa trực tiếp. Người khác góp ý trên PR.
 - Test Plan: TV2 viết bằng Markdown trong `docs/test-plan/` trước, qua PR như mọi thay đổi khác; bản cuối xuất ra `TestPlan.docx` để nộp. Người khác góp ý trên PR, không sửa thẳng.
 - Dùng style Heading 1/2/3 có sẵn của Word để mục lục tự sinh. Hình chèn kèm Caption ("Hình x").
 - Sơ đồ vẽ bằng draw.io, lưu file nguồn `.drawio` cạnh file docx để sau sửa lại được (DRY: mỗi sơ đồ chỉ có 1 nguồn).

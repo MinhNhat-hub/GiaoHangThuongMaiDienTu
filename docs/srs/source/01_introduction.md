@@ -78,5 +78,7 @@ Ngoài phạm vi phiên bản 1.0 (mã trong ngoặc là dòng backlog, xem [2])
 17. (S13) Quốc hội – Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, hiệu lực từ 01/01/2026. https://chinhphu.vn/?pageid=27160&docid=214590&classid=1&typegroupid=3
 18. use-cases.docx
 19. business-rules.docx
+20. vision-and-scope.docx
+21. Mockup giao diện A8 đến A16
 
 Các nguồn S1–S13 chỉ dùng để tham khảo nghiệp vụ và kỹ thuật. Mọi con số trong tài liệu là quyết định của nhóm; nguồn tham khảo của con số ghi ở cột Source của quy tắc nghiệp vụ (xem [19]) hoặc ở từ điển dữ liệu (xem mục 4.2).

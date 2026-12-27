@@ -4,7 +4,7 @@ Soạn bởi TV1
 
 Nhóm 10 – SE113 Kiểm chứng phần mềm
 
-22/12/2026
+27/12/2026
 
 ## Lịch sử sửa đổi
 
@@ -13,6 +13,7 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 | TV1 | 13/11/2026 | Bản đầu tiên | 1.0 |
 | TV1 | 21/12/2026 | Cập nhật theo SRS 1.1 (94 ID): sửa 27 TC, thêm 20 TC, viết lại mục 5 | 1.1 |
 | TV1 | 22/12/2026 | Đổi mã yêu cầu chức năng sang FR-1 đến FR-59 theo SRS 1.2; không đổi nội dung, số lượng hay kết quả TC | 1.2 |
+| TV1 | 27/12/2026 | Gộp với bản 1.3: ghi kỹ thuật bằng tên viết tắt theo ISTQB; tài liệu phủ SRS 1.3; không đổi nội dung, số lượng hay kết quả TC | 1.4 |
 
 ## 1 Giới thiệu
 
@@ -24,7 +25,7 @@ Người đọc gồm các thành viên nhóm (TV1 đến TV4) và giảng viên
 
 ### 1.2 Phạm vi
 
-Tài liệu phủ 94 ID của SRS 1.2 và tài liệu Use Case đi kèm: 59 yêu cầu chức năng, 13 ngoại lệ và 22 yêu cầu phi chức năng hoặc ràng buộc, đúng danh sách ở mục 2 của Test Plan. Mọi điều kiện, dữ liệu và kết quả mong đợi lấy từ SRS, không lấy từ mã nguồn. Khi SRS không nêu một kết quả, dòng test chỉ ghi phần SRS đã nêu và không đặt thêm quy tắc. TC kiểm các quyết định C-16 đến C-39 của nhóm: xem mục 5.
+Tài liệu phủ 94 ID của SRS 1.3 và tài liệu Use Case đi kèm: 59 yêu cầu chức năng, 13 ngoại lệ và 22 yêu cầu phi chức năng hoặc ràng buộc, đúng danh sách ở mục 2 của Test Plan. Mọi điều kiện, dữ liệu và kết quả mong đợi lấy từ SRS, không lấy từ mã nguồn. Khi SRS không nêu một kết quả, dòng test chỉ ghi phần SRS đã nêu và không đặt thêm quy tắc. TC kiểm các quyết định C-16 đến C-39 của nhóm: xem mục 5.
 
 ### 1.3 Tài liệu tham chiếu
 

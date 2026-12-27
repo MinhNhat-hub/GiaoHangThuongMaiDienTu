@@ -9,7 +9,7 @@
 | Dòng | Task (giữ nguyên tên trong backlog) | Giai đoạn | Người | Ghi chú |
 |---|---|---|---|---|
 | A4 | Requirement Analysis | 1 | TV1 | Phân tích yêu cầu để viết SRS; họp nhóm 29/10 |
-| A5 | Draw Use Case Diagram | 1 | TV1 | SRS Phụ lục A.1 |
+| A5 | Draw Use Case Diagram | 1 | TV1 | Use Case, Hình 1 |
 | A6 | Draw ERD | 1 | TV1 | SRS §4.1 |
 | A7 | Draw Class Diagram | 2 | TV4 | Thiết kế, không phải yêu cầu |
 | A8 | UI Mockup – Login Screen | 2 | TV3 |  |
@@ -21,7 +21,7 @@
 | A14 | UI Mockup – Return Request Screen | 2 | TV3 |  |
 | A15 | UI Mockup – Shipment Tracking Screen | 2 | TV3 |  |
 | A16 | UI Mockup – Shipper Delivery Screen | 2 | TV3 |  |
-| A17 | Define Shipment Status Flow | 1 | TV1 | SRS Phụ lục A.2 |
+| A17 | Define Shipment Status Flow | 1 | TV1 | SRS Phụ lục A |
 | A19 | Implement Register | 2 | TV3, TV4 | Auth |
 | A20 | Implement Login | 2 | TV3, TV4 | Auth |
 | A21 | Implement Logout | 2 | TV3, TV4 | Auth |
@@ -94,9 +94,9 @@ Backlog không có các việc sau, nhưng giai đoạn 1 phải làm.
 | Việc | Người |
 |---|---|
 | Viết Test Plan | TV2 |
-| Bảng Business Rules (`docs/requirements/business-rules.md`) | TV1 |
+| Bảng Business Rules (`business-rules.md`) | TV1 |
 | Thuật ngữ (SRS Phụ lục B) | TV1 |
-| Danh sách vấn đề mở (SRS Phụ lục C) | TV1 |
+| Danh sách vấn đề mở (`srs_id_index.md` mục 9) | TV1 |
 
 ## Số task mỗi người (phương án A, nhóm đã chọn)
 

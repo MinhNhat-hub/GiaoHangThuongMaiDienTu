@@ -6,7 +6,7 @@ Web riêng của một cửa hàng (không phải sàn nhiều người bán), p
 - **Admin**: tạo vận đơn, phân công Shipper, duyệt hoặc từ chối hoàn hàng, xử lý sự cố.
 - **Shipper**: lấy hàng, giao hàng, cập nhật trạng thái, báo sự cố.
 
-Trạng thái đơn cập nhật theo sự kiện trên màn hình đang mở, không cần tải lại trang. Chi tiết yêu cầu ở `docs/srs/`.
+Trạng thái đơn cập nhật theo sự kiện trên màn hình đang mở, không cần tải lại trang. Chi tiết yêu cầu ở `docs/requirements/`.
 
 ## Thành viên
 
@@ -15,8 +15,8 @@ Xem `MEMBERS.md`. Phân công công việc ở `docs/plan/04_backlog_assignment.
 ## Cấu trúc kho
 
 ```
-docs/srs/         SRS: SRS.md (bản gốc), SRS.docx (xuất từ SRS.md, chỉ để đọc và nộp), bản chia theo chương, giữ khớp với SRS.md (source/), nguồn của từng ID (source/00_id_index.md), sơ đồ draw.io (diagrams/)
-docs/requirements/ tài liệu theo mẫu COS (mỗi tài liệu có .md và .docx): use-cases.md và business-rules.md là bản gốc của Use Case và quy tắc nghiệp vụ; vision-and-scope.md; fr-nfr-br.md tổng hợp FR/NFR từ SRS.md và BR từ business-rules.md, hai tệp đó đổi thì lập lại
+docs/srs/         SRS với mã chính Nhóm.Việc.ChiTiết, cùng nội dung yêu cầu với bản gốc docs/requirements/srs.md
+docs/requirements/ yêu cầu theo bộ mẫu COS, mỗi tài liệu có .md (bản gốc) và .docx (xuất từ .md, chỉ để đọc và nộp): SRS (srs), Use Case (use-cases), Vision and Scope (vision-and-scope), Business Rules (business-rules); bản gộp FR/NFR/BR lập từ SRS và Business Rules (fr-nfr-br); nguồn của từng ID (srs_id_index.md), lịch sử đổi ID và đối chiếu số mục cũ (srs_id_changes.md), sơ đồ draw.io (diagrams/)
 docs/plan/        kế hoạch SRS, Test Plan, phân công theo backlog
 docs/test-plan/   Test Plan: test_plan.md (bản gốc), TestPlan.docx (xuất từ test_plan.md, chỉ để đọc và nộp)
 docs/testing/     Test Specification: test-specification.md (thiết kế test, nguồn của mọi test case), quy ước data-testid

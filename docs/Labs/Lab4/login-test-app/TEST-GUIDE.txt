@@ -3,15 +3,16 @@ HƯỚNG DẪN TỰ TEST MÀN HÌNH ĐĂNG NHẬP
 Giao diện: ứng dụng web phiên bản 1.0.0 (bản build ngày 20/11/2026), không sửa code.
 Gói này giữ bản cũ để xem lại lần chạy 20/11/2026 và Defect ID 1, không dùng để test ứng dụng hiện tại.
 
-Kết quả trong System Test Case.xls (15 test case, ngày 27/12/2026) chạy trên ứng dụng hiện tại.
-Để chạy lại các test case đó: ở thư mục mã nguồn ứng dụng (nhánh main), chạy "npm ci", rồi chạy
+Kết quả trong System Test Case.xls (443 test case, 7 module) chạy trên ứng dụng hiện tại; 15 test case của
+màn hình đăng nhập ở sheet ACC (TC-ACC-040 đến 050, 055 đến 057) và NFR (TC-NFR-038).
+Để chạy lại các test case đăng nhập: ở thư mục mã nguồn ứng dụng (nhánh main), chạy "npm ci", rồi chạy
 "npm run server" và "npm run dev" ở hai cửa sổ, mở http://localhost:5173.
 Customer A, Customer B và tài khoản an@gmail.com phải đăng ký trước; tắt server thì mất, phải đăng ký lại.
 
 ======================================================================
 1. CHẠY ỨNG DỤNG
 ======================================================================
-Cần: máy đã cài Node.js 18 trở lên (kiểm bằng lệnh: node -v; nếu chưa có thì cài bản LTS
+Cần: máy đã cài Node.js 20 trở lên (kiểm bằng lệnh: node -v; nếu chưa có thì cài bản LTS
 tại nodejs.org). Không cần npm install, không cần mạng.
 
 1. Mở thư mục login-test-app (trong repo: docs/Labs/Lab4/login-test-app).

@@ -2,9 +2,8 @@
 
 ## 5.1 User Interfaces
 
-- **UI-1:** Hệ thống phải cung cấp các màn hình: Đăng nhập, Đăng ký, Trang chủ Customer, Tạo đơn hàng, Chi tiết đơn hàng, Yêu cầu hoàn hàng, Theo dõi vận chuyển, Bảng điều khiển Admin, Màn hình giao hàng của Shipper.
+- **UI-1:** Hệ thống phải cung cấp các màn hình: Đăng nhập, Đăng ký, Trang chủ Customer, Tạo đơn hàng, Chi tiết đơn hàng, Yêu cầu hoàn hàng, Theo dõi vận chuyển, Bảng điều khiển Admin, Màn hình giao hàng của Shipper. Bố cục từng màn hình theo mockup [21].
 
-> [Ghi chú: Bố cục chi tiết của từng màn hình theo mockup ở giai đoạn 2.]
 
 ## 5.2 Software Interfaces
 

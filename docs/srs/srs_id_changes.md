@@ -143,3 +143,5 @@ Không ID nào đổi. SRS ghi lại mã Nhóm.Việc.ChiTiết ở mục 3, kè
 | 3.1.3, 3.2.3, 3.3.3 Yêu cầu chức năng | 3.1.2, 3.2.2, 3.3.2 |
 | 3.4.2.3 Yêu cầu chức năng | 3.4.2.2 |
 | 7 Quy tắc nghiệp vụ | `docs/requirements/business-rules.md` |
+
+Hình A.2 trong `docs/srs/SRS.md` là Hình 3 trong `docs/requirements/srs.md`; Hình A.1 là sơ đồ Use Case trong `docs/requirements/use-cases.md`.

@@ -30,7 +30,7 @@ Order.Done: Khi Customer xác nhận đơn, hệ thống phải làm các bướ
 .Store (FR-10): Hệ thống phải gán mã đơn hàng duy nhất và lưu đơn với trạng thái "Chờ xác nhận" (T1, xem Hình A.2). Nếu request tạo đơn gửi kèm trạng thái đích, hệ thống phải bỏ qua trạng thái đó.
 .History (FR-11): Hệ thống phải ghi bản ghi đầu tiên vào lịch sử trạng thái của đơn (xem FR-24).
 .Success (FR-12): Hệ thống phải hiển thị thông báo tạo đơn thành công kèm mã đơn hàng. Nếu đơn đã lưu mà trình duyệt không hiển thị được thông báo, hệ thống phải giữ đơn.
-.Failure (FR-13): Hệ thống phải hoàn tác (rollback) giao dịch nếu một bước bất kỳ của FR-10 đến FR-14 lỗi trước khi server trả kết quả.
+.Failure (FR-13): Hệ thống phải hoàn tác (rollback) giao dịch nếu một bước bất kỳ của FR-10 đến FR-12 lỗi trước khi server trả kết quả.
 .Reason (FR-14): Hệ thống phải báo Customer tạo đơn không thành công kèm lý do khi FR-13 xảy ra.
 ```
 

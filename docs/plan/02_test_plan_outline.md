@@ -18,7 +18,7 @@ Viết bằng tiếng Việt. Tên các loại kiểm thử giữ tiếng Anh nh
 | Trang bìa + Lịch sử sửa đổi | | Không |
 | **1 Giới thiệu** | (9) | |
 | 1.1 Mục đích | Mục đích và cách tổ chức tài liệu | Không |
-| 1.2 Thông tin nền | Tóm tắt dự án: trỏ tới SRS §1.3, không viết lại | Có |
+| 1.2 Thông tin nền | Tóm tắt dự án: trỏ tới Vision and Scope mục 2, không viết lại | Có |
 | 1.3 Tài liệu tham chiếu | SRS v1.0, slide Test Plan, backlog | Không |
 | 1.4 Phạm vi kiểm thử | Giai đoạn kiểm thử, loại kiểm thử (bảng ở mục 2), giả định, quản lý lỗi ("Plan defects") | Không |
 | 1.5 Ràng buộc | Môi trường, nhân lực, lịch, công cụ | Không |
@@ -88,7 +88,7 @@ Slide 15–25 có sẵn câu mẫu cho từng loại. Dịch ra, rồi gắn và
 - **Bảng này chính là ma trận truy vết**, không làm thêm bảng riêng (DRY).
 - Kỹ thuật thiết kế gợi ý theo tính năng:
   - Tạo đơn (3.1): phân vùng tương đương + giá trị biên cho các trường của form.
-  - Theo dõi và báo sự cố (3.2, 3.4.1): kiểm thử chuyển trạng thái trên Hình A.2, kể cả các bước chuyển **không hợp lệ** phải bị chặn (vd từ "Đã giao" quay về "Đang giao").
+  - Theo dõi và báo sự cố (3.2, 3.4): kiểm thử chuyển trạng thái trên Hình 3, kể cả các bước chuyển **không hợp lệ** phải bị chặn (vd từ "Đã giao" quay về "Đang giao").
   - Hoàn hàng và xử lý sự cố (3.3, 3.4.2): bảng quyết định cho điều kiện duyệt / xử lý.
 - Cột **Độ phức tạp** (Đơn giản / Trung bình / Phức tạp) dùng luôn cho ước lượng ở §5 (slide 31). Một bảng dùng cho 2 việc.
 

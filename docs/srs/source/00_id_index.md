@@ -1,4 +1,4 @@
-# Khung ID của SRS (cập nhật 22/12/2026)
+# Khung ID của SRS (cập nhật 27/12/2026)
 
 `docs/srs/SRS.md` là bản gốc của SRS; bản gốc của Use Case là `docs/requirements/use-cases.md` và của quy tắc nghiệp vụ là `docs/requirements/business-rules.md`. File này ghi **nguồn** của từng ID, trạng thái, BR và vấn đề mở trong SRS.md. Thêm, đổi hay bỏ ID trong SRS.md thì sửa file này và chương tương ứng trong `source/` trong cùng PR. Không tự thêm ID, trạng thái, BR hay con số khi chưa có nguồn. Bản đầu của file này là **danh sách ID gửi TV2** (mốc M1 31/10, kế hoạch mục 4).
 
@@ -145,7 +145,7 @@ Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung ph�
 | FR-10 | Gán mã đơn hàng duy nhất và lưu đơn với trạng thái `Chờ xác nhận` (Hình A.2); bỏ qua trạng thái đích gửi kèm request | 03 §4, T1; PL-C (C-33) |
 | FR-11 | Ghi bản ghi đầu tiên vào lịch sử trạng thái của đơn (xem FR-24) | 01 §3 |
 | FR-12 | Hiển thị thông báo tạo đơn thành công kèm mã đơn hàng; đơn đã lưu mà trình duyệt không hiển thị được thông báo thì giữ đơn | COS Order.Pay.OK; PL-C (C-35) |
-| FR-13 | Nếu bước nào của FR-10 đến FR-14 lỗi trước khi server trả kết quả: hoàn tác (rollback) giao dịch | 01 §4.1, COS Order.Done.Failure; PL-C (C-35) |
+| FR-13 | Nếu bước nào của FR-10 đến FR-12 lỗi trước khi server trả kết quả: hoàn tác (rollback) giao dịch | 01 §4.1, COS Order.Done.Failure; PL-C (C-35) |
 | FR-14 | Khi FR-13 xảy ra: báo Customer tạo đơn không thành công kèm lý do | 01 §4.1, COS Order.Done.Failure |
 
 ### 3.2 Theo dõi tình trạng vận chuyển — UC-02, UC-03, UC-04
@@ -244,7 +244,7 @@ Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung ph�
 | AS-5 | Cửa hàng đặt thời hạn lưu và xóa dữ liệu cá nhân theo Luật 91/2025/QH15; phiên bản 1.0 không có chức năng xóa dữ liệu cá nhân | S13, quyết định nhóm 11/11/2026 |
 | DI-1 | Bản ghi lịch sử trạng thái chỉ được thêm, không được sửa hay xóa. Thời hạn lưu: chưa có số liệu. Áp cho mọi kênh: giao diện không có chức năng sửa, xóa; server từ chối request sửa, xóa | 01 §1 (4.4); PL-C (C-31) |
 | DI-2 | Hệ thống từ chối lưu chuỗi do người dùng nhập dài hơn độ dài ở 4.2 và chỉ ra tất cả các trường vượt độ dài; không áp cho số điện thoại | Quyết định ngày 13/11/2026 (TV1); nhóm xác nhận qua review PR; PL-C (C-32, C-34, C-36) |
-| UI-1 | Có các màn hình: Đăng nhập, Đăng ký, Trang chủ Customer, Tạo đơn hàng, Chi tiết đơn hàng, Yêu cầu hoàn hàng, Theo dõi vận chuyển, Bảng điều khiển Admin, Màn hình giao hàng của Shipper. Bố cục chi tiết theo mockup ở giai đoạn 2 | A8–A16, KH 1.4 |
+| UI-1 | Có các màn hình: Đăng nhập, Đăng ký, Trang chủ Customer, Tạo đơn hàng, Chi tiết đơn hàng, Yêu cầu hoàn hàng, Theo dõi vận chuyển, Bảng điều khiển Admin, Màn hình giao hàng của Shipper. Bố cục từng màn hình theo mockup | A8–A16, KH 1.4 |
 | SI | Không có (không kết nối hệ thống ngoài; thông báo nằm trong ứng dụng, xem CI-1) | 01 §1 (5.2); PL-C (C-2) |
 | (5.3) | Không có giao diện phần cứng | 01 §1 (5.3) |
 | CI-1 | Thông báo trong ứng dụng cho Customer đang đăng nhập, ở bất kỳ màn hình nào, khi trạng thái đơn của Customer thay đổi; không lưu danh sách thông báo | A53, 01 §1 (5.4); PL-C (C-2) |
@@ -297,11 +297,11 @@ Dòng cuối §6: các thuộc tính chất lượng khác (hiệu năng, khả 
 | trạng thái đơn hàng | chuỗi | 9 giá trị ở mục 3a, chép từ Hình A.2 |
 | vận đơn | mã vận đơn + Shipper được phân công + thời điểm tạo vận đơn | |
 | lịch sử trạng thái | đơn hàng + người đổi + thời điểm + trạng thái cũ + trạng thái mới | Chỉ thêm (DI-1). Bản ghi đầu tiên: trạng thái cũ để trống |
-| yêu cầu hoàn hàng | mã yêu cầu + đơn hàng + lý do hoàn hàng + mô tả lý do + trạng thái yêu cầu hoàn hàng + thời điểm gửi + lý do từ chối | Lý do từ chối bắt buộc khi bị từ chối (PL-C, C-6). Mỗi đơn tối đa 1 yêu cầu (PL-C, C-12) |
+| yêu cầu hoàn hàng | mã yêu cầu + đơn hàng + lý do hoàn hàng + 0:1{mô tả lý do} + trạng thái yêu cầu hoàn hàng + thời điểm gửi + 0:1{lý do từ chối} | Lý do từ chối bắt buộc khi bị từ chối (PL-C, C-6). Mỗi đơn tối đa 1 yêu cầu (PL-C, C-12) |
 | lý do hoàn hàng | chuỗi | Giá trị ở BR-04 |
 | mô tả lý do | chuỗi | Bắt buộc khi lý do là "Khác" (PL-C, C-5) |
 | trạng thái yêu cầu hoàn hàng | chuỗi | 4 giá trị ở mục 3b, chép từ Hình A.2 |
-| sự cố | mã sự cố + đơn hàng + loại sự cố + người báo + thời điểm báo + kết quả xử lý | |
+| sự cố | mã sự cố + đơn hàng + loại sự cố + người báo + thời điểm báo + 0:1{kết quả xử lý} | |
 | loại sự cố | chuỗi | Hàng hỏng, Giao không thành công, Thất lạc |
 | kết quả xử lý | chuỗi do Admin nhập | BR-07. Bắt buộc, không rỗng (PL-C, C-14) |
 | số lần giao không thành công | số nguyên, tính ra, không lưu | Theo BR-06 |
