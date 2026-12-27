@@ -1,6 +1,6 @@
 # Kế hoạch kiểm thử cho Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử, phiên bản 1.0
 
-Phiên bản 1.5
+Phiên bản 1.3
 
 Soạn bởi TV2
 
@@ -16,7 +16,6 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 | TV1 | 13/11/2026 | Đồng bộ với SRS 1.0 (93 ID, bỏ TBD); đổi mẫu sang Lab1, Lab2; phân công test theo module; thêm module ACC, BCT | 1.1 |
 | TV1, TV2 | 22/12/2026 | Đồng bộ với SRS 1.1 và 1.2 (94 ID, mã FR-1 đến FR-59, Use Case và quy tắc nghiệp vụ ở file riêng); ghi server, mockup, công cụ và cách lưu dữ liệu; ước lượng công Test execution; đổi đề mục và tên trường trong bảng sang tiếng Anh như bộ mẫu COS; trình bày Test Strategy thành bảng; gộp sản phẩm bàn giao thành TP, TC, TR; bỏ một rủi ro về lịch | 1.2 |
 | TV2 | 27/12/2026 | Cập nhật các ngày của Test Report: Test execution kết thúc 24/12/2026, Test evaluation từ 24/12/2026 đến 25/12/2026 | 1.3 |
-| TV1 | 27/12/2026 | Gộp với bản 1.4: giữ bản viết gọn, đổi số phiên bản; không đổi phạm vi, kỹ thuật hay ước lượng | 1.5 |
 
 ## 1. Introduction
 
