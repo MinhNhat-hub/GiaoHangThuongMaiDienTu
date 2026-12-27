@@ -1,23 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Manrope, Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="heroGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#175241"/>
+      <stop offset="55%" stop-color="#124637"/>
+      <stop offset="100%" stop-color="#0D3B2E"/>
+    </linearGradient>
+  </defs>
+
   <rect width="960" height="600" fill="#F3FAF5"/>
-  <rect x="260" y="64" width="440" height="472" rx="20" fill="#FFFFFF" stroke="#6B8679" stroke-opacity="0.25"/>
-  <rect x="444" y="96" width="72" height="28" rx="8" fill="#0D3B2E"/>
-  <text x="480" y="115" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">GHC</text>
-  <text x="480" y="156" text-anchor="middle" fill="#0D3B2E" font-size="24" font-weight="700">Đăng nhập</text>
-  <text x="480" y="180" text-anchor="middle" fill="#6B8679" font-size="12">Hệ thống Quản lý Dịch vụ Giao hàng TMĐT</text>
 
-  <text x="300" y="226" fill="#0D3B2E" font-size="12" font-weight="600">EMAIL</text>
-  <rect x="300" y="236" width="360" height="44" rx="12" fill="#FFFFFF" stroke="#6B8679" stroke-opacity="0.4"/>
-  <text x="316" y="263" fill="#6B8679" font-size="13">customer@example.com</text>
+  <rect x="0" y="0" width="960" height="44" fill="#FFFFFF"/>
+  <line x1="0" y1="44" x2="960" y2="44" stroke="#6B8679" stroke-opacity="0.2"/>
+  <rect x="24" y="10" width="44" height="24" rx="6" fill="#0D3B2E"/>
+  <text x="46" y="26" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">GHC</text>
+  <text x="78" y="26" fill="#0D3B2E" font-size="13" font-weight="700">Giao Hàng TMĐT</text>
+  <text x="936" y="26" text-anchor="end" fill="#6B8679" font-size="11">Cần hỗ trợ? <tspan fill="#0D3B2E" font-weight="700">Hotline Vận hành</tspan></text>
 
-  <text x="300" y="310" fill="#0D3B2E" font-size="12" font-weight="600">MẬT KHẨU</text>
-  <rect x="300" y="320" width="360" height="44" rx="12" fill="#FFFFFF" stroke="#6B8679" stroke-opacity="0.4"/>
-  <text x="316" y="347" fill="#6B8679" font-size="13">••••••••••••</text>
+  <rect x="0" y="44" width="460" height="518" fill="url(#heroGrad)"/>
+  <circle cx="380" cy="140" r="110" fill="#28C76F" fill-opacity="0.10"/>
+  <circle cx="95" cy="240" r="85" fill="#FFFFFF" fill-opacity="0.06"/>
+  <rect x="130" y="128" width="200" height="140" rx="16" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+  <text x="230" y="204" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.72" font-size="13" font-weight="600">Ảnh minh họa giao hàng</text>
+  <text x="40" y="410" fill="#FFFFFF" font-size="22" font-weight="800">Giao nhận nhanh chóng,</text>
+  <text x="40" y="438" fill="#FFFFFF" font-size="22" font-weight="800">tận tâm đến từng chặng đường</text>
+  <text x="40" y="468" fill="#FFFFFF" fill-opacity="0.88" font-size="12">Hệ thống quản lý dịch vụ giao hàng thông minh, cập nhật</text>
+  <text x="40" y="486" fill="#FFFFFF" fill-opacity="0.88" font-size="12">tình trạng lộ trình tức thời và hỗ trợ xử lý sự cố chuẩn xác.</text>
 
-  <rect x="300" y="392" width="360" height="46" rx="12" fill="#28C76F"/>
-  <text x="480" y="420" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">Đăng nhập</text>
+  <rect x="520" y="84" width="380" height="436" rx="20" fill="#FFFFFF" stroke="#6B8679" stroke-opacity="0.25"/>
+  <rect x="680" y="110" width="60" height="28" rx="8" fill="#0D3B2E"/>
+  <text x="710" y="129" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">GHC</text>
+  <text x="710" y="168" text-anchor="middle" fill="#0D3B2E" font-size="22" font-weight="700">Đăng nhập</text>
+  <text x="710" y="190" text-anchor="middle" fill="#6B8679" font-size="11.5">Nhập email và mật khẩu để truy cập hệ thống</text>
 
-  <line x1="300" y1="466" x2="660" y2="466" stroke="#6B8679" stroke-opacity="0.2"/>
-  <text x="480" y="498" text-anchor="middle" fill="#6B8679" font-size="12">Chưa có tài khoản Customer? <tspan fill="#28C76F" font-weight="700" text-decoration="underline">Đăng ký ngay</tspan></text>
-  <text x="480" y="576" text-anchor="middle" fill="#6B8679" font-size="11">Mockup A8 — Đăng nhập (/login)</text>
+  <text x="556" y="232" fill="#6B8679" font-size="11" font-weight="700">EMAIL</text>
+  <rect x="556" y="242" width="308" height="42" rx="11" fill="#FFFFFF" stroke="#6B8679" stroke-opacity="0.35"/>
+  <text x="572" y="268" fill="#6B8679" fill-opacity="0.75" font-size="12.5">name@example.com</text>
+
+  <text x="556" y="312" fill="#6B8679" font-size="11" font-weight="700">MẬT KHẨU</text>
+  <rect x="556" y="322" width="308" height="42" rx="11" fill="#FFFFFF" stroke="#6B8679" stroke-opacity="0.35"/>
+  <text x="572" y="348" fill="#6B8679" fill-opacity="0.75" font-size="12.5">Nhập mật khẩu...</text>
+  <circle cx="842" cy="343" r="6" fill="none" stroke="#6B8679" stroke-width="1.5"/>
+
+  <rect x="556" y="388" width="308" height="44" rx="11" fill="#28C76F"/>
+  <text x="710" y="415" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">Đăng nhập</text>
+
+  <line x1="556" y1="456" x2="864" y2="456" stroke="#6B8679" stroke-opacity="0.2"/>
+  <text x="710" y="486" text-anchor="middle" fill="#6B8679" font-size="12">Chưa có tài khoản? <tspan fill="#28C76F" font-weight="700">Đăng ký</tspan></text>
+
+  <rect x="0" y="562" width="960" height="38" fill="#FFFFFF"/>
+  <line x1="0" y1="562" x2="960" y2="562" stroke="#6B8679" stroke-opacity="0.2"/>
+  <text x="24" y="585" fill="#6B8679" font-size="10.5">© 2026 Hệ thống Quản lý Dịch vụ Giao hàng TMĐT.</text>
+  <text x="936" y="585" text-anchor="end" fill="#6B8679" font-size="10.5">Hỗ trợ kỹ thuật  •  Điều khoản dịch vụ  •  Bảo mật thông tin</text>
 </svg>
