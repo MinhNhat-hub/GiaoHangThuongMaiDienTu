@@ -1,6 +1,6 @@
 # Tài liệu Tầm nhìn và Phạm vi (Vision and Scope) cho Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử, phiên bản 1.0
 
-Phiên bản 1.0 nháp 1
+Phiên bản 1.0
 
 Soạn bởi TV1
 
@@ -13,6 +13,7 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 | **Tên** | **Ngày** | **Lý do thay đổi** | **Phiên bản** |
 |---|---|---|---|
 | TV1 | 27/12/2026 | Bản nháp đầu tiên, lập từ SRS phiên bản 1.2 | 1.0 nháp 1 |
+| TV1 | 27/12/2026 | Sửa theo góp ý ở PR #144 | 1.0 |
 
 ## 1 Yêu cầu nghiệp vụ
 
@@ -83,7 +84,7 @@ Dành cho người mua hàng của một cửa hàng và nhân viên của cửa
 
 **AS-4:** Thanh toán nằm ngoài hệ thống (xem BR-07).
 
-**AS-5:** Cửa hàng chịu trách nhiệm đặt thời hạn lưu và việc xóa dữ liệu cá nhân của người dùng (họ tên, email, số điện thoại, địa chỉ giao) theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (xem S13 ở mục 1.4). Phiên bản 1.0 không có chức năng xóa dữ liệu cá nhân.
+**AS-5:** Cửa hàng chịu trách nhiệm đặt thời hạn lưu và việc xóa dữ liệu cá nhân của người dùng (họ tên, email, số điện thoại, địa chỉ giao) theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (xem S13 ở SRS §1.4). Phiên bản 1.0 không có chức năng xóa dữ liệu cá nhân.
 
 Phiên bản này không có phụ thuộc bên ngoài (xem 5.2).
 

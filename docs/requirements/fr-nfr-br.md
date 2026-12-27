@@ -1,6 +1,6 @@
 # Yêu cầu chức năng, Yêu cầu phi chức năng và Quy tắc nghiệp vụ cho Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử, phiên bản 1.0
 
-Phiên bản 1.0 nháp 1
+Phiên bản 1.0
 
 Soạn bởi TV1
 
@@ -13,6 +13,7 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 | **Tên** | **Ngày** | **Lý do thay đổi** | **Phiên bản** |
 |---|---|---|---|
 | TV1 | 27/12/2026 | Bản nháp đầu tiên, lập từ SRS phiên bản 1.2 | 1.0 nháp 1 |
+| TV1 | 27/12/2026 | Chốt phiên bản 1.0 sau khi nhóm duyệt PR #144 | 1.0 |
 
 ## 1 Yêu cầu chức năng
 
