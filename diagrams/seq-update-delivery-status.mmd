@@ -29,7 +29,7 @@ sequenceDiagram
 
   else Action: Report Delivery Issue (e.g. Failed Delivery, Damaged)
     Shipper->>ShipmentService: reportDeliveryIssue(orderId, "FAILED_DELIVERY", notes)
-    Note over ShipmentService: Verify order status is DELIVERING (Issue.Report.Status)
+    Note over ShipmentService: Verify order status is DELIVERING (FR-43)
     ShipmentService->>ShipmentService: storeIssueAndCountFailedAttempts(orderId)
     ShipmentService->>Order: updateStatus("DELIVERY_FAILED", shipperId)
     ShipmentService->>NotificationService: publishOrderStatusChanged(orderId, "DELIVERING", "DELIVERY_FAILED")

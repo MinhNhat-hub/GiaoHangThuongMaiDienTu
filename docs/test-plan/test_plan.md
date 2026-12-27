@@ -4,7 +4,7 @@ Soạn bởi TV2
 
 Nhóm 10 – SE113 Kiểm chứng phần mềm
 
-26/12/2026
+27/12/2026
 
 ## Lịch sử sửa đổi
 
@@ -14,6 +14,7 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 | TV1 | 13/11/2026 | Đồng bộ với SRS 1.0 (93 ID, bỏ TBD); đổi mẫu sang Lab1, Lab2; phân công test theo module; thêm module ACC, BCT | 1.1 |
 | TV2 | 18/12/2026 | Ghi server, mockup và công cụ đang dùng; chốt lưu dữ liệu trong bộ nhớ; đóng mốc Test design, ước lượng công Test execution | 1.1 |
 | TV1 | 26/12/2026 | Đồng bộ với SRS 1.1 (94 ID, thêm `Track.View.Shipper`) và Test Specification 1.1; ghi kỹ thuật cho các quyết định C-16 đến C-39 | 1.2 |
+| TV1 | 27/12/2026 | Đổi mã yêu cầu chức năng sang FR-1 đến FR-59 theo SRS 1.2; không đổi phạm vi, kỹ thuật hay ước lượng | 1.3 |
 
 ## 1 Giới thiệu
 
@@ -27,15 +28,15 @@ Tài liệu gồm sáu mục theo cấu trúc của slide Test Plan (tài liệu
 
 ### 1.2 Thông tin nền
 
-Tóm tắt dự án, các vai trò người dùng và 4 tính năng của phiên bản 1.0 nằm ở SRS §1.3, tài liệu này không viết lại. Test Plan dựa trên bản SRS 1.1 ngày 26/12/2026. Bản 1.1 có 94 ID: 93 ID của bản 1.0 và `Track.View.Shipper`; các quyết định C-16 đến C-39 đã ghi vào yêu cầu liên quan.
+Tóm tắt dự án, các vai trò người dùng và 4 tính năng của phiên bản 1.0 nằm ở SRS §1.3, tài liệu này không viết lại. Test Plan dựa trên bản SRS 1.2 ngày 27/12/2026. Bản 1.2 có 94 ID như bản 1.1 và đổi mã yêu cầu chức năng sang FR-1 đến FR-59; các quyết định C-16 đến C-39 đã ghi vào yêu cầu liên quan.
 
 ### 1.3 Tài liệu tham chiếu
 
-1. Nhóm 10. Đặc tả yêu cầu phần mềm (SRS) v1.1, `docs/srs/SRS.md`. Nguồn của mọi ID ở §2.
+1. Nhóm 10. Đặc tả yêu cầu phần mềm (SRS) v1.2, `docs/srs/SRS.md`. Nguồn của mọi ID ở §2.
 2. Giảng viên. Test Plan, slide bài giảng môn SE113 (`4_Test-Plan_v1.0.pdf`), cập nhật 03/2014. Đây là tài liệu [4] của SRS và là nguồn của cấu trúc sáu mục.
 3. Nhóm 10. Backlog dự án (`BackLogPlan.xlsx`) và bản phân công theo backlog, `docs/plan/04_backlog_assignment.md`.
 4. Giảng viên. Mẫu `Template_Test Case.xls` (Lab1), dùng cho test case hệ thống, và mẫu `Template_Unit Test Case.xls` (Lab2), dùng cho unit test case.
-5. Nhóm 10. Test Specification 1.1, `docs/testing/test-specification.md`. Nguồn của mọi test case và của bảng giá trị biên.
+5. Nhóm 10. Test Specification 1.2, `docs/testing/test-specification.md`. Nguồn của mọi test case và của bảng giá trị biên.
 
 ### 1.4 Phạm vi kiểm thử
 
@@ -88,7 +89,7 @@ Tóm tắt dự án, các vai trò người dùng và 4 tính năng của phiên
 |---|---|---|
 | Bộ Playwright còn ca hỏng khi chạy trên hệ thống đã ghép | Lỗi ở chỗ nối giữa giao diện và server chỉ lộ khi chạy | Chạy lại bằng `npm run test:e2e` sau mỗi lần sửa lỗi; ca hỏng ghi `Fail` kèm nguyên nhân vào workbook để người phụ trách module theo dõi |
 | SRS có thể đổi ID sau 06/11/2026 (task A43, A71 sửa SRS theo code thực tế) | Dòng ở §2 bị lệch ID so với SRS | Trước mỗi lần xuất, kiểm lại rằng mọi ID của SRS đều có một dòng ở §2 hoặc lý do ở §2.3; khi SRS đổi thì cập nhật §2 và nâng phiên bản Test Plan |
-| Server giữ dữ liệu trong bộ nhớ, không có database server | Các ca đọc lại dữ liệu đã lưu (Track.Update.History, DI-1, DI-2, SEC-10) chỉ đọc được qua API hoặc qua đối tượng lưu trữ trong test server; dữ liệu mất khi server khởi động lại | Nhóm chốt giữ cách lưu này (28/11/2026). Mỗi lượt test bắt đầu từ dữ liệu seed; các ca đọc lại dữ liệu chạy trong cùng một lần chạy server với thao tác tạo ra dữ liệu đó (§3.1.4) |
+| Server giữ dữ liệu trong bộ nhớ, không có database server | Các ca đọc lại dữ liệu đã lưu (FR-24, DI-1, DI-2, SEC-10) chỉ đọc được qua API hoặc qua đối tượng lưu trữ trong test server; dữ liệu mất khi server khởi động lại | Nhóm chốt giữ cách lưu này (28/11/2026). Mỗi lượt test bắt đầu từ dữ liệu seed; các ca đọc lại dữ liệu chạy trong cùng một lần chạy server với thao tác tạo ra dữ liệu đó (§3.1.4) |
 | Bốn người cùng viết test case và chạy test, chia theo module | Cách ghi test case, ID và dữ liệu có thể lệch giữa các module | Dùng chung mẫu Lab1, ID `TC-<MODULE>-<NNN>` và bảng biên chung; TV2 là trưởng test rà soát; ưu tiên test tự động bằng Playwright và đưa việc chạy lại lên GitHub Actions (task A84) |
 | Chưa có hạn cuối kỳ | Không đặt được ngày kết thúc cho test execution, evaluation | Ghi "Chưa xác định" ở §5; cập nhật Test Plan khi có hạn |
 
@@ -104,42 +105,42 @@ Mỗi ngoại lệ của Use Case nằm ở tính năng chứa Use Case đó (UC
 
 | Mã yêu cầu (SRS) | Tên ngắn | Loại kiểm thử | Kỹ thuật thiết kế | Độ phức tạp | Ghi chú |
 |---|---|---|---|---|---|
-| `Order.Create.Product` | Chọn một hoặc nhiều sản phẩm từ danh sách, không trùng dòng | Function Testing | Phân vùng tương đương + giá trị biên cho số dòng sản phẩm mỗi đơn (0 dòng; 1 dòng; 2 dòng khác sản phẩm; 2 dòng cùng sản phẩm) | Trung bình | Nhiều sản phẩm; trùng thì từ chối và chỉ ra dòng trùng |
-| `Order.Create.Quantity` | Nhập số lượng mỗi sản phẩm | Function Testing | Phân vùng tương đương + giá trị biên (0; 1; 2; 1000; -1; 1.5; chữ; rỗng) | Trung bình | Số nguyên ≥ 1, không giới hạn trên |
-| `Order.Create.Receiver` | Nhập tên người nhận | Function Testing | Phân vùng tương đương + giá trị biên (rỗng; chỉ khoảng trắng; 1, 100, 101 ký tự) | Trung bình | Trường chỉ có khoảng trắng coi là thiếu |
-| `Order.Create.Phone` | Nhập số điện thoại người nhận | Function Testing | Phân vùng tương đương + giá trị biên (0123456789, 0912345678; số hợp lệ có khoảng trắng hai đầu; 9 chữ số; 11 chữ số; 1912345678; 09123a5678; rỗng) | Trung bình | 10 chữ số, bắt đầu bằng 0, sau khi bỏ khoảng trắng hai đầu |
-| `Order.Create.Address` | Nhập địa chỉ giao | Function Testing | Phân vùng tương đương + giá trị biên (rỗng; chỉ khoảng trắng; 1, 255, 256 ký tự) | Trung bình | Trường chỉ có khoảng trắng coi là thiếu |
-| `Order.Create.Required` | Kiểm trường bắt buộc | Function Testing | Phân vùng tương đương + giá trị biên (từng trường bắt buộc để trống hoặc chỉ có khoảng trắng; 0 dòng sản phẩm; nhiều trường cùng thiếu) | Trung bình | Trường chỉ có khoảng trắng coi là thiếu; chỉ ra tất cả trường còn thiếu |
-| `Order.Create.Format` | Kiểm định dạng từng trường | Function Testing | Phân vùng tương đương + giá trị biên (số lượng và số điện thoại như hai dòng trên) | Trung bình | Số lượng nguyên ≥ 1; số điện thoại 10 chữ số, bắt đầu bằng 0 |
-| `Order.Confirm.Display` | Hiển thị lại đơn trước khi lưu | Function Testing, User Interface Testing | Phân vùng tương đương + giá trị biên | Đơn giản |  |
-| `Order.Confirm.Prompt` | Chọn xác nhận, sửa hoặc hủy tạo đơn | Function Testing | Bảng quyết định (3 lựa chọn, hủy thì đơn không được lưu) | Trung bình |  |
-| `Order.Done.Store` | Gán mã đơn và lưu trạng thái Chờ xác nhận | Function Testing, Data and Database Integrity Testing | Chuyển trạng thái (T1) | Trung bình | Bỏ qua trạng thái gửi kèm request tạo đơn |
-| `Order.Done.History` | Ghi bản ghi đầu tiên vào lịch sử | Function Testing, Data and Database Integrity Testing | Chuyển trạng thái (T1) | Trung bình |  |
-| `Order.Done.Success` | Thông báo tạo đơn thành công kèm mã | Function Testing | Phân vùng tương đương + giá trị biên; chặn phản hồi ở trình duyệt sau khi server đã lưu đơn | Đơn giản | Đơn đã lưu mà không hiện được thông báo thì giữ đơn |
-| `Order.Done.Failure` | Hoàn tác giao dịch khi một bước lỗi | Function Testing, Data and Database Integrity Testing | Giả lỗi lưu ở bước bất kỳ, kiểm không còn bản ghi đơn và lịch sử | Phức tạp | Giao dịch có rollback; lỗi xảy ra trước khi server trả kết quả |
-| `Order.Done.Reason` | Báo lý do tạo đơn không thành công | Function Testing | Giả lỗi lưu ở bước bất kỳ, kiểm thông báo lý do | Trung bình |  |
-| `1.0.E1` | Thiếu trường bắt buộc hoặc sai định dạng | Function Testing | Phân vùng tương đương + giá trị biên (như Order.Create.Required và Order.Create.Format) | Trung bình | Trường chỉ có khoảng trắng coi là thiếu |
+| `FR-1` | Chọn một hoặc nhiều sản phẩm từ danh sách, không trùng dòng | Function Testing | Phân vùng tương đương + giá trị biên cho số dòng sản phẩm mỗi đơn (0 dòng; 1 dòng; 2 dòng khác sản phẩm; 2 dòng cùng sản phẩm) | Trung bình | Nhiều sản phẩm; trùng thì từ chối và chỉ ra dòng trùng |
+| `FR-2` | Nhập số lượng mỗi sản phẩm | Function Testing | Phân vùng tương đương + giá trị biên (0; 1; 2; 1000; -1; 1.5; chữ; rỗng) | Trung bình | Số nguyên ≥ 1, không giới hạn trên |
+| `FR-3` | Nhập tên người nhận | Function Testing | Phân vùng tương đương + giá trị biên (rỗng; chỉ khoảng trắng; 1, 100, 101 ký tự) | Trung bình | Trường chỉ có khoảng trắng coi là thiếu |
+| `FR-4` | Nhập số điện thoại người nhận | Function Testing | Phân vùng tương đương + giá trị biên (0123456789, 0912345678; số hợp lệ có khoảng trắng hai đầu; 9 chữ số; 11 chữ số; 1912345678; 09123a5678; rỗng) | Trung bình | 10 chữ số, bắt đầu bằng 0, sau khi bỏ khoảng trắng hai đầu |
+| `FR-5` | Nhập địa chỉ giao | Function Testing | Phân vùng tương đương + giá trị biên (rỗng; chỉ khoảng trắng; 1, 255, 256 ký tự) | Trung bình | Trường chỉ có khoảng trắng coi là thiếu |
+| `FR-6` | Kiểm trường bắt buộc | Function Testing | Phân vùng tương đương + giá trị biên (từng trường bắt buộc để trống hoặc chỉ có khoảng trắng; 0 dòng sản phẩm; nhiều trường cùng thiếu) | Trung bình | Trường chỉ có khoảng trắng coi là thiếu; chỉ ra tất cả trường còn thiếu |
+| `FR-7` | Kiểm định dạng từng trường | Function Testing | Phân vùng tương đương + giá trị biên (số lượng và số điện thoại như hai dòng trên) | Trung bình | Số lượng nguyên ≥ 1; số điện thoại 10 chữ số, bắt đầu bằng 0 |
+| `FR-8` | Hiển thị lại đơn trước khi lưu | Function Testing, User Interface Testing | Phân vùng tương đương + giá trị biên | Đơn giản |  |
+| `FR-9` | Chọn xác nhận, sửa hoặc hủy tạo đơn | Function Testing | Bảng quyết định (3 lựa chọn, hủy thì đơn không được lưu) | Trung bình |  |
+| `FR-10` | Gán mã đơn và lưu trạng thái Chờ xác nhận | Function Testing, Data and Database Integrity Testing | Chuyển trạng thái (T1) | Trung bình | Bỏ qua trạng thái gửi kèm request tạo đơn |
+| `FR-11` | Ghi bản ghi đầu tiên vào lịch sử | Function Testing, Data and Database Integrity Testing | Chuyển trạng thái (T1) | Trung bình |  |
+| `FR-12` | Thông báo tạo đơn thành công kèm mã | Function Testing | Phân vùng tương đương + giá trị biên; chặn phản hồi ở trình duyệt sau khi server đã lưu đơn | Đơn giản | Đơn đã lưu mà không hiện được thông báo thì giữ đơn |
+| `FR-13` | Hoàn tác giao dịch khi một bước lỗi | Function Testing, Data and Database Integrity Testing | Giả lỗi lưu ở bước bất kỳ, kiểm không còn bản ghi đơn và lịch sử | Phức tạp | Giao dịch có rollback; lỗi xảy ra trước khi server trả kết quả |
+| `FR-14` | Báo lý do tạo đơn không thành công | Function Testing | Giả lỗi lưu ở bước bất kỳ, kiểm thông báo lý do | Trung bình |  |
+| `1.0.E1` | Thiếu trường bắt buộc hoặc sai định dạng | Function Testing | Phân vùng tương đương + giá trị biên (như FR-6 và FR-7) | Trung bình | Trường chỉ có khoảng trắng coi là thiếu |
 | `1.0.E2` | Lưu đơn thất bại | Function Testing, Data and Database Integrity Testing | Giả lỗi lưu ở bước bất kỳ, kiểm không còn bản ghi đơn và lịch sử | Phức tạp | Giao dịch có rollback |
 
 #### 2.1.2 FE-2 Theo dõi tình trạng vận chuyển
 
 | Mã yêu cầu (SRS) | Tên ngắn | Loại kiểm thử | Kỹ thuật thiết kế | Độ phức tạp | Ghi chú |
 |---|---|---|---|---|---|
-| `Track.Assign.List` | Admin xem đơn Chờ xác nhận | Function Testing | Chuyển trạng thái | Đơn giản |  |
-| `Track.Assign.Shipment` | Tạo vận đơn có mã duy nhất | Function Testing | Phân vùng tương đương + giá trị biên | Trung bình |  |
-| `Track.Assign.Shipper` | Chọn Shipper để phân công | Function Testing | Phân vùng tương đương + giá trị biên (gồm lưu khi chưa chọn Shipper) | Đơn giản | Chưa chọn Shipper thì từ chối |
-| `Track.Assign.Status` | Chuyển đơn sang Chờ lấy hàng | Function Testing, Business Cycle Testing | Chuyển trạng thái (T2) | Trung bình |  |
-| `Track.Update.List` | Shipper xem đơn được phân công | Function Testing, Security and Access Control Testing | Phân vùng tương đương + giá trị biên | Phức tạp | Phân quyền xem SEC-4 |
-| `Track.Update.Next` | Chỉ hiện trạng thái kế tiếp T3, T4, T6 | Function Testing, Business Cycle Testing | Chuyển trạng thái; giá trị biên của BR-06: sau sự cố thứ 2 (T6 hợp lệ), sau sự cố thứ 3 (T6 bị chặn) | Phức tạp | Phụ thuộc đếm theo BR-06; giới hạn 3, biên 2 và 3 |
-| `Track.Update.Confirm` | Yêu cầu Shipper xác nhận | Function Testing | Chuyển trạng thái | Đơn giản | Không đồng ý thì không lưu gì |
-| `Track.Update.Status` | Chuyển sang trạng thái Shipper chọn | Function Testing, Business Cycle Testing | Chuyển trạng thái (T3, T4, T6) | Trung bình |  |
-| `Track.Update.Valid` | Từ chối bước chuyển không có trên Hình A.2 | Function Testing, Business Cycle Testing, Security and Access Control Testing | Chuyển trạng thái (bước không hợp lệ) + gửi request trực tiếp tới server | Trung bình | Ví dụ Đã giao quay về Đang giao |
-| `Track.Update.History` | Lưu người đổi, thời điểm, trạng thái cũ và mới | Function Testing, Data and Database Integrity Testing | Chuyển trạng thái, kiểm bản ghi sau thay đổi do mỗi vai trò | Phức tạp | Bất kể ai thay đổi |
-| `Track.View.List` | Customer xem đơn của mình | Function Testing, Security and Access Control Testing | Phân vùng tương đương + giá trị biên | Phức tạp | Phân quyền xem SEC-2 |
-| `Track.View.Current` | Xem trạng thái hiện tại của đơn | Function Testing | Chuyển trạng thái | Đơn giản |  |
-| `Track.View.History` | Xem lịch sử trạng thái theo thời gian, từ cũ đến mới | Function Testing | Phân vùng tương đương + giá trị biên | Đơn giản | Từ cũ đến mới; không hiển thị người đổi |
-| `Track.View.Shipper` | Customer xem họ tên Shipper được phân công, không nhận được email | Function Testing, Security and Access Control Testing | Phân vùng tương đương; kiểm màn hình, phản hồi của server và cập nhật real-time gửi cho Customer | Đơn giản | Chỉ khi đơn đã được phân công |
-| `Track.Admin.List` | Admin xem đơn mọi trạng thái | Function Testing | Phân vùng tương đương + giá trị biên | Đơn giản |  |
+| `FR-15` | Admin xem đơn Chờ xác nhận | Function Testing | Chuyển trạng thái | Đơn giản |  |
+| `FR-16` | Tạo vận đơn có mã duy nhất | Function Testing | Phân vùng tương đương + giá trị biên | Trung bình |  |
+| `FR-17` | Chọn Shipper để phân công | Function Testing | Phân vùng tương đương + giá trị biên (gồm lưu khi chưa chọn Shipper) | Đơn giản | Chưa chọn Shipper thì từ chối |
+| `FR-18` | Chuyển đơn sang Chờ lấy hàng | Function Testing, Business Cycle Testing | Chuyển trạng thái (T2) | Trung bình |  |
+| `FR-19` | Shipper xem đơn được phân công | Function Testing, Security and Access Control Testing | Phân vùng tương đương + giá trị biên | Phức tạp | Phân quyền xem SEC-4 |
+| `FR-20` | Chỉ hiện trạng thái kế tiếp T3, T4, T6 | Function Testing, Business Cycle Testing | Chuyển trạng thái; giá trị biên của BR-06: sau sự cố thứ 2 (T6 hợp lệ), sau sự cố thứ 3 (T6 bị chặn) | Phức tạp | Phụ thuộc đếm theo BR-06; giới hạn 3, biên 2 và 3 |
+| `FR-21` | Yêu cầu Shipper xác nhận | Function Testing | Chuyển trạng thái | Đơn giản | Không đồng ý thì không lưu gì |
+| `FR-22` | Chuyển sang trạng thái Shipper chọn | Function Testing, Business Cycle Testing | Chuyển trạng thái (T3, T4, T6) | Trung bình |  |
+| `FR-23` | Từ chối bước chuyển không có trên Hình A.2 | Function Testing, Business Cycle Testing, Security and Access Control Testing | Chuyển trạng thái (bước không hợp lệ) + gửi request trực tiếp tới server | Trung bình | Ví dụ Đã giao quay về Đang giao |
+| `FR-24` | Lưu người đổi, thời điểm, trạng thái cũ và mới | Function Testing, Data and Database Integrity Testing | Chuyển trạng thái, kiểm bản ghi sau thay đổi do mỗi vai trò | Phức tạp | Bất kể ai thay đổi |
+| `FR-25` | Customer xem đơn của mình | Function Testing, Security and Access Control Testing | Phân vùng tương đương + giá trị biên | Phức tạp | Phân quyền xem SEC-2 |
+| `FR-26` | Xem trạng thái hiện tại của đơn | Function Testing | Chuyển trạng thái | Đơn giản |  |
+| `FR-27` | Xem lịch sử trạng thái theo thời gian, từ cũ đến mới | Function Testing | Phân vùng tương đương + giá trị biên | Đơn giản | Từ cũ đến mới; không hiển thị người đổi |
+| `FR-28` | Customer xem họ tên Shipper được phân công, không nhận được email | Function Testing, Security and Access Control Testing | Phân vùng tương đương; kiểm màn hình, phản hồi của server và cập nhật real-time gửi cho Customer | Đơn giản | Chỉ khi đơn đã được phân công |
+| `FR-29` | Admin xem đơn mọi trạng thái | Function Testing | Phân vùng tương đương + giá trị biên | Đơn giản |  |
 | `2.0.E1` | Đơn không còn ở Chờ xác nhận | Function Testing | 2 phiên song song (hai Admin cùng phân công một đơn); chuyển trạng thái | Phức tạp | Người thứ hai bị từ chối kèm lý do |
 | `4.0.E1` | Mất kết nối khi đang theo dõi | Function Testing | Ngắt rồi nối lại kết nối phiên Customer, kiểm màn hình tự hiện trạng thái mới nhất và lịch sử, không tải lại trang (xem ROB-1) | Phức tạp | Cần phiên khác đổi trạng thái lúc mất kết nối |
 
@@ -147,17 +148,17 @@ Mỗi ngoại lệ của Use Case nằm ở tính năng chứa Use Case đó (UC
 
 | Mã yêu cầu (SRS) | Tên ngắn | Loại kiểm thử | Kỹ thuật thiết kế | Độ phức tạp | Ghi chú |
 |---|---|---|---|---|---|
-| `Return.Request.Eligible` | Chỉ gửi yêu cầu khi đơn Đã giao và chưa có yêu cầu hoàn hàng nào | Function Testing, Business Cycle Testing | Bảng quyết định (trạng thái đơn) | Trung bình |  |
-| `Return.Request.Window` | Chỉ gửi yêu cầu khi còn thời hạn | Function Testing, Business Cycle Testing | Giá trị biên quanh mốc hết hạn: lúc "Đã giao" + 15 × 24 giờ − 1 phút, đúng + 15 × 24 giờ, + 15 × 24 giờ + 1 phút | Trung bình | 15 × 24 giờ, tính cả đúng mốc |
-| `Return.Request.Reason` | Bắt buộc chọn lý do hoàn hàng; chọn "Khác" thì nhập mô tả | Function Testing | Phân vùng tương đương + giá trị biên (3 lý do; mô tả của "Khác": rỗng, chỉ khoảng trắng, 1, 500, 501 ký tự; lý do khác "Khác" có kèm mô tả) | Trung bình | 3 lý do; "Khác" phải có mô tả; lý do khác có mô tả thì vẫn lưu |
-| `Return.Request.Store` | Lưu yêu cầu Chờ duyệt kèm thời điểm gửi | Function Testing, Data and Database Integrity Testing | Chuyển trạng thái (R1) | Trung bình | Một yêu cầu cho mỗi đơn; bỏ qua trạng thái gửi kèm request |
-| `Return.View.Status` | Customer xem trạng thái yêu cầu của mình, kèm lý do từ chối | Function Testing, Security and Access Control Testing | Phân vùng tương đương + giá trị biên | Phức tạp |  |
-| `Return.Review.List` | Admin xem yêu cầu Chờ duyệt và Đã chấp nhận | Function Testing | Phân vùng tương đương + giá trị biên | Đơn giản |  |
-| `Return.Review.Approve` | Chấp nhận yêu cầu | Function Testing | Chuyển trạng thái (R2) | Trung bình |  |
-| `Return.Review.Reject` | Từ chối yêu cầu, chỉ khi đã nhập lý do từ chối | Function Testing | Chuyển trạng thái (R3); lý do từ chối: rỗng, chỉ khoảng trắng, 1, 500, 501 ký tự | Trung bình | Lý do từ chối bắt buộc |
-| `Return.Review.OrderStatus` | Chuyển đơn sang Hư hỏng hoặc Thất lạc theo lý do | Function Testing, Business Cycle Testing | Bảng quyết định (lý do × trạng thái đơn, T11, T12) | Trung bình | Một yêu cầu cho mỗi đơn |
-| `Return.Review.Complete` | Ghi nhận Hoàn tất cho yêu cầu Đã chấp nhận | Function Testing | Chuyển trạng thái (R4) | Trung bình |  |
-| `Return.Review.Valid` | Từ chối bước chuyển yêu cầu không có trên Hình A.2 | Function Testing, Business Cycle Testing, Security and Access Control Testing | Chuyển trạng thái (bước không hợp lệ) + gửi request trực tiếp tới server | Trung bình |  |
+| `FR-30` | Chỉ gửi yêu cầu khi đơn Đã giao và chưa có yêu cầu hoàn hàng nào | Function Testing, Business Cycle Testing | Bảng quyết định (trạng thái đơn) | Trung bình |  |
+| `FR-31` | Chỉ gửi yêu cầu khi còn thời hạn | Function Testing, Business Cycle Testing | Giá trị biên quanh mốc hết hạn: lúc "Đã giao" + 15 × 24 giờ − 1 phút, đúng + 15 × 24 giờ, + 15 × 24 giờ + 1 phút | Trung bình | 15 × 24 giờ, tính cả đúng mốc |
+| `FR-32` | Bắt buộc chọn lý do hoàn hàng; chọn "Khác" thì nhập mô tả | Function Testing | Phân vùng tương đương + giá trị biên (3 lý do; mô tả của "Khác": rỗng, chỉ khoảng trắng, 1, 500, 501 ký tự; lý do khác "Khác" có kèm mô tả) | Trung bình | 3 lý do; "Khác" phải có mô tả; lý do khác có mô tả thì vẫn lưu |
+| `FR-33` | Lưu yêu cầu Chờ duyệt kèm thời điểm gửi | Function Testing, Data and Database Integrity Testing | Chuyển trạng thái (R1) | Trung bình | Một yêu cầu cho mỗi đơn; bỏ qua trạng thái gửi kèm request |
+| `FR-34` | Customer xem trạng thái yêu cầu của mình, kèm lý do từ chối | Function Testing, Security and Access Control Testing | Phân vùng tương đương + giá trị biên | Phức tạp |  |
+| `FR-35` | Admin xem yêu cầu Chờ duyệt và Đã chấp nhận | Function Testing | Phân vùng tương đương + giá trị biên | Đơn giản |  |
+| `FR-36` | Chấp nhận yêu cầu | Function Testing | Chuyển trạng thái (R2) | Trung bình |  |
+| `FR-37` | Từ chối yêu cầu, chỉ khi đã nhập lý do từ chối | Function Testing | Chuyển trạng thái (R3); lý do từ chối: rỗng, chỉ khoảng trắng, 1, 500, 501 ký tự | Trung bình | Lý do từ chối bắt buộc |
+| `FR-38` | Chuyển đơn sang Hư hỏng hoặc Thất lạc theo lý do | Function Testing, Business Cycle Testing | Bảng quyết định (lý do × trạng thái đơn, T11, T12) | Trung bình | Một yêu cầu cho mỗi đơn |
+| `FR-39` | Ghi nhận Hoàn tất cho yêu cầu Đã chấp nhận | Function Testing | Chuyển trạng thái (R4) | Trung bình |  |
+| `FR-40` | Từ chối bước chuyển yêu cầu không có trên Hình A.2 | Function Testing, Business Cycle Testing, Security and Access Control Testing | Chuyển trạng thái (bước không hợp lệ) + gửi request trực tiếp tới server | Trung bình |  |
 | `5.0.E1` | Đơn chưa ở trạng thái Đã giao | Function Testing | Bảng quyết định (trạng thái đơn; đơn sai trạng thái và đã có yêu cầu) | Trung bình | Sai nhiều điều kiện thì báo lỗi đầu tiên: trạng thái, thời hạn, đã có yêu cầu |
 | `5.0.E2` | Quá thời hạn yêu cầu hoàn hàng | Function Testing | Giá trị biên quanh mốc hết hạn: + 15 × 24 giờ (hợp lệ), + 15 × 24 giờ + 1 phút (quá hạn); đơn quá hạn và đã có yêu cầu | Trung bình | 15 × 24 giờ, tính cả đúng mốc |
 | `5.0.E3` | Chưa chọn lý do hoàn hàng, hoặc chọn "Khác" mà chưa nhập mô tả | Function Testing | Phân vùng tương đương + giá trị biên | Đơn giản |  |
@@ -168,19 +169,19 @@ Mỗi ngoại lệ của Use Case nằm ở tính năng chứa Use Case đó (UC
 
 | Mã yêu cầu (SRS) | Tên ngắn | Loại kiểm thử | Kỹ thuật thiết kế | Độ phức tạp | Ghi chú |
 |---|---|---|---|---|---|
-| `Issue.Report.Type` | Chọn loại sự cố khi đơn Đang giao | Function Testing | Bảng quyết định (loại sự cố × trạng thái đơn) | Trung bình | Chỉ khi "Đang giao" |
-| `Issue.Report.Store` | Lưu sự cố: đơn, loại, người báo, thời điểm | Function Testing, Data and Database Integrity Testing | Phân vùng tương đương + giá trị biên | Trung bình |  |
-| `Issue.Report.Status` | Chuyển đơn theo loại sự cố (T9, T5, T10) | Function Testing, Business Cycle Testing | Chuyển trạng thái | Trung bình |  |
+| `FR-41` | Chọn loại sự cố khi đơn Đang giao | Function Testing | Bảng quyết định (loại sự cố × trạng thái đơn) | Trung bình | Chỉ khi "Đang giao" |
+| `FR-42` | Lưu sự cố: đơn, loại, người báo, thời điểm | Function Testing, Data and Database Integrity Testing | Phân vùng tương đương + giá trị biên | Trung bình |  |
+| `FR-43` | Chuyển đơn theo loại sự cố (T9, T5, T10) | Function Testing, Business Cycle Testing | Chuyển trạng thái | Trung bình |  |
 | `3.0.E1` | Hàng bị hỏng khi giao | Function Testing, Business Cycle Testing | Chuyển trạng thái (T9) | Trung bình |  |
 | `3.0.E2` | Giao không thành công | Function Testing, Business Cycle Testing | Chuyển trạng thái (T5); giá trị biên của BR-06: sự cố thứ 2 và thứ 3 | Phức tạp | Phụ thuộc đếm theo BR-06; giới hạn 3, biên 2 và 3 |
 | `3.0.E3` | Hàng thất lạc | Function Testing, Business Cycle Testing | Chuyển trạng thái (T10) | Trung bình |  |
-| `Issue.Resolve.List` | Admin xem sự cố chưa có kết quả | Function Testing | Phân vùng tương đương + giá trị biên | Đơn giản |  |
-| `Issue.Resolve.Return` | Chuyển đơn sang Đang hoàn hàng khi đạt giới hạn | Function Testing, Business Cycle Testing | Giá trị biên của BR-06: mới có 2 lần (T7 bị từ chối), đủ 3 lần (T7 hợp lệ) | Phức tạp | Phụ thuộc đếm theo BR-06; giới hạn 3, biên 2 và 3 |
-| `Issue.Resolve.Returned` | Xác nhận đã nhận lại hàng | Function Testing, Business Cycle Testing | Chuyển trạng thái (T8) | Trung bình |  |
-| `Issue.Resolve.Lost` | Admin xác nhận thất lạc đơn Đang giao | Function Testing | Chuyển trạng thái | Trung bình | Chỉ khi "Đang giao" |
-| `Issue.Resolve.LostStore` | Ghi sự cố Thất lạc, người báo là Admin | Function Testing, Data and Database Integrity Testing | Phân vùng tương đương + giá trị biên | Trung bình |  |
-| `Issue.Resolve.LostStatus` | Chuyển đơn sang Thất lạc | Function Testing, Business Cycle Testing | Chuyển trạng thái (T10) | Trung bình |  |
-| `Issue.Resolve.Result` | Ghi kết quả xử lý sự cố (bắt buộc, không rỗng) | Function Testing | Bảng quyết định (loại sự cố × số lần × trạng thái đơn); kết quả xử lý: rỗng, chỉ khoảng trắng, 1, 500, 501 ký tự; ghi lần thứ hai cho cùng sự cố | Phức tạp | Phụ thuộc đếm theo BR-06; kết quả bắt buộc, mỗi sự cố ghi một lần |
+| `FR-44` | Admin xem sự cố chưa có kết quả | Function Testing | Phân vùng tương đương + giá trị biên | Đơn giản |  |
+| `FR-45` | Chuyển đơn sang Đang hoàn hàng khi đạt giới hạn | Function Testing, Business Cycle Testing | Giá trị biên của BR-06: mới có 2 lần (T7 bị từ chối), đủ 3 lần (T7 hợp lệ) | Phức tạp | Phụ thuộc đếm theo BR-06; giới hạn 3, biên 2 và 3 |
+| `FR-46` | Xác nhận đã nhận lại hàng | Function Testing, Business Cycle Testing | Chuyển trạng thái (T8) | Trung bình |  |
+| `FR-47` | Admin xác nhận thất lạc đơn Đang giao | Function Testing | Chuyển trạng thái | Trung bình | Chỉ khi "Đang giao" |
+| `FR-48` | Ghi sự cố Thất lạc, người báo là Admin | Function Testing, Data and Database Integrity Testing | Phân vùng tương đương + giá trị biên | Trung bình |  |
+| `FR-49` | Chuyển đơn sang Thất lạc | Function Testing, Business Cycle Testing | Chuyển trạng thái (T10) | Trung bình |  |
+| `FR-50` | Ghi kết quả xử lý sự cố (bắt buộc, không rỗng) | Function Testing | Bảng quyết định (loại sự cố × số lần × trạng thái đơn); kết quả xử lý: rỗng, chỉ khoảng trắng, 1, 500, 501 ký tự; ghi lần thứ hai cho cùng sự cố | Phức tạp | Phụ thuộc đếm theo BR-06; kết quả bắt buộc, mỗi sự cố ghi một lần |
 | `7.0.E1` | Chuyển trả lại khi chưa đạt giới hạn | Function Testing | Giá trị biên của BR-06: mới có 2 lần (T7 bị 7.0.E1 từ chối), đủ 3 lần (T7 hợp lệ) | Phức tạp | Phụ thuộc đếm theo BR-06; giới hạn 3, biên 2 và 3 |
 
 #### 2.1.5 Tài khoản
@@ -189,15 +190,15 @@ Yêu cầu ở SRS mục 3.5; đăng ký và đăng nhập không thuộc 4 tín
 
 | Mã yêu cầu (SRS) | Tên ngắn | Loại kiểm thử | Kỹ thuật thiết kế | Độ phức tạp | Ghi chú |
 |---|---|---|---|---|---|
-| `Account.Register.Fields` | Đăng ký bằng họ tên, email, mật khẩu, số điện thoại | Function Testing | Phân vùng tương đương (đủ bốn trường hợp lệ thì tạo tài khoản) | Trung bình |  |
-| `Account.Register.Required` | Kiểm đủ bốn trường | Function Testing | Phân vùng tương đương + giá trị biên (từng trường: rỗng, chỉ khoảng trắng; họ tên 1, 100, 101 ký tự; cả bốn trường cùng thiếu) | Trung bình | Trường chỉ có khoảng trắng coi là thiếu; chỉ ra tất cả trường còn thiếu |
-| `Account.Register.Email` | Kiểm định dạng email | Function Testing | Phân vùng tương đương + giá trị biên (đúng dạng WHATWG, 254 ký tự; 255 ký tự; thiếu @; chỉ khoảng trắng; email hợp lệ có khoảng trắng hai đầu) | Trung bình | Theo định nghĩa "valid e-mail address" của chuẩn HTML, sau khi bỏ khoảng trắng hai đầu |
-| `Account.Register.Unique` | Từ chối email đã có tài khoản | Function Testing, Security and Access Control Testing | Phân vùng tương đương (email mới; email đã có; `"  An@Gmail.com "` trùng `an@gmail.com`) | Trung bình | So khớp sau khi bỏ khoảng trắng hai đầu, không phân biệt chữ hoa, chữ thường |
-| `Account.Register.Password` | Kiểm độ dài mật khẩu | Function Testing | Giá trị biên (7, 8, 64, 65 ký tự; 8 ký tự tính cả khoảng trắng hai đầu) | Trung bình | Từ 8 đến 64 ký tự, tính cả khoảng trắng |
-| `Account.Register.Phone` | Kiểm số điện thoại | Function Testing | Phân vùng tương đương + giá trị biên (như Order.Create.Phone) | Trung bình | 10 chữ số, bắt đầu bằng 0, sau khi bỏ khoảng trắng hai đầu |
-| `Account.Register.Role` | Gán vai trò Customer cho tài khoản đăng ký | Function Testing | Phân vùng tương đương (tài khoản tạo qua đăng ký có vai trò Customer); gửi request kèm trường vai trò | Đơn giản | Bỏ qua trường vai trò gửi kèm |
-| `Account.Login.Credentials` | Đăng nhập bằng email và mật khẩu | Function Testing | Phân vùng tương đương + giá trị biên (email đúng; email khác chữ hoa, chữ thường hoặc thừa khoảng trắng hai đầu; mật khẩu 8 và 64 ký tự; mật khẩu khác chữ hoa, chữ thường) | Trung bình | Email so khớp như Account.Register.Unique; mật khẩu phân biệt chữ hoa, chữ thường |
-| `Account.Login.Fail` | Báo đăng nhập không thành công | Function Testing, Security and Access Control Testing | Phân vùng tương đương (sai email; sai mật khẩu; tài khoản không tồn tại; để trống email; để trống mật khẩu) | Trung bình | Cùng một thông báo (SEC-11); để trống thì chỉ ra trường còn thiếu |
+| `FR-51` | Đăng ký bằng họ tên, email, mật khẩu, số điện thoại | Function Testing | Phân vùng tương đương (đủ bốn trường hợp lệ thì tạo tài khoản) | Trung bình |  |
+| `FR-52` | Kiểm đủ bốn trường | Function Testing | Phân vùng tương đương + giá trị biên (từng trường: rỗng, chỉ khoảng trắng; họ tên 1, 100, 101 ký tự; cả bốn trường cùng thiếu) | Trung bình | Trường chỉ có khoảng trắng coi là thiếu; chỉ ra tất cả trường còn thiếu |
+| `FR-53` | Kiểm định dạng email | Function Testing | Phân vùng tương đương + giá trị biên (đúng dạng WHATWG, 254 ký tự; 255 ký tự; thiếu @; chỉ khoảng trắng; email hợp lệ có khoảng trắng hai đầu) | Trung bình | Theo định nghĩa "valid e-mail address" của chuẩn HTML, sau khi bỏ khoảng trắng hai đầu |
+| `FR-54` | Từ chối email đã có tài khoản | Function Testing, Security and Access Control Testing | Phân vùng tương đương (email mới; email đã có; `"  An@Gmail.com "` trùng `an@gmail.com`) | Trung bình | So khớp sau khi bỏ khoảng trắng hai đầu, không phân biệt chữ hoa, chữ thường |
+| `FR-55` | Kiểm độ dài mật khẩu | Function Testing | Giá trị biên (7, 8, 64, 65 ký tự; 8 ký tự tính cả khoảng trắng hai đầu) | Trung bình | Từ 8 đến 64 ký tự, tính cả khoảng trắng |
+| `FR-56` | Kiểm số điện thoại | Function Testing | Phân vùng tương đương + giá trị biên (như FR-4) | Trung bình | 10 chữ số, bắt đầu bằng 0, sau khi bỏ khoảng trắng hai đầu |
+| `FR-57` | Gán vai trò Customer cho tài khoản đăng ký | Function Testing | Phân vùng tương đương (tài khoản tạo qua đăng ký có vai trò Customer); gửi request kèm trường vai trò | Đơn giản | Bỏ qua trường vai trò gửi kèm |
+| `FR-58` | Đăng nhập bằng email và mật khẩu | Function Testing | Phân vùng tương đương + giá trị biên (email đúng; email khác chữ hoa, chữ thường hoặc thừa khoảng trắng hai đầu; mật khẩu 8 và 64 ký tự; mật khẩu khác chữ hoa, chữ thường) | Trung bình | Email so khớp như FR-54; mật khẩu phân biệt chữ hoa, chữ thường |
+| `FR-59` | Báo đăng nhập không thành công | Function Testing, Security and Access Control Testing | Phân vùng tương đương (sai email; sai mật khẩu; tài khoản không tồn tại; để trống email; để trống mật khẩu) | Trung bình | Cùng một thông báo (SEC-11); để trống thì chỉ ra trường còn thiếu |
 
 **Quy tắc độ phức tạp** (dùng để đối chiếu khi review và để ước lượng ở §5):
 
@@ -210,7 +211,7 @@ Yêu cầu ở SRS mục 3.5; đăng ký và đăng nhập không thuộc 4 tín
 | Mã yêu cầu (SRS) | Tên ngắn | Loại kiểm thử | Kỹ thuật thiết kế | Độ phức tạp | Ghi chú |
 |---|---|---|---|---|---|
 | `RT-1` | Customer thấy trạng thái mới không tải lại | Function Testing, Security and Access Control Testing | Phiên Customer chủ đơn mở sẵn màn hình đơn; phiên khác đổi trạng thái, Customer thấy trạng thái mới không tải lại trang. Làm hai lần: do Shipper xác nhận (T3, T4) và do Admin xác nhận (ví dụ T2, T8, T10, T11 hoặc T12). Thêm phiên Customer khác, phải không nhận cập nhật | Phức tạp | Kèm SEC-2; SRS: do Shipper hoặc Admin xác nhận |
-| `RT-2` | Admin thấy trạng thái mới không tải lại | Function Testing | Phiên Admin mở sẵn Bảng điều khiển (danh sách đơn Track.Admin.List); phiên khác đổi trạng thái, danh sách cập nhật không tải lại trang. Làm hai lần: do Shipper xác nhận và do Admin khác xác nhận (ví dụ T2) | Phức tạp | SRS: do Shipper hoặc Admin xác nhận |
+| `RT-2` | Admin thấy trạng thái mới không tải lại | Function Testing | Phiên Admin mở sẵn Bảng điều khiển (danh sách đơn FR-29); phiên khác đổi trạng thái, danh sách cập nhật không tải lại trang. Làm hai lần: do Shipper xác nhận và do Admin khác xác nhận (ví dụ T2) | Phức tạp | SRS: do Shipper hoặc Admin xác nhận |
 | `SEC-1` | Đăng nhập cho mọi thao tác, trừ đăng ký và đăng nhập | Security and Access Control Testing | Ma trận vai trò × thao tác, mỗi ô thử qua giao diện và qua request trực tiếp | Phức tạp |  |
 | `SEC-2` | Customer chỉ tạo đơn đứng tên mình, chỉ xem đơn và yêu cầu hoàn hàng của mình | Security and Access Control Testing | Ma trận vai trò × thao tác, mỗi ô thử qua giao diện và qua request trực tiếp | Phức tạp | Có phiên Customer thứ hai |
 | `SEC-3` | Customer chỉ hoàn hàng cho đơn của mình | Security and Access Control Testing | Ma trận vai trò × thao tác, mỗi ô thử qua giao diện và qua request trực tiếp | Phức tạp |  |
@@ -230,7 +231,7 @@ Yêu cầu ở SRS mục 3.5; đăng ký và đăng nhập không thuộc 4 tín
 | `OE-1` | Ứng dụng web truy cập qua trình duyệt | Function Testing | Mở các màn hình chính trên trình duyệt | Đơn giản |  |
 | `OE-2` | Chạy đúng trên Chrome cho máy tính | Function Testing | Chạy bộ test trên Chrome cho máy tính, bản ổn định mới nhất | Trung bình | Chrome cho máy tính |
 | `CO-1` | Cập nhật theo sự kiện, không tự tải lại theo chu kỳ | Function Testing | Theo dõi request mạng, không có request tải lại theo chu kỳ | Trung bình |  |
-| `CO-2` | Giao diện bằng tiếng Việt, đúng tên trong SRS | User Interface Testing | Đối chiếu nhãn, tên trạng thái, lý do hoàn hàng, loại sự cố, tên màn hình với SRS (Hình A.2, BR-04, Issue.Report.Type, UI-1) | Đơn giản | Cùng mức với UI-1 |
+| `CO-2` | Giao diện bằng tiếng Việt, đúng tên trong SRS | User Interface Testing | Đối chiếu nhãn, tên trạng thái, lý do hoàn hàng, loại sự cố, tên màn hình với SRS (Hình A.2, BR-04, FR-41, UI-1) | Đơn giản | Cùng mức với UI-1 |
 
 Quy tắc độ phức tạp ở cuối §2.1 áp dụng cho cả bảng này.
 
@@ -258,7 +259,7 @@ Mục này nêu cách kiểm thử: các loại kiểm thử và kỹ thuật ch
 
 **Mục tiêu:** Bảo đảm mỗi yêu cầu chức năng ở SRS §3.1 đến §3.5 chạy đúng với dữ liệu hợp lệ, và bị từ chối kèm lý do với dữ liệu không hợp lệ hay thao tác không được phép. Loại này gồm cả kiểm cập nhật real-time (RT-1, RT-2, ROB-1) vì đó là kiểm hành vi có hay không.
 
-**Kỹ thuật:** Với mỗi dòng ở §2.1 và §2.2 thuộc loại này, mỗi thành viên viết test case của module mình (§4.1) cho đường chính, đường thay thế và từng ngoại lệ, dùng phân vùng tương đương và giá trị biên cho trường nhập. Mỗi ngoại lệ và mỗi bước chuyển trạng thái "chặn" có ít nhất một ca âm. Test case chạy bằng Playwright; kết quả mong đợi là trạng thái đơn, thông báo lỗi hoặc dữ liệu hiển thị đúng theo SRS. Real-time kiểm theo kiểu có/không bằng các phiên trình duyệt chạy song song (các browser context của Playwright). SRS nói thay đổi do Shipper hoặc Admin xác nhận, nên làm cả hai: phiên Shipper xác nhận đổi trạng thái (T3, T4), và phiên Admin xác nhận đổi trạng thái (ví dụ T2, T8, T10, T11 hoặc T12); phiên Customer chủ đơn phải thấy trạng thái mới mà không tải lại trang (RT-1). Phiên Admin đang mở Bảng điều khiển (Track.Admin.List) phải cập nhật khi Shipper hoặc Admin khác đổi trạng thái (RT-2). Thêm một Customer khác đang mở màn hình đơn của mình, phiên này không được nhận cập nhật của đơn kia (RT-1 cộng SEC-2). Hai phiên Admin thao tác cùng một đơn hoặc cùng một yêu cầu dùng để kiểm 2.0.E1 và 6.0.E1.
+**Kỹ thuật:** Với mỗi dòng ở §2.1 và §2.2 thuộc loại này, mỗi thành viên viết test case của module mình (§4.1) cho đường chính, đường thay thế và từng ngoại lệ, dùng phân vùng tương đương và giá trị biên cho trường nhập. Mỗi ngoại lệ và mỗi bước chuyển trạng thái "chặn" có ít nhất một ca âm. Test case chạy bằng Playwright; kết quả mong đợi là trạng thái đơn, thông báo lỗi hoặc dữ liệu hiển thị đúng theo SRS. Real-time kiểm theo kiểu có/không bằng các phiên trình duyệt chạy song song (các browser context của Playwright). SRS nói thay đổi do Shipper hoặc Admin xác nhận, nên làm cả hai: phiên Shipper xác nhận đổi trạng thái (T3, T4), và phiên Admin xác nhận đổi trạng thái (ví dụ T2, T8, T10, T11 hoặc T12); phiên Customer chủ đơn phải thấy trạng thái mới mà không tải lại trang (RT-1). Phiên Admin đang mở Bảng điều khiển (FR-29) phải cập nhật khi Shipper hoặc Admin khác đổi trạng thái (RT-2). Thêm một Customer khác đang mở màn hình đơn của mình, phiên này không được nhận cập nhật của đơn kia (RT-1 cộng SEC-2). Hai phiên Admin thao tác cùng một đơn hoặc cùng một yêu cầu dùng để kiểm 2.0.E1 và 6.0.E1.
 
 **Tiêu chí hoàn thành:** Mọi test case của các dòng §2 loại Function Testing có Result `Pass`, hoặc `Fail` kèm Issue mức Thấp còn mở (mức độ ở §1.4).
 
@@ -270,7 +271,7 @@ Mục này nêu cách kiểm thử: các loại kiểm thử và kỹ thuật ch
 
 **Kỹ thuật:** Dùng năm công cụ dưới đây. Mã Tn, Rn lấy từ bảng ở Phụ lục A.2 của SRS. Hàng là trạng thái hiện tại, cột là trạng thái đích.
 
-(a) Ma trận chuyển trạng thái đơn 9 × 9. Số ở tiêu đề cột là thứ tự trạng thái, cùng thứ tự với cột "Từ" từ trên xuống. Ô hợp lệ ghi mã bước chuyển kèm vai trò kích hoạt; mọi ô còn lại, kể cả đường chéo (đơn "chuyển" sang chính trạng thái đang có), là "chặn". Mỗi ô "chặn" thử hai lần: qua giao diện (không có nút) và qua request gửi thẳng tới server (phải bị từ chối kèm lý do, Track.Update.Valid). T1 không có trạng thái nguồn nên ghi ở dòng "(bắt đầu)". Riêng dòng này, server không từ chối request gửi thẳng mà bỏ qua trạng thái gửi kèm: đơn vẫn bắt đầu ở "Chờ xác nhận" (Order.Done.Store).
+(a) Ma trận chuyển trạng thái đơn 9 × 9. Số ở tiêu đề cột là thứ tự trạng thái, cùng thứ tự với cột "Từ" từ trên xuống. Ô hợp lệ ghi mã bước chuyển kèm vai trò kích hoạt; mọi ô còn lại, kể cả đường chéo (đơn "chuyển" sang chính trạng thái đang có), là "chặn". Mỗi ô "chặn" thử hai lần: qua giao diện (không có nút) và qua request gửi thẳng tới server (phải bị từ chối kèm lý do, FR-23). T1 không có trạng thái nguồn nên ghi ở dòng "(bắt đầu)". Riêng dòng này, server không từ chối request gửi thẳng mà bỏ qua trạng thái gửi kèm: đơn vẫn bắt đầu ở "Chờ xác nhận" (FR-10).
 
 | Từ \\ Sang | 1. Chờ xác nhận | 2. Chờ lấy hàng | 3. Đang giao | 4. Đã giao | 5. Giao không thành công | 6. Đang hoàn hàng | 7. Đã hoàn về người bán | 8. Hư hỏng | 9. Thất lạc |
 |---|---|---|---|---|---|---|---|---|---|
@@ -297,7 +298,7 @@ Sự cố chỉ báo được khi đơn ở "Đang giao" (SRS Phụ lục A.2). 
 | Bị từ chối | chặn | chặn | chặn | chặn |
 | Hoàn tất | chặn | chặn | chặn | chặn |
 
-Mỗi ô "chặn" cũng thử qua giao diện và qua request trực tiếp (Return.Review.Valid). Ở dòng "(bắt đầu)", server bỏ qua trạng thái gửi kèm và yêu cầu vẫn bắt đầu ở "Chờ duyệt" (Return.Request.Store). Hai Admin cùng duyệt một yêu cầu: người thứ hai bị từ chối (6.0.E1). Số yêu cầu mà một đơn được gửi: tối đa một (5.0.E4).
+Mỗi ô "chặn" cũng thử qua giao diện và qua request trực tiếp (FR-40). Ở dòng "(bắt đầu)", server bỏ qua trạng thái gửi kèm và yêu cầu vẫn bắt đầu ở "Chờ duyệt" (FR-33). Hai Admin cùng duyệt một yêu cầu: người thứ hai bị từ chối (6.0.E1). Số yêu cầu mà một đơn được gửi: tối đa một (5.0.E4).
 
 (c) Hai bảng quyết định. Bảng thứ nhất là UC-06, chỉ dùng điều kiện và kết quả SRS đã nêu (BR-05, UC-06).
 
@@ -308,14 +309,14 @@ Mỗi ô "chặn" cũng thử qua giao diện và qua request trực tiếp (Ret
 | "Khác" (kèm mô tả) | Chấp nhận (yêu cầu "Chờ duyệt") | "Đã chấp nhận" (R2) | Không đổi ("Đã giao"): UC-06 bước 4 chỉ đổi trạng thái đơn khi lý do thuộc BR-05 (BR-01) |
 | Bất kỳ lý do | Từ chối (yêu cầu "Chờ duyệt") | "Bị từ chối" (R3) | Không đổi ("Đã giao") |
 | Bất kỳ lý do | Ghi nhận hoàn tất (yêu cầu "Đã chấp nhận") | "Hoàn tất" (R4) | Không đổi |
-| Bất kỳ lý do | Chấp nhận, từ chối hoặc hoàn tất khi yêu cầu không ở trạng thái tương ứng | Không đổi, báo lý do (6.0.E1 cho yêu cầu không còn ở "Chờ duyệt"; Return.Review.Valid cho bước không có trên Hình A.2, ví dụ hoàn tất yêu cầu chưa ở "Đã chấp nhận") | Không đổi |
+| Bất kỳ lý do | Chấp nhận, từ chối hoặc hoàn tất khi yêu cầu không ở trạng thái tương ứng | Không đổi, báo lý do (6.0.E1 cho yêu cầu không còn ở "Chờ duyệt"; FR-40 cho bước không có trên Hình A.2, ví dụ hoàn tất yêu cầu chưa ở "Đã chấp nhận") | Không đổi |
 
 Bảng thứ hai là bước 3 của UC-07: loại sự cố, trạng thái đơn và việc số lần giao không thành công đã đạt giới hạn (BR-06; giới hạn 3 lần) quyết định đi bước 4, bước 5 hay ngoại lệ 7.0.E1.
 
 | Loại sự cố | Trạng thái đơn | Số lần giao không thành công | Kết quả |
 |---|---|---|---|
 | "Giao không thành công" | "Giao không thành công" | Đạt giới hạn, 3 lần (BR-06) | Bước 4: Admin chuyển đơn sang "Đang hoàn hàng" (T7) rồi ghi kết quả |
-| "Giao không thành công" | "Giao không thành công", chưa sang "Đang hoàn hàng" | Đạt giới hạn, 3 lần (BR-06) | Ghi kết quả (Issue.Resolve.Result) bị từ chối với cả ba sự cố của đơn: Admin phải chuyển đơn sang "Đang hoàn hàng" (T7) trước |
+| "Giao không thành công" | "Giao không thành công", chưa sang "Đang hoàn hàng" | Đạt giới hạn, 3 lần (BR-06) | Ghi kết quả (FR-50) bị từ chối với cả ba sự cố của đơn: Admin phải chuyển đơn sang "Đang hoàn hàng" (T7) trước |
 | "Giao không thành công" | "Giao không thành công" | Chưa đạt giới hạn, dưới 3 lần (BR-06) | Bước 5: ghi kết quả; Admin yêu cầu chuyển trả lại thì 7.0.E1 từ chối |
 | "Giao không thành công" | Không còn là "Giao không thành công" (ví dụ đã giao lại, T6) | Bất kỳ | Bước 5: ghi kết quả |
 | "Hàng hỏng" hoặc "Thất lạc" | Bất kỳ | Bất kỳ | Bước 5: ghi kết quả |
@@ -360,11 +361,11 @@ Giá trị biên của BR-06 (giới hạn 3 lần): đơn giao không thành c�
 
 **Mục tiêu:** Bảo đảm dữ liệu đơn hàng, yêu cầu hoàn hàng, sự cố và lịch sử trạng thái được lưu đúng, không mất, không bị sửa, và giao dịch tạo đơn hoàn tác đủ khi lỗi.
 
-**Kỹ thuật:** Sau mỗi thao tác đổi trạng thái đơn (T1 đến T12), đọc lại cơ sở dữ liệu và kiểm bản ghi lịch sử: người đổi, thời điểm, trạng thái cũ, trạng thái mới (Track.Update.History); bản ghi đầu của đơn có trạng thái cũ để trống (T1). Kiểm mã đơn hàng, mã vận đơn, mã yêu cầu hoàn hàng và mã sự cố là duy nhất khi tạo nhiều bản ghi liên tiếp. Ép lỗi giữa chừng khi lưu đơn và kiểm rollback: không còn đơn, không còn bản ghi lịch sử, Customer nhận lý do (Order.Done.Failure, Order.Done.Reason). Gửi request sửa hoặc xóa bản ghi lịch sử, phải bị từ chối và cơ sở dữ liệu không đổi (DI-1). Kiểm SEC-10: không có mật khẩu đọc lại được trong cơ sở dữ liệu; mật khẩu 64 ký tự vẫn đăng nhập được.
+**Kỹ thuật:** Sau mỗi thao tác đổi trạng thái đơn (T1 đến T12), đọc lại cơ sở dữ liệu và kiểm bản ghi lịch sử: người đổi, thời điểm, trạng thái cũ, trạng thái mới (FR-24); bản ghi đầu của đơn có trạng thái cũ để trống (T1). Kiểm mã đơn hàng, mã vận đơn, mã yêu cầu hoàn hàng và mã sự cố là duy nhất khi tạo nhiều bản ghi liên tiếp. Ép lỗi giữa chừng khi lưu đơn và kiểm rollback: không còn đơn, không còn bản ghi lịch sử, Customer nhận lý do (FR-13, FR-14). Gửi request sửa hoặc xóa bản ghi lịch sử, phải bị từ chối và cơ sở dữ liệu không đổi (DI-1). Kiểm SEC-10: không có mật khẩu đọc lại được trong cơ sở dữ liệu; mật khẩu 64 ký tự vẫn đăng nhập được.
 
 **Tiêu chí hoàn thành:** Mọi thao tác đổi trạng thái đơn (T1 đến T12) ở vòng đời 1 đến 5 (§3.1.2) để lại đúng một bản ghi lịch sử với bốn trường đúng; không có mã trùng; rollback không để lại dữ liệu; DI-1 bị từ chối ở mọi lần thử; SEC-10 đạt (không có mật khẩu đọc lại được, mật khẩu 64 ký tự đăng nhập được).
 
-**Lưu ý đặc biệt:** Server giữ dữ liệu trong bộ nhớ, không có database server (§1.5, §4.2), nên "đọc lại cơ sở dữ liệu" nghĩa là đọc qua API hoặc qua đối tượng lưu trữ của server trong test. Ép lỗi giữa chừng dùng header `X-Simulate-Failure` của server, với bốn điểm lỗi `ORDER_STORE`, `ORDER_HISTORY`, `ORDER_SUCCESS`, `DELIVERY_STORE` (TV4 làm). Lịch sử hiển thị theo thứ tự từ cũ đến mới (Track.View.History); kiểm lưu trữ không phụ thuộc điều đó.
+**Lưu ý đặc biệt:** Server giữ dữ liệu trong bộ nhớ, không có database server (§1.5, §4.2), nên "đọc lại cơ sở dữ liệu" nghĩa là đọc qua API hoặc qua đối tượng lưu trữ của server trong test. Ép lỗi giữa chừng dùng header `X-Simulate-Failure` của server, với bốn điểm lỗi `ORDER_STORE`, `ORDER_HISTORY`, `ORDER_SUCCESS`, `DELIVERY_STORE` (TV4 làm). Lịch sử hiển thị theo thứ tự từ cũ đến mới (FR-27); kiểm lưu trữ không phụ thuộc điều đó.
 
 #### 3.1.5 Security and Access Control Testing
 
@@ -374,7 +375,7 @@ Giá trị biên của BR-06 (giới hạn 3 lần): đơn giao không thành c�
 
 **Tiêu chí hoàn thành:** Mọi ô của ma trận có kết quả đúng ở cả hai cách thử. SEC-11 cho cùng mã trạng thái và cùng một thông báo ở cả ba trường hợp. Không còn Issue mức Nghiêm trọng về phân quyền.
 
-**Lưu ý đặc biệt:** Mọi sai phân quyền là mức Nghiêm trọng (§1.4), nên gặp một ô sai thì người test báo ngay cho TV4, không chờ hết bộ test. Đăng nhập bằng email và mật khẩu (Account.Login.Credentials).
+**Lưu ý đặc biệt:** Mọi sai phân quyền là mức Nghiêm trọng (§1.4), nên gặp một ô sai thì người test báo ngay cho TV4, không chờ hết bộ test. Đăng nhập bằng email và mật khẩu (FR-58).
 
 #### 3.1.6 Regression Testing
 
@@ -428,7 +429,7 @@ ID test case là chuỗi cố định dạng `TC-<MODULE>-<NNN>`, không dùng c
 | TRK | FE-2 Theo dõi vận chuyển | `TC-TRK-001` … |
 | RET | FE-3 Hoàn hàng | `TC-RET-001` … |
 | ISS | FE-4 Xử lý ngoại lệ | `TC-ISS-001` … |
-| ACC | Tài khoản (Account.*) | `TC-ACC-001` … |
+| ACC | Tài khoản (FR-51 đến FR-59) | `TC-ACC-001` … |
 | NFR | RT, SEC, ROB, UI, CI, DI, OE, CO | `TC-NFR-001` … |
 | BCT | Business Cycle Testing (§3.1.2) | `TC-BCT-001` … |
 
@@ -471,7 +472,7 @@ Danh sách việc test của từng người (test gì, ai test, đã xong chưa
 
 ## 5 Mốc kiểm thử và ước lượng
 
-Người ước lượng: TV2. Phương pháp: expert-based (slide 30), TV2 dựa vào kinh nghiệm để ước lượng công cho một dòng ở mỗi mức độ phức tạp, gồm đọc yêu cầu, viết test case và chuẩn bị dữ liệu. Số dòng lấy từ cột "Độ phức tạp" của §2 (94 dòng). 14 dòng thêm ngày 13/11/2026 (9 `Account.*`, `5.0.E4`, `CO-2`, `SEC-10`, `SEC-11`, `DI-2`) và dòng `Track.View.Shipper` thêm ngày 26/12/2026 áp dụng quy tắc độ phức tạp của TV2 ở cuối §2.1. Công unit test do TV3, TV4 ước lượng ở giai đoạn 2. Một person-day tính là 8 giờ làm việc.
+Người ước lượng: TV2. Phương pháp: expert-based (slide 30), TV2 dựa vào kinh nghiệm để ước lượng công cho một dòng ở mỗi mức độ phức tạp, gồm đọc yêu cầu, viết test case và chuẩn bị dữ liệu. Số dòng lấy từ cột "Độ phức tạp" của §2 (94 dòng). 14 dòng thêm ngày 13/11/2026 (9 yêu cầu `FR-51` đến `FR-59`, `5.0.E4`, `CO-2`, `SEC-10`, `SEC-11`, `DI-2`) và dòng `FR-28` thêm ngày 26/12/2026 áp dụng quy tắc độ phức tạp của TV2 ở cuối §2.1. Công unit test do TV3, TV4 ước lượng ở giai đoạn 2. Một person-day tính là 8 giờ làm việc.
 
 | Độ phức tạp | Số dòng | Công mỗi dòng (person-day) | Tổng (person-day) |
 |---|---|---|---|
@@ -499,7 +500,7 @@ Các mốc (slide 33):
 | Test execution | 40,35 (bằng dòng Cộng ở bảng lượt chạy) | 27/11/2026 | Chưa xác định |
 | Test evaluation (Test Report) | 1 | Chưa xác định | Chưa xác định |
 
-Test design kết thúc 27/11/2026, ngày 423 TC lên `main`; Test execution bắt đầu cùng ngày. Trong 69 person-day của Test design có 0,25 person-day cho `Track.View.Shipper`, thêm ngày 26/12/2026. Chưa có hạn cuối kỳ, nên ngày kết thúc của Test execution và Test evaluation chưa xác định. Khi có hạn, Test Plan cập nhật tiếp.
+Test design kết thúc 27/11/2026, ngày 423 TC lên `main`; Test execution bắt đầu cùng ngày. Trong 69 person-day của Test design có 0,25 person-day cho `FR-28`, thêm ngày 26/12/2026. Chưa có hạn cuối kỳ, nên ngày kết thúc của Test execution và Test evaluation chưa xác định. Khi có hạn, Test Plan cập nhật tiếp.
 
 ## 6 Sản phẩm bàn giao
 

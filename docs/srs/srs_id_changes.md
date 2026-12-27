@@ -47,3 +47,88 @@ Nguồn đối chiếu: `srs/source/00_id_index.md` bản 02/11/2026 (61 FR, C-1
 ## 3. Không còn
 
 - Hai phần tử dữ liệu "Admin xử lý", "thời điểm xử lý" (§4.2, ERD): bỏ vì không FR nào tạo ra. Không phải ID, chỉ ảnh hưởng ca kiểm dữ liệu nếu đã viết.
+
+## 4. Đổi mã yêu cầu chức năng ở SRS 1.2 (27/12/2026)
+
+Mọi mã dạng Nhóm.Việc.ChiTiết đổi sang FR-x, đánh số theo thứ tự ở mục 3 của SRS. Nội dung yêu cầu không đổi. Bản ghi cũ (lịch sử sửa đổi, Issue, PR trước ngày này) vẫn dùng mã cũ.
+
+| Mã mới | Mã cũ |
+|---|---|
+| FR-1 | Order.Create.Product |
+| FR-2 | Order.Create.Quantity |
+| FR-3 | Order.Create.Receiver |
+| FR-4 | Order.Create.Phone |
+| FR-5 | Order.Create.Address |
+| FR-6 | Order.Create.Required |
+| FR-7 | Order.Create.Format |
+| FR-8 | Order.Confirm.Display |
+| FR-9 | Order.Confirm.Prompt |
+| FR-10 | Order.Done.Store |
+| FR-11 | Order.Done.History |
+| FR-12 | Order.Done.Success |
+| FR-13 | Order.Done.Failure |
+| FR-14 | Order.Done.Reason |
+| FR-15 | Track.Assign.List |
+| FR-16 | Track.Assign.Shipment |
+| FR-17 | Track.Assign.Shipper |
+| FR-18 | Track.Assign.Status |
+| FR-19 | Track.Update.List |
+| FR-20 | Track.Update.Next |
+| FR-21 | Track.Update.Confirm |
+| FR-22 | Track.Update.Status |
+| FR-23 | Track.Update.Valid |
+| FR-24 | Track.Update.History |
+| FR-25 | Track.View.List |
+| FR-26 | Track.View.Current |
+| FR-27 | Track.View.History |
+| FR-28 | Track.View.Shipper |
+| FR-29 | Track.Admin.List |
+| FR-30 | Return.Request.Eligible |
+| FR-31 | Return.Request.Window |
+| FR-32 | Return.Request.Reason |
+| FR-33 | Return.Request.Store |
+| FR-34 | Return.View.Status |
+| FR-35 | Return.Review.List |
+| FR-36 | Return.Review.Approve |
+| FR-37 | Return.Review.Reject |
+| FR-38 | Return.Review.OrderStatus |
+| FR-39 | Return.Review.Complete |
+| FR-40 | Return.Review.Valid |
+| FR-41 | Issue.Report.Type |
+| FR-42 | Issue.Report.Store |
+| FR-43 | Issue.Report.Status |
+| FR-44 | Issue.Resolve.List |
+| FR-45 | Issue.Resolve.Return |
+| FR-46 | Issue.Resolve.Returned |
+| FR-47 | Issue.Resolve.Lost |
+| FR-48 | Issue.Resolve.LostStore |
+| FR-49 | Issue.Resolve.LostStatus |
+| FR-50 | Issue.Resolve.Result |
+| FR-51 | Account.Register.Fields |
+| FR-52 | Account.Register.Required |
+| FR-53 | Account.Register.Email |
+| FR-54 | Account.Register.Unique |
+| FR-55 | Account.Register.Password |
+| FR-56 | Account.Register.Phone |
+| FR-57 | Account.Register.Role |
+| FR-58 | Account.Login.Credentials |
+| FR-59 | Account.Login.Fail |
+
+Dẫn chiếu cả nhóm đổi thành dải mã:
+
+| Nhóm cũ | Mã mới |
+|---|---|
+| Order.Create | FR-1 đến FR-7 |
+| Order.Confirm | FR-8, FR-9 |
+| Order.Done | FR-10 đến FR-14 |
+| Track.Assign | FR-15 đến FR-18 |
+| Track.Update | FR-19 đến FR-24 |
+| Track.View | FR-25 đến FR-28 |
+| Track.Admin | FR-29 |
+| Return.Request | FR-30 đến FR-33 |
+| Return.View | FR-34 |
+| Return.Review | FR-35 đến FR-40 |
+| Issue.Report | FR-41 đến FR-43 |
+| Issue.Resolve | FR-44 đến FR-50 |
+| Account.Register | FR-51 đến FR-57 |
+| Account.Login | FR-58, FR-59 |

@@ -7,8 +7,8 @@ TypeScript nên dùng Vitest.
 
 Nguồn test case: Unit Test Case của Lab2 (lab2-team10.xls, cùng nội dung Unit Test Case.xls của Lab4),
 2 đơn vị, 10 UTCID.
-Code được test: hàm validateRegisterInput trong src/utils/validation.ts, ứng dụng phiên bản 1.0.0
-(bản ngày 20/11/2026).
+Code được test: hàm validateRegisterInput trong src/utils/validation.ts, mã nguồn trên nhánh main
+ngày 27/12/2026.
 
 ======================================================================
 1. CÁC BƯỚC CỦA ĐỀ LAB3 VÀ CÁCH LÀM
@@ -26,7 +26,7 @@ Code được test: hàm validateRegisterInput trong src/utils/validation.ts, �
    -> results/vitest-result.txt         log kết quả (từng UTCID và dòng tổng)
       results/html-report/              báo cáo HTML của Vitest
       results/vitest-html-report.png    ảnh chụp báo cáo HTML
-   Kết quả: 2 file test, 10/10 UTCID passed.
+   Kết quả ngày 27/12/2026: 2 file test, 10/10 UTCID passed.
 
 Đối chiếu UTCID với test:
   Function6 EmailFormat
@@ -45,7 +45,7 @@ Code được test: hàm validateRegisterInput trong src/utils/validation.ts, �
 ======================================================================
 2. TỰ CHẠY LẠI (PowerShell, cần Node.js 18+, có mạng để npm ci)
 ======================================================================
-Mở thư mục mã nguồn ứng dụng phiên bản 1.0.0 (thư mục có file package.json) và cài thư viện:
+Mở thư mục mã nguồn ứng dụng, nhánh main (thư mục có file package.json) và cài thư viện:
 
   cd <thư mục mã nguồn ứng dụng>
   npm ci
