@@ -9,7 +9,7 @@ Cập nhật 09/12/2026: các dòng về sự kiện trạng thái và đăng xu
 ## 1. Phạm vi và cách rà
 
 - Code: `origin/main` tại `d4273fb` (đã merge PR #36). Đọc qua `git archive`/`git show`, không checkout.
-- ID yêu cầu lấy từ `docs/srs/SRS.md`: 58 FR con (Order, Track, Return, Issue, Account), 13 ngoại lệ `x.0.Ey`, 18 NFR (RT, SEC, ROB, DI, UI, CI), 4 ràng buộc OE/CO và 7 BR. AS-1 đến AS-5, FE-1 đến FE-4 là giả định và tên tính năng nên không đưa vào bảng.
+- ID yêu cầu lấy từ `docs/requirements/srs.md` (lần rà này dùng bản cũ ở `docs/srs/`): 58 FR con (Order, Track, Return, Issue, Account), 13 ngoại lệ `x.0.Ey`, 18 NFR (RT, SEC, ROB, DI, UI, CI), 4 ràng buộc OE/CO và 7 BR. AS-1 đến AS-5, FE-1 đến FE-4 là giả định và tên tính năng nên không đưa vào bảng.
 - TC hệ thống: `docs/testing/system-test-cases.xlsx`, 423 TC ở 7 sheet. ID được tính là "có TC" khi tên TC nhắc ID đó.
 - Unit test: `docs/testing/unit-test-report.md` và 13 tệp trong `tests/unit/`. Cột Unit ghi tên tệp viết tắt:
   - S-api = `server-api-endpoints.test.ts`, S-br = `server-business-rules.test.ts`, S-sm = `server-order-statemachine.test.ts`, S-ri = `server-ret-iss-system-execution.test.ts`, S-seed = `server-seed-and-failure-injection.test.ts`
@@ -61,7 +61,7 @@ Ký hiệu ở cột Khoảng trống: "Đủ" nghĩa là đã có TC hệ thố
 | Track.Update.Next | Chỉ chọn T3, T4, T6 | `ShipperDeliveryPage.tsx:258-360` | TC-TRK-011..016 | F-shp:79 | Đủ phía UI |
 | Track.Update.Confirm | Hỏi xác nhận trước khi lưu | `ShipperDeliveryPage.tsx:188, 468` | TC-TRK-017..020 | F-shp:127 | Đủ |
 | Track.Update.Status | Lưu trạng thái đã chọn | `St:289-341`, `R:497-529` | TC-TRK-021..024 | S-sm:37, 46, 81 | Đủ |
-| Track.Update.Valid | Từ chối bước chuyển ngoài Hình A.2 | `St:309-324`, `R:526` | TC-TRK-025..032, BCT | S-sm:55, F-shp:218 | Lệch: `action` thiếu hoặc lạ thì `St:307` giữ nguyên trạng thái nhưng vẫn ghi lịch sử và trả 200. Thiếu unit cho trường hợp này |
+| Track.Update.Valid | Từ chối bước chuyển ngoài Hình 3 | `St:309-324`, `R:526` | TC-TRK-025..032, BCT | S-sm:55, F-shp:218 | Lệch: `action` thiếu hoặc lạ thì `St:307` giữ nguyên trạng thái nhưng vẫn ghi lịch sử và trả 200. Thiếu unit cho trường hợp này |
 | Track.Update.History | Lưu người đổi, thời điểm, trạng thái cũ và mới | `St:274, 329, 455, 606`, `R:593, 643` | TC-TRK-028.., TC-RET-051 | S-sm (gián tiếp) | Thiếu unit kiểm đủ 4 trường ở mọi lối chuyển (nhất là `R:593`, `R:643`, `St:606` vốn không ghi `changedByEmail`) |
 | Track.View.List | DS đơn của chính Customer | `features/orders/CustomerHomePage.tsx:28`, `R:404` | TC-TRK-033..035 | F-ord:93 | Lệch: giới hạn 20 đơn như Track.Assign.List. Thiếu unit server lọc theo `customerId` |
 | Track.View.Current | Trạng thái hiện tại | `features/orders/OrderDetailPage.tsx:45`, `features/shipments/ShipmentTrackingPage.tsx:34` | TC-TRK-036..037 | F-ord:221 | Đủ |
@@ -153,7 +153,7 @@ Ký hiệu ở cột Khoảng trống: "Đủ" nghĩa là đã có TC hệ thố
 
 | ID | Mô tả ngắn | Code | TC hệ thống | Unit test | Khoảng trống |
 |---|---|---|---|---|---|
-| BR-01 | Chỉ chuyển theo Hình A.2 | `St:309-324, 584, 639`, `R:578, 634` | TC-BCT-026..034 và các TC Valid | S-sm:55 | Xem Track.Update.Valid và Return.Review.Valid |
+| BR-01 | Chỉ chuyển theo Hình 3 | `St:309-324, 584, 639`, `R:578, 634` | TC-BCT-026..034 và các TC Valid | S-sm:55 | Xem Track.Update.Valid và Return.Review.Valid |
 | BR-02 | Chỉ hoàn đơn "Đã giao" | `St:540` | TC-RET-002, 067.. | S-ri:41 | Đủ |
 | BR-03 | 15 ngày | `St:544-549`, `utils/date.ts:36` | TC-RET-003..006 | S-ri:56, F-val:23 | Xem Return.Request.Window |
 | BR-04 | 3 lý do, "Khác" cần mô tả | `constants/status-map.ts`, `St:526` | TC-RET-013, 080.. | F-ret:140 | Server không kiểm danh sách lý do |

@@ -19,7 +19,7 @@ Server, cơ sở dữ liệu, xác thực/phân quyền, real-time.
 |---|---|---|
 | SRS bản cuối (TV1, 05/11) | §3 Yêu cầu chức năng | Mỗi FR là một việc server phải làm |
 | SRS bản cuối | §4 ERD và từ điển dữ liệu | Thiết kế cơ sở dữ liệu |
-| SRS bản cuối | Phụ lục A.2 Sơ đồ trạng thái, §7 Quy tắc nghiệp vụ | Chuyển trạng thái nào hợp lệ; luật nào server phải chặn |
+| SRS bản cuối | Phụ lục A Sơ đồ trạng thái; `business-rules.md` | Chuyển trạng thái nào hợp lệ; luật nào server phải chặn |
 | SRS bản cuối | §6.1 Real-time, §6.2 Bảo mật, §6.3 ROB | Đẩy trạng thái theo sự kiện; phân quyền theo vai trò; xử lý khi client kết nối lại |
 | Test Plan bản cuối (TV2) | §3.1.4 Data and Database Integrity, §3.1.5 Security and Access Control | Server sẽ được kiểm những gì |
 | File tổng quan | Mục 7 | Công cụ đề xuất cho backend |

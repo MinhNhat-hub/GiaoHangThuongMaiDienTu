@@ -15,6 +15,7 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 | TV2 | 18/12/2026 | Ghi server, mockup và công cụ đang dùng; chốt lưu dữ liệu trong bộ nhớ; đóng mốc Test design, ước lượng công Test execution | 1.1 |
 | TV1 | 26/12/2026 | Đồng bộ với SRS 1.1 (94 ID, thêm `Track.View.Shipper`) và Test Specification 1.1; ghi kỹ thuật cho các quyết định C-16 đến C-39 | 1.2 |
 | TV1 | 27/12/2026 | Đổi mã yêu cầu chức năng sang FR-1 đến FR-59 theo SRS 1.2; không đổi phạm vi, kỹ thuật hay ước lượng | 1.3 |
+| TV1 | 27/12/2026 | Đổi tham chiếu theo SRS 1.3 (số mục, số hình, đường dẫn); không đổi phạm vi, kỹ thuật hay ước lượng | 1.4 |
 
 ## 1 Giới thiệu
 
@@ -28,15 +29,15 @@ Tài liệu gồm sáu mục theo cấu trúc của slide Test Plan (tài liệu
 
 ### 1.2 Thông tin nền
 
-Tóm tắt dự án, các vai trò người dùng và 4 tính năng của phiên bản 1.0 nằm ở SRS §1.3, tài liệu này không viết lại. Test Plan dựa trên bản SRS 1.2 ngày 27/12/2026. Bản 1.2 có 94 ID như bản 1.1 và đổi mã yêu cầu chức năng sang FR-1 đến FR-59; các quyết định C-16 đến C-39 đã ghi vào yêu cầu liên quan.
+Tóm tắt dự án, các vai trò người dùng và 4 tính năng của phiên bản 1.0 nằm ở mục 2 của Vision and Scope và mục 2.2 của SRS, tài liệu này không viết lại. Test Plan dựa trên bản SRS 1.3 ngày 27/12/2026. Bản 1.3 có 94 ID như bản 1.2 và tách Use Case, quy tắc nghiệp vụ ra tài liệu riêng; các quyết định C-16 đến C-39 đã ghi vào yêu cầu liên quan.
 
 ### 1.3 Tài liệu tham chiếu
 
-1. Nhóm 10. Đặc tả yêu cầu phần mềm (SRS) v1.2, `docs/srs/SRS.md`. Nguồn của mọi ID ở §2.
-2. Giảng viên. Test Plan, slide bài giảng môn SE113 (`4_Test-Plan_v1.0.pdf`), cập nhật 03/2014. Đây là tài liệu [4] của SRS và là nguồn của cấu trúc sáu mục.
+1. Nhóm 10. Đặc tả yêu cầu phần mềm (SRS) v1.3, `docs/requirements/srs.md`; Use Case, `docs/requirements/use-cases.md`; Quy tắc nghiệp vụ, `docs/requirements/business-rules.md`; Vision and Scope, `docs/requirements/vision-and-scope.md`. Nguồn của mọi ID ở §2.
+2. Giảng viên. Test Plan, slide bài giảng môn SE113 (`4_Test-Plan_v1.0.pdf`), cập nhật 03/2014. Đây là nguồn của cấu trúc sáu mục.
 3. Nhóm 10. Backlog dự án (`BackLogPlan.xlsx`) và bản phân công theo backlog, `docs/plan/04_backlog_assignment.md`.
 4. Giảng viên. Mẫu `Template_Test Case.xls` (Lab1), dùng cho test case hệ thống, và mẫu `Template_Unit Test Case.xls` (Lab2), dùng cho unit test case.
-5. Nhóm 10. Test Specification 1.2, `docs/testing/test-specification.md`. Nguồn của mọi test case và của bảng giá trị biên.
+5. Nhóm 10. Test Specification 1.3, `docs/testing/test-specification.md`. Nguồn của mọi test case và của bảng giá trị biên.
 
 ### 1.4 Phạm vi kiểm thử
 
@@ -47,7 +48,7 @@ Tóm tắt dự án, các vai trò người dùng và 4 tính năng của phiên
 | Loại kiểm thử | Làm? | Lý do |
 |---|---|---|
 | Function Testing | Có (§3.1.1) | Kiểm mọi yêu cầu chức năng ở SRS §3.1 đến §3.5 |
-| Business Cycle Testing | Có (§3.1.2) | Chạy trọn vòng đời đơn (tạo, phân công, giao, hoàn hàng hoặc sự cố) và kiểm từng BR ở SRS §7. Phần "chức năng chạy theo lịch định kỳ" của slide không áp dụng, vì hệ thống chạy theo sự kiện |
+| Business Cycle Testing | Có (§3.1.2) | Chạy trọn vòng đời đơn (tạo, phân công, giao, hoàn hàng hoặc sự cố) và kiểm từng BR ở Quy tắc nghiệp vụ. Phần "chức năng chạy theo lịch định kỳ" của slide không áp dụng, vì hệ thống chạy theo sự kiện |
 | User Interface Testing | Có (§3.1.3) | Ứng dụng web có giao diện. Tiêu chí hoàn thành là khớp mockup (TV3 làm ở giai đoạn 2) |
 | Data and Database Integrity Testing | Có (§3.1.4) | Dữ liệu đơn và lịch sử trạng thái phải lưu đúng. Đây là cơ sở để theo dõi đơn và giải quyết thất lạc |
 | Security and Access Control Testing | Có (§3.1.5) | Phân quyền theo vai trò (SEC-x) |
@@ -99,7 +100,7 @@ Bảng ở mục này là ma trận truy vết: mỗi ID trong SRS có ít nhấ
 
 ### 2.1 Yêu cầu chức năng
 
-Mỗi ngoại lệ của Use Case nằm ở tính năng chứa Use Case đó (UC-01 ở FE-1; UC-02, UC-04 ở FE-2; UC-05, UC-06 ở FE-3; UC-07 ở FE-4), trừ 3.0.E1, 3.0.E2, 3.0.E3 của UC-03 là ngoại lệ báo sự cố nên nằm ở FE-4 theo SRS §3.4.1.
+Mỗi ngoại lệ của Use Case nằm ở tính năng chứa Use Case đó (UC-01 ở FE-1; UC-02, UC-04 ở FE-2; UC-05, UC-06 ở FE-3; UC-07 ở FE-4), trừ 3.0.E1, 3.0.E2, 3.0.E3 của UC-03 là ngoại lệ báo sự cố nên nằm ở FE-4 theo SRS §3.4.
 
 #### 2.1.1 FE-1 Tạo đơn hàng
 
@@ -134,7 +135,7 @@ Mỗi ngoại lệ của Use Case nằm ở tính năng chứa Use Case đó (UC
 | `FR-20` | Chỉ hiện trạng thái kế tiếp T3, T4, T6 | Function Testing, Business Cycle Testing | Chuyển trạng thái; giá trị biên của BR-06: sau sự cố thứ 2 (T6 hợp lệ), sau sự cố thứ 3 (T6 bị chặn) | Phức tạp | Phụ thuộc đếm theo BR-06; giới hạn 3, biên 2 và 3 |
 | `FR-21` | Yêu cầu Shipper xác nhận | Function Testing | Chuyển trạng thái | Đơn giản | Không đồng ý thì không lưu gì |
 | `FR-22` | Chuyển sang trạng thái Shipper chọn | Function Testing, Business Cycle Testing | Chuyển trạng thái (T3, T4, T6) | Trung bình |  |
-| `FR-23` | Từ chối bước chuyển không có trên Hình A.2 | Function Testing, Business Cycle Testing, Security and Access Control Testing | Chuyển trạng thái (bước không hợp lệ) + gửi request trực tiếp tới server | Trung bình | Ví dụ Đã giao quay về Đang giao |
+| `FR-23` | Từ chối bước chuyển không có trên Hình 3 | Function Testing, Business Cycle Testing, Security and Access Control Testing | Chuyển trạng thái (bước không hợp lệ) + gửi request trực tiếp tới server | Trung bình | Ví dụ Đã giao quay về Đang giao |
 | `FR-24` | Lưu người đổi, thời điểm, trạng thái cũ và mới | Function Testing, Data and Database Integrity Testing | Chuyển trạng thái, kiểm bản ghi sau thay đổi do mỗi vai trò | Phức tạp | Bất kể ai thay đổi |
 | `FR-25` | Customer xem đơn của mình | Function Testing, Security and Access Control Testing | Phân vùng tương đương + giá trị biên | Phức tạp | Phân quyền xem SEC-2 |
 | `FR-26` | Xem trạng thái hiện tại của đơn | Function Testing | Chuyển trạng thái | Đơn giản |  |
@@ -158,7 +159,7 @@ Mỗi ngoại lệ của Use Case nằm ở tính năng chứa Use Case đó (UC
 | `FR-37` | Từ chối yêu cầu, chỉ khi đã nhập lý do từ chối | Function Testing | Chuyển trạng thái (R3); lý do từ chối: rỗng, chỉ khoảng trắng, 1, 500, 501 ký tự | Trung bình | Lý do từ chối bắt buộc |
 | `FR-38` | Chuyển đơn sang Hư hỏng hoặc Thất lạc theo lý do | Function Testing, Business Cycle Testing | Bảng quyết định (lý do × trạng thái đơn, T11, T12) | Trung bình | Một yêu cầu cho mỗi đơn |
 | `FR-39` | Ghi nhận Hoàn tất cho yêu cầu Đã chấp nhận | Function Testing | Chuyển trạng thái (R4) | Trung bình |  |
-| `FR-40` | Từ chối bước chuyển yêu cầu không có trên Hình A.2 | Function Testing, Business Cycle Testing, Security and Access Control Testing | Chuyển trạng thái (bước không hợp lệ) + gửi request trực tiếp tới server | Trung bình |  |
+| `FR-40` | Từ chối bước chuyển yêu cầu không có trên Hình 3 | Function Testing, Business Cycle Testing, Security and Access Control Testing | Chuyển trạng thái (bước không hợp lệ) + gửi request trực tiếp tới server | Trung bình |  |
 | `5.0.E1` | Đơn chưa ở trạng thái Đã giao | Function Testing | Bảng quyết định (trạng thái đơn; đơn sai trạng thái và đã có yêu cầu) | Trung bình | Sai nhiều điều kiện thì báo lỗi đầu tiên: trạng thái, thời hạn, đã có yêu cầu |
 | `5.0.E2` | Quá thời hạn yêu cầu hoàn hàng | Function Testing | Giá trị biên quanh mốc hết hạn: + 15 × 24 giờ (hợp lệ), + 15 × 24 giờ + 1 phút (quá hạn); đơn quá hạn và đã có yêu cầu | Trung bình | 15 × 24 giờ, tính cả đúng mốc |
 | `5.0.E3` | Chưa chọn lý do hoàn hàng, hoặc chọn "Khác" mà chưa nhập mô tả | Function Testing | Phân vùng tương đương + giá trị biên | Đơn giản |  |
@@ -186,7 +187,7 @@ Mỗi ngoại lệ của Use Case nằm ở tính năng chứa Use Case đó (UC
 
 #### 2.1.5 Tài khoản
 
-Yêu cầu ở SRS mục 3.5; đăng ký và đăng nhập không thuộc 4 tính năng của đề bài (SRS §1.3).
+Yêu cầu ở SRS mục 3.5; đăng ký và đăng nhập không thuộc 4 tính năng của đề bài.
 
 | Mã yêu cầu (SRS) | Tên ngắn | Loại kiểm thử | Kỹ thuật thiết kế | Độ phức tạp | Ghi chú |
 |---|---|---|---|---|---|
@@ -231,7 +232,7 @@ Yêu cầu ở SRS mục 3.5; đăng ký và đăng nhập không thuộc 4 tín
 | `OE-1` | Ứng dụng web truy cập qua trình duyệt | Function Testing | Mở các màn hình chính trên trình duyệt | Đơn giản |  |
 | `OE-2` | Chạy đúng trên Chrome cho máy tính | Function Testing | Chạy bộ test trên Chrome cho máy tính, bản ổn định mới nhất | Trung bình | Chrome cho máy tính |
 | `CO-1` | Cập nhật theo sự kiện, không tự tải lại theo chu kỳ | Function Testing | Theo dõi request mạng, không có request tải lại theo chu kỳ | Trung bình |  |
-| `CO-2` | Giao diện bằng tiếng Việt, đúng tên trong SRS | User Interface Testing | Đối chiếu nhãn, tên trạng thái, lý do hoàn hàng, loại sự cố, tên màn hình với SRS (Hình A.2, BR-04, FR-41, UI-1) | Đơn giản | Cùng mức với UI-1 |
+| `CO-2` | Giao diện bằng tiếng Việt, đúng tên trong SRS | User Interface Testing | Đối chiếu nhãn, tên trạng thái, lý do hoàn hàng, loại sự cố, tên màn hình với SRS (Hình 3, BR-04, FR-41, UI-1) | Đơn giản | Cùng mức với UI-1 |
 
 Quy tắc độ phức tạp ở cuối §2.1 áp dụng cho cả bảng này.
 
@@ -239,13 +240,13 @@ Quy tắc độ phức tạp ở cuối §2.1 áp dụng cho cả bảng này.
 
 | Tính năng | Lý do |
 |---|---|
-| Báo cáo thống kê | Ngoài phạm vi phiên bản 1.0 (SRS §1.3, §4.3) |
+| Báo cáo thống kê | Ngoài phạm vi phiên bản 1.0 (Vision and Scope mục 2.3, SRS §4.3) |
 | Quản lý tài khoản Admin, Shipper; xóa dữ liệu cá nhân (AS-2, AS-5) | Ngoài phạm vi; tài khoản Admin và Shipper có sẵn nhờ dữ liệu seed (AS-2). Đăng ký và đăng nhập nay đã thuộc phạm vi (§2.1.5) |
-| Sửa, hủy, tìm kiếm đơn hàng đã lưu | Ngoài phạm vi phiên bản 1.0 (SRS §1.3) |
+| Sửa, hủy, tìm kiếm đơn hàng đã lưu | Ngoài phạm vi phiên bản 1.0 (Vision and Scope mục 2.3) |
 | Thanh toán, phí, hoàn tiền, bồi thường | Hệ thống không xử lý tiền, chỉ ghi nhận kết quả xử lý (BR-07) |
-| Danh mục sản phẩm, đánh giá sản phẩm, kho trung chuyển | Ngoài phạm vi phiên bản 1.0 (SRS §1.3) |
-| Nhiều cửa hàng | Ngoài phạm vi; hệ thống chỉ phục vụ một cửa hàng (AS-1, SRS §1.3) |
-| Giao diện phần mềm và giao diện phần cứng | SRS §5.2 và §5.3 ghi "Không có" |
+| Danh mục sản phẩm, đánh giá sản phẩm, kho trung chuyển | Ngoài phạm vi phiên bản 1.0 (Vision and Scope mục 2.3) |
+| Nhiều cửa hàng | Ngoài phạm vi; hệ thống chỉ phục vụ một cửa hàng (AS-1, Vision and Scope mục 2.3) |
+| Giao diện phần mềm và giao diện phần cứng | SRS §5.2 và §5.3 ghi hệ thống không có hai giao diện này |
 
 Giả định AS-x và quy tắc BR-xx không có dòng riêng ở §2; BR được kiểm ở §3.1.2.
 
@@ -267,9 +268,9 @@ Mục này nêu cách kiểm thử: các loại kiểm thử và kỹ thuật ch
 
 #### 3.1.2 Business Cycle Testing
 
-**Mục tiêu:** Bảo đảm mỗi quy tắc nghiệp vụ BR-01 đến BR-07 được áp dụng đúng trên toàn vòng đời đơn hàng và yêu cầu hoàn hàng: chỉ chuyển trạng thái theo các bước T1 đến T12 và R1 đến R4 của Hình A.2, không có bước nào khác. Phần "chức năng chạy theo lịch định kỳ" của slide không áp dụng, vì hệ thống chạy theo sự kiện (CO-1).
+**Mục tiêu:** Bảo đảm mỗi quy tắc nghiệp vụ BR-01 đến BR-07 được áp dụng đúng trên toàn vòng đời đơn hàng và yêu cầu hoàn hàng: chỉ chuyển trạng thái theo các bước T1 đến T12 và R1 đến R4 của Hình 3, không có bước nào khác. Phần "chức năng chạy theo lịch định kỳ" của slide không áp dụng, vì hệ thống chạy theo sự kiện (CO-1).
 
-**Kỹ thuật:** Dùng năm công cụ dưới đây. Mã Tn, Rn lấy từ bảng ở Phụ lục A.2 của SRS. Hàng là trạng thái hiện tại, cột là trạng thái đích.
+**Kỹ thuật:** Dùng năm công cụ dưới đây. Mã Tn, Rn lấy từ bảng ở Phụ lục A của SRS. Hàng là trạng thái hiện tại, cột là trạng thái đích.
 
 (a) Ma trận chuyển trạng thái đơn 9 × 9. Số ở tiêu đề cột là thứ tự trạng thái, cùng thứ tự với cột "Từ" từ trên xuống. Ô hợp lệ ghi mã bước chuyển kèm vai trò kích hoạt; mọi ô còn lại, kể cả đường chéo (đơn "chuyển" sang chính trạng thái đang có), là "chặn". Mỗi ô "chặn" thử hai lần: qua giao diện (không có nút) và qua request gửi thẳng tới server (phải bị từ chối kèm lý do, FR-23). T1 không có trạng thái nguồn nên ghi ở dòng "(bắt đầu)". Riêng dòng này, server không từ chối request gửi thẳng mà bỏ qua trạng thái gửi kèm: đơn vẫn bắt đầu ở "Chờ xác nhận" (FR-10).
 
@@ -286,7 +287,7 @@ Mục này nêu cách kiểm thử: các loại kiểm thử và kỹ thuật ch
 | Hư hỏng | chặn | chặn | chặn | chặn | chặn | chặn | chặn | chặn | chặn |
 | Thất lạc | chặn | chặn | chặn | chặn | chặn | chặn | chặn | chặn | chặn |
 
-Sự cố chỉ báo được khi đơn ở "Đang giao" (SRS Phụ lục A.2). Ba hàng trạng thái kết thúc ("Đã hoàn về người bán", "Hư hỏng", "Thất lạc") ghi "chặn" vì SRS gọi là trạng thái kết thúc.
+Sự cố chỉ báo được khi đơn ở "Đang giao" (FR-41). Ba hàng trạng thái kết thúc ("Đã hoàn về người bán", "Hư hỏng", "Thất lạc") ghi "chặn" vì SRS gọi là trạng thái kết thúc.
 
 (b) Ma trận yêu cầu hoàn hàng 4 × 4, cùng quy ước. Trạng thái yêu cầu: 1. "Chờ duyệt", 2. "Đã chấp nhận", 3. "Bị từ chối", 4. "Hoàn tất".
 
@@ -309,7 +310,7 @@ Mỗi ô "chặn" cũng thử qua giao diện và qua request trực tiếp (FR-
 | "Khác" (kèm mô tả) | Chấp nhận (yêu cầu "Chờ duyệt") | "Đã chấp nhận" (R2) | Không đổi ("Đã giao"): UC-06 bước 4 chỉ đổi trạng thái đơn khi lý do thuộc BR-05 (BR-01) |
 | Bất kỳ lý do | Từ chối (yêu cầu "Chờ duyệt") | "Bị từ chối" (R3) | Không đổi ("Đã giao") |
 | Bất kỳ lý do | Ghi nhận hoàn tất (yêu cầu "Đã chấp nhận") | "Hoàn tất" (R4) | Không đổi |
-| Bất kỳ lý do | Chấp nhận, từ chối hoặc hoàn tất khi yêu cầu không ở trạng thái tương ứng | Không đổi, báo lý do (6.0.E1 cho yêu cầu không còn ở "Chờ duyệt"; FR-40 cho bước không có trên Hình A.2, ví dụ hoàn tất yêu cầu chưa ở "Đã chấp nhận") | Không đổi |
+| Bất kỳ lý do | Chấp nhận, từ chối hoặc hoàn tất khi yêu cầu không ở trạng thái tương ứng | Không đổi, báo lý do (6.0.E1 cho yêu cầu không còn ở "Chờ duyệt"; FR-40 cho bước không có trên Hình 3, ví dụ hoàn tất yêu cầu chưa ở "Đã chấp nhận") | Không đổi |
 
 Bảng thứ hai là bước 3 của UC-07: loại sự cố, trạng thái đơn và việc số lần giao không thành công đã đạt giới hạn (BR-06; giới hạn 3 lần) quyết định đi bước 4, bước 5 hay ngoại lệ 7.0.E1.
 
@@ -439,7 +440,7 @@ Các cột của mẫu Lab1 và nội dung ghi vào:
 |---|---|
 | Description | hành vi và ID SRS |
 | Procedure | các bước, có đánh số |
-| Expected | kết quả, dùng tên trạng thái của Hình A.2 |
+| Expected | kết quả, dùng tên trạng thái của Hình 3 |
 | Inter-test case Dependence | vai trò, trạng thái ban đầu, ca phải chạy trước |
 | Result | `Pass`, `Fail` hoặc `N/A`; để trống nghĩa là chưa test |
 | Note | `Bug #n` và đường dẫn script tự động |

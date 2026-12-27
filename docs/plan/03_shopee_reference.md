@@ -109,16 +109,16 @@ SRS giữ từ của đề, vì đề là thứ được chấm. Nhưng Phụ l�
 | Hỏng | Shipper báo sự cố (3.4.1) → Admin xử lý (3.4.2) | Người mua yêu cầu hoàn hàng với lý do hàng lỗi / hư hỏng (3.3). S1 có lý do "Hàng lỗi" |
 | Thất lạc | Shipper hoặc Admin xác nhận mất (3.4.1 → 3.4.2) | Người mua yêu cầu với lý do "Chưa nhận được hàng" (S1) |
 
-Hai ngả phải dẫn về cùng trạng thái trên Hình A.2. Đây là chỗ người review SRS phải kiểm kỹ.
+Hai ngả phải dẫn về cùng trạng thái trên Hình 3. Đây là chỗ người review SRS phải kiểm kỹ.
 
 ### 3.5 Những gì của Shopee không làm (YAGNI)
 - **Tiền:** thanh toán, phí giao, phí hoàn, mức bồi thường. Đề và backlog đều không có. Hệ thống chỉ ghi nhận kết quả xử lý (vd "đã chấp nhận hoàn tiền"), không xử lý tiền.
 - **Đa người bán, danh mục sản phẩm, đánh giá sản phẩm, kho trung chuyển:** không làm. Ghi giả định ở SRS §2.5: danh sách sản phẩm có sẵn dưới dạng dữ liệu mẫu.
-- **Con số của Shopee** (15 ngày, 24 giờ, 50%…): chỉ để tham khảo. Nhóm muốn dùng số nào thì ghi thành BR, cột Nguồn ghi: "Quyết định nhóm ngày …, tham khảo S1/S3".
+- **Con số của Shopee** (15 ngày, 24 giờ, 50%…): chỉ để tham khảo. Nhóm muốn dùng số nào thì ghi thành BR, cột Source ghi: "Quyết định nhóm ngày …, tham khảo S1/S3".
 
 ---
 
-## 4. Danh sách trạng thái gợi ý (cho sơ đồ trạng thái, SRS Phụ lục A.2)
+## 4. Danh sách trạng thái gợi ý (cho sơ đồ trạng thái, SRS Phụ lục A)
 
 | Trạng thái (đề xuất) | Tên tương ứng trên Shopee / SPX | Nguồn | Backlog |
 |---|---|---|---|
