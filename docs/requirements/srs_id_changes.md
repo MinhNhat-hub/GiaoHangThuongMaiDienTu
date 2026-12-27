@@ -132,3 +132,21 @@ Dẫn chiếu cả nhóm đổi thành dải mã:
 | Issue.Resolve | FR-44 đến FR-50 |
 | Account.Register | FR-51 đến FR-57 |
 | Account.Login | FR-58, FR-59 |
+
+## 5. Đổi số mục và số hình ở SRS 1.3 (27/12/2026)
+
+Mọi mã giữ nguyên. Nội dung FR-13 và UI-1 có sửa lời; DI-2 đổi "cột Độ dài" thành "cột Length" theo tên cột ở mục 4.2. Bản ghi cũ và tài liệu ghi rõ dựa trên SRS 1.2 trở về trước (workbook, Lab, Issue, PR) vẫn dùng số cũ; bảng này dùng để tra.
+
+| SRS 1.2 (`docs/srs/SRS.md`) | Từ SRS 1.3 |
+|---|---|
+| Hình A.1, Phụ lục A.1 Sơ đồ Use Case | Hình 1 của `use-cases.md` |
+| Hình A.2, Phụ lục A.2 Sơ đồ trạng thái | Hình 3, Phụ lục A của `srs.md` |
+| §1.3, phần tính năng và ngoài phạm vi | Mục 2 của `vision-and-scope.md` |
+| §3.x.2 Use Case | `use-cases.md` |
+| §3.4.1, §3.4.2 | §3.4 |
+| §6.1 Cập nhật trạng thái thời gian thực | §6.2 Yêu cầu về hiệu năng |
+| §6.2 Bảo mật | §6.3 |
+| §6.3 Độ bền vững | §6.6 |
+| §7 Quy tắc nghiệp vụ | `business-rules.md` |
+| Phụ lục C Danh sách vấn đề mở | Mục 9 của `srs_id_index.md` |
+| `docs/srs/source/` | Đã bỏ |

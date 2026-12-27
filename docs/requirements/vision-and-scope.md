@@ -1,6 +1,6 @@
 # Tài liệu Tầm nhìn và Phạm vi (Vision and Scope) cho Ứng dụng Quản lý Dịch vụ Giao hàng Thương mại điện tử, phiên bản 1.0
 
-Phiên bản 1.0
+Phiên bản 1.1
 
 Soạn bởi TV1
 
@@ -14,6 +14,7 @@ Nhóm 10 – SE113 Kiểm chứng phần mềm
 |---|---|---|---|
 | TV1 | 27/12/2026 | Bản nháp đầu tiên, lập từ SRS phiên bản 1.2 | 1.0 nháp 1 |
 | TV1 | 27/12/2026 | Sửa theo góp ý ở PR #144 | 1.0 |
+| TV1 | 27/12/2026 | Đổi tham chiếu theo SRS 1.3 | 1.1 |
 
 ## 1 Yêu cầu nghiệp vụ
 
@@ -25,7 +26,7 @@ Người mua trên Shopee đặt đơn, theo dõi đơn qua các trạng thái "
 
 Chưa có số liệu về số đơn, thời gian và chi phí xử lý đơn hiện tại của cửa hàng.
 
-Số mục, Hình, mã nguồn S1–S13 và các mã không định nghĩa ở đây (FR, SEC, RT…) xem trong `docs/srs/SRS.md`, phiên bản 1.2.
+Số mục, Hình, mã nguồn S1–S13 và các mã không có ở đây xem trong `docs/requirements/srs.md`, phiên bản 1.3.
 
 ### 1.2 Cơ hội kinh doanh
 
@@ -132,7 +133,7 @@ Các phần sau nằm ngoài phạm vi phiên bản 1.0 (mã A trong ngoặc là
 
 **LI-7:** Hoàn hàng hoặc báo sự cố cho từng sản phẩm trong đơn hàng. Yêu cầu hoàn hàng và sự cố áp dụng cho cả đơn hàng.
 
-**LI-8:** Báo sự cố khi đơn hàng không ở trạng thái "Đang giao", ví dụ hàng hỏng hoặc thất lạc lúc đơn ở "Đang hoàn hàng" (xem Hình A.2).
+**LI-8:** Báo sự cố khi đơn hàng không ở trạng thái "Đang giao", ví dụ hàng hỏng hoặc thất lạc lúc đơn ở "Đang hoàn hàng" (xem Hình 3).
 
 ## 3 Bối cảnh nghiệp vụ
 

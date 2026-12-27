@@ -1,6 +1,6 @@
 # Sơ đồ
 
-Sơ đồ thiết kế (giai đoạn 2) viết bằng **Mermaid**, đuôi `.mmd`, không bọc trong ```mermaid. Sơ đồ của SRS nằm ở `docs/srs/diagrams/` (draw.io).
+Sơ đồ thiết kế (giai đoạn 2) viết bằng **Mermaid**, đuôi `.mmd`, không bọc trong ```mermaid. Sơ đồ của SRS nằm ở `docs/requirements/diagrams/` (draw.io).
 
 ## Tên tệp
 

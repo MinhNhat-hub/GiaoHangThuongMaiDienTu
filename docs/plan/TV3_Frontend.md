@@ -20,7 +20,7 @@ Giao diện web cho 3 vai trò: Customer, Shipper, Admin.
 | SRS bản cuối (TV1, 05/11) | §3: 7 use case | Mỗi luồng use case là một chuỗi màn hình |
 | SRS bản cuối | §5.1 Giao diện người dùng, §5.4 Thông báo | Yêu cầu riêng cho giao diện |
 | SRS bản cuối | §6.1 Real-time, §6.3 ROB | Trạng thái tự đổi trên màn hình, không cần tải lại; mất kết nối thì vào lại phải thấy trạng thái mới nhất |
-| SRS bản cuối | Phụ lục A.2 Sơ đồ trạng thái | Tên trạng thái hiển thị cho người dùng |
+| SRS bản cuối | Phụ lục A Sơ đồ trạng thái | Tên trạng thái hiển thị cho người dùng |
 | Test Plan bản cuối (TV2) | §3.1.3 User Interface Testing | Giao diện được kiểm bằng cách so với mockup |
 | File tổng quan | Mục 7 | Công cụ đề xuất cho frontend |
 

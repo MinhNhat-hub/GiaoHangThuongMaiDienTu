@@ -1,6 +1,6 @@
 # Khung ID của SRS (cập nhật 27/12/2026)
 
-`docs/srs/SRS.md` là bản gốc của SRS. File này ghi **nguồn** của từng ID, trạng thái, BR và vấn đề mở trong SRS.md. Thêm, đổi hay bỏ ID trong SRS.md thì sửa file này và chương tương ứng trong `source/` trong cùng PR. Không tự thêm ID, trạng thái, BR hay con số khi chưa có nguồn. Bản đầu của file này là **danh sách ID gửi TV2** (mốc M1 31/10, kế hoạch mục 4).
+File này ghi **nguồn** của từng ID, trạng thái, BR và vấn đề đã chốt. Bản gốc của yêu cầu là `srs.md`, `use-cases.md`, `business-rules.md` và `vision-and-scope.md` cùng thư mục. Thêm, đổi hay bỏ ID ở đó thì sửa file này trong cùng PR. Không tự thêm ID, trạng thái, BR hay con số khi chưa có nguồn. Bản đầu của file này là **danh sách ID gửi TV2** (mốc M1 31/10, kế hoạch mục 4).
 
 ## 0. Mã nguồn dùng trong file này
 
@@ -31,7 +31,7 @@ Cột "Nguồn" của BR ghi đúng luật 01 §1: "Đề bài", hoặc "Quyết
 
 Số lượng người dùng: chưa có số liệu. Customer và Shipper không giới hạn số lượng (03 §3.2).
 
-## 2. Tính năng (SRS §1.3) — nguồn ĐB, 01 §1
+## 2. Tính năng (Vision and Scope mục 2.1) — nguồn ĐB, 01 §1
 
 | ID | Tính năng | Mục SRS | UC |
 |---|---|---|---|
@@ -44,9 +44,9 @@ Số lượng người dùng: chưa có số liệu. Customer và Shipper không
 
 **Ngoài phạm vi** (01 §1, KH 1.1, 1.4, 03 §3.5): nhiều cửa hàng; báo cáo thống kê (A41, A54–A57, A70); quản lý tài khoản người dùng / Shipper (A33, A34); sửa / hủy / tìm kiếm đơn đã lưu (A35–A37); thanh toán, phí, hoàn tiền, bồi thường (chỉ ghi nhận kết quả, xem BR-07); danh mục sản phẩm, đánh giá sản phẩm, kho trung chuyển; hoàn hàng hoặc báo sự cố cho từng sản phẩm trong đơn (PL-C, C-7); báo sự cố khi đơn không ở `Đang giao` (PL-C, C-11). Đăng ký / đăng nhập không thuộc 4 tính năng của đề bài; từ 10/11/2026 yêu cầu của chúng nằm ở SRS §3.5 (FR-51 đến FR-59), SEC-1, SEC-9 đến SEC-11 và PRE-1 của UC. Quyết định này thay cách làm ở KH 1.1.
 
-## 3. Trạng thái (SRS Phụ lục A.2, Hình A.2) — nguồn 03 §4, §3.3, §3.4; KH 1.1, 1.2
+## 3. Trạng thái (SRS Phụ lục A, Hình 3) — nguồn 03 §4, §3.3, §3.4; KH 1.1, 1.2
 
-Trạng thái **chỉ định nghĩa ở Hình A.2**. Mọi mục khác (từ điển dữ liệu, UC, FR) chép đúng tên dưới đây.
+Trạng thái **chỉ định nghĩa ở Hình 3**. Mọi mục khác (từ điển dữ liệu, UC, FR) chép đúng tên dưới đây.
 
 ### 3a. Trạng thái đơn hàng (9 trạng thái)
 
@@ -86,7 +86,7 @@ Không có "Đã hủy" (hủy đơn ngoài phạm vi, 03 §4). Không có trạ
 
 Trạng thái kết thúc: `Bị từ chối`, `Hoàn tất`.
 
-## 4. Use Case (SRS §3, Phụ lục A.1) — nguồn 01 §1, §2; TV1_SRS "Xong khi"
+## 4. Use Case (`use-cases.md`) — nguồn 01 §1, §2; TV1_SRS "Xong khi"
 
 Mỗi UC có `PRE-1: Người dùng đã đăng nhập với vai trò …`. Người tạo: **TV1**. Ngày tạo: **31/10/2026**. Độ ưu tiên: **Cao** (mục 2). Tần suất sử dụng: **Chưa có số liệu** (01 §2).
 
@@ -142,10 +142,10 @@ Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung ph�
 | FR-8 | Hiển thị lại sản phẩm, số lượng, người nhận, địa chỉ giao trước khi lưu | COS Order.Confirm.Display |
 | FR-9 | Yêu cầu Customer xác nhận, sửa (luồng 1.1 của UC-01) hoặc hủy thao tác tạo đơn | COS Order.Confirm.Prompt |
 | FR-10 đến FR-14 | Khi Customer xác nhận, hệ thống làm các bước sau như 1 giao dịch | COS Order.Done |
-| FR-10 | Gán mã đơn hàng duy nhất và lưu đơn với trạng thái `Chờ xác nhận` (Hình A.2); bỏ qua trạng thái đích gửi kèm request | 03 §4, T1; PL-C (C-33) |
+| FR-10 | Gán mã đơn hàng duy nhất và lưu đơn với trạng thái `Chờ xác nhận` (Hình 3); bỏ qua trạng thái đích gửi kèm request | 03 §4, T1; PL-C (C-33) |
 | FR-11 | Ghi bản ghi đầu tiên vào lịch sử trạng thái của đơn (xem FR-24) | 01 §3 |
 | FR-12 | Hiển thị thông báo tạo đơn thành công kèm mã đơn hàng; đơn đã lưu mà trình duyệt không hiển thị được thông báo thì giữ đơn | COS Order.Pay.OK; PL-C (C-35) |
-| FR-13 | Nếu bước nào của FR-10 đến FR-14 lỗi trước khi server trả kết quả: hoàn tác (rollback) giao dịch | 01 §4.1, COS Order.Done.Failure; PL-C (C-35) |
+| FR-13 | Nếu bước nào của FR-10 đến FR-12 lỗi trước khi server trả kết quả: hoàn tác (rollback) giao dịch | 01 §4.1, COS Order.Done.Failure; PL-C (C-35) |
 | FR-14 | Khi FR-13 xảy ra: báo Customer tạo đơn không thành công kèm lý do | 01 §4.1, COS Order.Done.Failure |
 
 ### 3.2 Theo dõi tình trạng vận chuyển — UC-02, UC-03, UC-04
@@ -159,10 +159,10 @@ Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung ph�
 | FR-18 | Khi lưu phân công, chuyển đơn sang `Chờ lấy hàng` (T2) | 03 §4 |
 | FR-19 đến FR-24 | Shipper cập nhật trạng thái giao hàng (UC-03) | A38, A64 |
 | FR-19 | Hiển thị cho Shipper danh sách đơn được phân công cho chính Shipper đó | A63 |
-| FR-20 | Chỉ cho Shipper chọn trạng thái kế tiếp theo các bước chuyển T3, T4, T6 trên Hình A.2 (BR-01; T6 chỉ khi chưa đạt BR-06). T5, T9, T10 chỉ qua FR-41 đến FR-43 | 03 §4 |
+| FR-20 | Chỉ cho Shipper chọn trạng thái kế tiếp theo các bước chuyển T3, T4, T6 trên Hình 3 (BR-01; T6 chỉ khi chưa đạt BR-06). T5, T9, T10 chỉ qua FR-41 đến FR-43 | 03 §4 |
 | FR-21 | Yêu cầu Shipper xác nhận trước khi lưu trạng thái mới; Shipper không đồng ý thì giữ nguyên trạng thái, không lưu gì | 01 §3; PL-C (C-20) |
 | FR-22 | Khi Shipper xác nhận, chuyển đơn sang trạng thái Shipper đã chọn (T3, T4, T6) | 03 §4, A64 |
-| FR-23 | Từ chối mọi thao tác chuyển trạng thái đơn hàng không có trên Hình A.2 và báo lý do (BR-01) | 03 §4 |
+| FR-23 | Từ chối mọi thao tác chuyển trạng thái đơn hàng không có trên Hình 3 và báo lý do (BR-01) | 03 §4 |
 | FR-24 | Mỗi lần trạng thái đơn thay đổi (bởi bất kỳ ai), lưu: người đổi, thời điểm, trạng thái cũ, trạng thái mới | 01 §3, §1 (4.4) |
 | FR-25 đến FR-28 | Customer theo dõi đơn hàng (UC-04) | A24, A39, A52 |
 | FR-25 | Hiển thị cho Customer danh sách đơn của chính Customer đó | A24 |
@@ -189,18 +189,18 @@ Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung ph�
 | FR-37 | Khi Admin từ chối, chuyển yêu cầu sang `Bị từ chối` (R3); bắt buộc ghi lý do từ chối | A48; PL-C (C-6) |
 | FR-38 | Khi Admin chấp nhận yêu cầu có lý do thuộc BR-05, chuyển đơn sang `Hư hỏng` hoặc `Thất lạc` (T11, T12) | 03 §3.4 |
 | FR-39 | Cho Admin ghi nhận `Hoàn tất` với yêu cầu `Đã chấp nhận` (R4); không xử lý tiền (BR-07) | 03 §3.5, A49 |
-| FR-40 | Từ chối mọi thao tác chuyển trạng thái yêu cầu hoàn hàng không có trên Hình A.2 và báo lý do (BR-01) | 03 §4 |
+| FR-40 | Từ chối mọi thao tác chuyển trạng thái yêu cầu hoàn hàng không có trên Hình 3 và báo lý do (BR-01) | 03 §4 |
 
-### 3.4.1 Báo sự cố khi giao hàng — ngoại lệ của UC-03
+### 3.4 Xử lý ngoại lệ, phần báo sự cố khi giao hàng — ngoại lệ của UC-03
 
 | ID | Ý | Nguồn |
 |---|---|---|
 | FR-41 đến FR-43 | Shipper báo sự cố khi giao hàng | ĐB, A65 |
 | FR-41 | Cho Shipper chọn loại sự cố: "Hàng hỏng", "Giao không thành công", "Thất lạc", với đơn ở `Đang giao` | 03 §3.3, §3.4 |
 | FR-42 | Lưu sự cố gồm: đơn hàng, loại sự cố, người báo, thời điểm báo | 03 §3.4 |
-| FR-43 | Chuyển đơn sang trạng thái tương ứng loại sự cố theo Hình A.2 (T5, T9, T10) | 03 §4 |
+| FR-43 | Chuyển đơn sang trạng thái tương ứng loại sự cố theo Hình 3 (T5, T9, T10) | 03 §4 |
 
-### 3.4.2 Xử lý sự cố và trả lại hàng — UC-07
+### 3.4 Xử lý ngoại lệ, phần xử lý sự cố và trả lại hàng — UC-07
 
 | ID | Ý | Nguồn |
 |---|---|---|
@@ -244,7 +244,7 @@ Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung ph�
 | AS-5 | Cửa hàng đặt thời hạn lưu và xóa dữ liệu cá nhân theo Luật 91/2025/QH15; phiên bản 1.0 không có chức năng xóa dữ liệu cá nhân | S13, quyết định nhóm 11/11/2026 |
 | DI-1 | Bản ghi lịch sử trạng thái chỉ được thêm, không được sửa hay xóa. Thời hạn lưu: chưa có số liệu. Áp cho mọi kênh: giao diện không có chức năng sửa, xóa; server từ chối request sửa, xóa | 01 §1 (4.4); PL-C (C-31) |
 | DI-2 | Hệ thống từ chối lưu chuỗi do người dùng nhập dài hơn độ dài ở 4.2 và chỉ ra tất cả các trường vượt độ dài; không áp cho số điện thoại | Quyết định ngày 13/11/2026 (TV1); nhóm xác nhận qua review PR; PL-C (C-32, C-34, C-36) |
-| UI-1 | Có các màn hình: Đăng nhập, Đăng ký, Trang chủ Customer, Tạo đơn hàng, Chi tiết đơn hàng, Yêu cầu hoàn hàng, Theo dõi vận chuyển, Bảng điều khiển Admin, Màn hình giao hàng của Shipper. Bố cục chi tiết theo mockup ở giai đoạn 2 | A8–A16, KH 1.4 |
+| UI-1 | Có các màn hình: Đăng nhập, Đăng ký, Trang chủ Customer, Tạo đơn hàng, Chi tiết đơn hàng, Yêu cầu hoàn hàng, Theo dõi vận chuyển, Bảng điều khiển Admin, Màn hình giao hàng của Shipper. Bố cục theo mockup ở `docs/design/mockups/` | A8–A16, KH 1.4 |
 | SI | Không có (không kết nối hệ thống ngoài; thông báo nằm trong ứng dụng, xem CI-1) | 01 §1 (5.2); PL-C (C-2) |
 | (5.3) | Không có giao diện phần cứng | 01 §1 (5.3) |
 | CI-1 | Thông báo trong ứng dụng cho Customer đang đăng nhập, ở bất kỳ màn hình nào, khi trạng thái đơn của Customer thay đổi; không lưu danh sách thông báo | A53, 01 §1 (5.4); PL-C (C-2) |
@@ -263,15 +263,15 @@ Mỗi dòng con = 1 câu "Hệ thống phải…". Cột "Ý" là nội dung ph�
 | SEC-11 | Đăng nhập không thành công: một thông báo chung, không lộ sai email hay mật khẩu, hay tài khoản có tồn tại; phản hồi của server cùng mã trạng thái và cùng thông báo, không đo thời gian | S10; PL-C (C-30) |
 | ROB-1 | Người xem (màn hình ở RT-1, RT-2) mất kết nối rồi kết nối lại phải tự thấy trạng thái mới nhất và lịch sử trạng thái của các đơn trên màn hình, kể cả thay đổi xảy ra lúc mất kết nối, không cần tải lại trang | KH 1.2, COS ROB-1; PL-C (C-21) |
 
-Dòng cuối §6: các thuộc tính chất lượng khác (hiệu năng, khả dụng, an toàn, dễ dùng) chưa có yêu cầu đo được ở phiên bản này. Vì vậy không có PER-x (KH 1.2).
+§6: các thuộc tính chất lượng khác (thời gian đáp ứng, khả dụng, an toàn, dễ dùng) chưa có yêu cầu đo được ở phiên bản này. Vì vậy không có PER-x (KH 1.2).
 
-§4.3 Báo cáo: "Không thuộc phiên bản này" (KH 1.1).
+§4.3 Báo cáo: "Phiên bản này không có báo cáo" (KH 1.1).
 
-## 7. Quy tắc nghiệp vụ (SRS §7) — bảng 5 cột như COS
+## 7. Quy tắc nghiệp vụ (`business-rules.md`) — bảng 5 cột như COS
 
 | ID | Định nghĩa | Loại | Tĩnh / Động | Nguồn | Được tham chiếu bởi |
 |---|---|---|---|---|---|
-| BR-01 | Trạng thái đơn hàng và trạng thái yêu cầu hoàn hàng chỉ được chuyển theo các bước chuyển trên Hình A.2 | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1, S2, S5 | FR-20, FR-23, FR-40, UC-02, UC-03, UC-06, UC-07 |
+| BR-01 | Trạng thái đơn hàng và trạng thái yêu cầu hoàn hàng chỉ được chuyển theo các bước chuyển trên Hình 3 | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1, S2, S5 | FR-20, FR-23, FR-40, UC-02, UC-03, UC-06, UC-07 |
 | BR-02 | Chỉ được yêu cầu hoàn hàng cho đơn ở trạng thái `Đã giao` | Ràng buộc | Tĩnh | Quyết định nhóm ngày 31/10/2026, tham khảo S1 | FR-30, UC-05 |
 | BR-03 | Thời hạn yêu cầu hoàn hàng là 15 ngày (15 × 24 giờ), tính từ thời điểm đơn chuyển sang `Đã giao`; gửi đúng tại mốc hết hạn vẫn hợp lệ; so tới phút | Ràng buộc | Động | Quyết định nhóm ngày 31/10/2026 (mốc tính), 10/11/2026 (con số) và 13/11/2026 (tính tới phút, C-27), tham khảo S1 | FR-31, UC-05 |
 | BR-04 | Lý do hoàn hàng gồm: "Hàng lỗi / hư hỏng", "Chưa nhận được hàng", "Khác"; lý do "Khác" phải kèm mô tả | Dữ kiện | Động | Quyết định nhóm ngày 31/10/2026 và 10/11/2026, tham khảo S1 | FR-32, UC-05 |
@@ -294,13 +294,13 @@ Dòng cuối §6: các thuộc tính chất lượng khác (hiệu năng, khả 
 | số lượng | số nguyên | ≥ 1, không có giới hạn trên (PL-C, C-1) |
 | người nhận | tên người nhận + số điện thoại người nhận | Cả hai bắt buộc; tên không rỗng; số điện thoại đúng 10 chữ số, bắt đầu bằng 0 (PL-C, C-1) |
 | địa chỉ giao | chuỗi | Bắt buộc, chuỗi tự do không rỗng (PL-C, C-1) |
-| trạng thái đơn hàng | chuỗi | 9 giá trị ở mục 3a, chép từ Hình A.2 |
+| trạng thái đơn hàng | chuỗi | 9 giá trị ở mục 3a, chép từ Hình 3 |
 | vận đơn | mã vận đơn + Shipper được phân công + thời điểm tạo vận đơn | |
 | lịch sử trạng thái | đơn hàng + người đổi + thời điểm + trạng thái cũ + trạng thái mới | Chỉ thêm (DI-1). Bản ghi đầu tiên: trạng thái cũ để trống |
 | yêu cầu hoàn hàng | mã yêu cầu + đơn hàng + lý do hoàn hàng + mô tả lý do + trạng thái yêu cầu hoàn hàng + thời điểm gửi + lý do từ chối | Lý do từ chối bắt buộc khi bị từ chối (PL-C, C-6). Mỗi đơn tối đa 1 yêu cầu (PL-C, C-12) |
 | lý do hoàn hàng | chuỗi | Giá trị ở BR-04 |
 | mô tả lý do | chuỗi | Bắt buộc khi lý do là "Khác" (PL-C, C-5) |
-| trạng thái yêu cầu hoàn hàng | chuỗi | 4 giá trị ở mục 3b, chép từ Hình A.2 |
+| trạng thái yêu cầu hoàn hàng | chuỗi | 4 giá trị ở mục 3b, chép từ Hình 3 |
 | sự cố | mã sự cố + đơn hàng + loại sự cố + người báo + thời điểm báo + kết quả xử lý | |
 | loại sự cố | chuỗi | Hàng hỏng, Giao không thành công, Thất lạc |
 | kết quả xử lý | chuỗi do Admin nhập | BR-07. Bắt buộc, không rỗng (PL-C, C-14) |
@@ -310,7 +310,7 @@ Dòng cuối §6: các thuộc tính chất lượng khác (hiệu năng, khả 
 
 **Quan hệ ERD:** NGƯỜI DÙNG (Customer) 1 — 0..n ĐƠN HÀNG (đặt) · NGƯỜI DÙNG (Shipper) 0..1 — 0..n ĐƠN HÀNG (được phân công, thuộc vận đơn) · ĐƠN HÀNG 1 — 1..n DÒNG ĐƠN HÀNG · SẢN PHẨM 1 — 0..n DÒNG ĐƠN HÀNG · ĐƠN HÀNG 1 — 1..n LỊCH SỬ TRẠNG THÁI · NGƯỜI DÙNG 1 — 0..n LỊCH SỬ TRẠNG THÁI (người đổi) · ĐƠN HÀNG 1 — 0..1 YÊU CẦU HOÀN HÀNG · ĐƠN HÀNG 1 — 0..n SỰ CỐ · NGƯỜI DÙNG 1 — 0..n SỰ CỐ (người báo).
 
-## 9. Phụ lục C — vấn đề đã chốt và vấn đề mở
+## 9. Vấn đề đã chốt (Phụ lục C của SRS 1.2 trở về trước; SRS 1.3 bỏ phụ lục này vì không còn vấn đề mở)
 
 Nhóm chốt C-1 đến C-14 ngày 10/11/2026 (mã PL-C ở mục 0). C-15 (ngày ghi ở cột Nguồn của BR) đã đóng ở bản 1.0 nháp 3 với "Quyết định nhóm ngày 31/10/2026". SRS 1.0.1 thêm C-16 đến C-37 vào Phụ lục C (bảng thứ hai bên dưới); SRS 1.0.3 chốt C-34 đến C-37 ngày 24/12/2026; SRS 1.0.4 ghi rõ cách chuẩn hóa mật khẩu ở C-36; SRS 1.1 ghi C-16 đến C-37 vào các mục liên quan, thêm FR-28 theo C-38, ghi C-39 vào FR-4 (TV1 quyết định 26/12/2026, nhóm xác nhận qua review PR) và không còn vấn đề mở.
 
@@ -327,7 +327,7 @@ Nhóm chốt C-1 đến C-14 ngày 10/11/2026 (mã PL-C ở mục 0). C-15 (ngà
 | C-9 | Ngôn ngữ giao diện | Tiếng Việt, dùng đúng tên trong SRS (CO-2) | 01 §1 (2.4) |
 | C-10 | Thông tin tài khoản | Đăng nhập bằng email + mật khẩu; Customer đăng ký bằng họ tên, email, mật khẩu, số điện thoại; mỗi email một tài khoản | AS-2 |
 | C-11 | Báo sự cố ngoài `Đang giao` | Không; ngoài phạm vi phiên bản này | 03 §3.4 |
-| C-12 | Số yêu cầu hoàn hàng mỗi đơn | Tối đa 1 (FR-30, 5.0.E4) | Hình A.2: `Bị từ chối`, `Hoàn tất` là trạng thái kết thúc |
+| C-12 | Số yêu cầu hoàn hàng mỗi đơn | Tối đa 1 (FR-30, 5.0.E4) | Hình 3: `Bị từ chối`, `Hoàn tất` là trạng thái kết thúc |
 | C-13 | Thứ tự lịch sử trạng thái | Cũ → mới (FR-27) | — |
 | C-14 | Kết quả xử lý sự cố có bắt buộc không | Bắt buộc, không rỗng (FR-50) | UC-07 bước 1 và 5 |
 
