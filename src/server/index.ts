@@ -1,9 +1,15 @@
 import http from 'node:http';
 import { handleApiRequest } from './router';
+import { handleStaticRequest, isApiRequest } from './staticFiles';
 
-export function createHttpServer(): http.Server {
+// Creates the API server, which also serves the built client when its folder is given.
+export function createHttpServer(clientDir?: string): http.Server {
   return http.createServer((req, res) => {
-    handleApiRequest(req, res).catch((err) => {
+    const handling =
+      clientDir && !isApiRequest(req.url)
+        ? handleStaticRequest(req, res, clientDir)
+        : handleApiRequest(req, res);
+    handling.catch((err) => {
       console.error('Unhandled server exception:', err);
       if (!res.headersSent) {
         res.writeHead(500, { 'Content-Type': 'application/json' });
@@ -13,8 +19,8 @@ export function createHttpServer(): http.Server {
   });
 }
 
-export function startServer(port = 3000): Promise<http.Server> {
-  const server = createHttpServer();
+export function startServer(port = 3000, clientDir?: string): Promise<http.Server> {
+  const server = createHttpServer(clientDir);
   return new Promise((resolve, reject) => {
     server.listen(port, () => {
       console.log(`Backend API Server running at http://localhost:${port}/api/v1`);
@@ -53,7 +59,8 @@ export function shouldAutoStartServer(
 
 if (shouldAutoStartServer()) {
   const port = parseInt(process.env.PORT || '3000', 10);
-  startServer(port).catch((err) => {
+  const clientDir = process.env.SERVE_CLIENT === 'true' ? 'dist' : undefined;
+  startServer(port, clientDir).catch((err) => {
     console.error('Failed to start server:', err);
     process.exit(1);
   });
